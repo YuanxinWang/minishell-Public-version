@@ -6,7 +6,8 @@ CFLAGS		=	-Wall -Werror -Wextra
 NAME		=	minishell
 
 SRCS		=	minishell.c \
-				#sources/xxx.c
+				utils/garbage_collector.c \
+				utils/error_handler.c
 
 LIB			=	./libft/libft.a \
 
@@ -27,10 +28,11 @@ $(NAME): $(LIB) $(OBJ_DIR) $(OBJS)
 
 # Lib
 $(LIB):
-		make -C $(LIB_DIR)
+		make -C $(LIB_DIR) bonus
 
 $(OBJ_DIR):
 		@mkdir $(OBJ_DIR)
+		@mkdir $(OBJ_DIR)/utils
 
 $(OBJ_DIR)%.o: %.c
 		$(CC) $(CFLAGS) -c $< -o $@
