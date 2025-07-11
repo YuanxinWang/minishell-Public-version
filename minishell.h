@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/11 12:17:20 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/11 14:59:15 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,25 +34,24 @@ enum				e_gc_context
 	GC_CONTEXT_COUNT
 };
 
-// enum				e_operator
-// {
-// 	INPUT_REDIR,	// <
-// 	OUTPUT_REDIR,	// >
-// 	APPEND_REDIR,	// >>
-// 	HERE_DOC,		// <<
-// 	PIPE,			// |
-// 	COMMAND,		// echo
-// 	ARG,			// "Hallo Welt!"
-// 	EOS				// end of struct
-// };
+enum				e_operator
+{
+	INPUT_REDIR,	// <
+	OUTPUT_REDIR,	// >
+	APPEND_REDIR,	// >>
+	HERE_DOC,		// <<
+	PIPE,			// |
+	COMMAND
+};
 
-// struct				s_ast
-// {
-// 	t_operator		type;
-// 	char			*value;
-// 	void			*left;
-// 	void			*right;
-// };
+typedef struct s_shell_prompt
+{
+	t_operator		type;
+	char			*value;
+	char			**arg;
+	t_sh_prompt		*left;
+	t_sh_prompt		*right;
+}		t_sh_prompt;
 
 /////////////////////////////////__parsing__////////////////////////////////////
 
