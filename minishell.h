@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/11 12:17:20 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/11 14:03:55 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,39 @@
 # define MINISHELL_H
 
 # include "./libft/libft.h"
-# include <limits.h>    // for limit macros
+# include <stdio.h>
+// printf, perror
+# include <fcntl.h>
+// open
+# include <unistd.h>
+// write, read, close, unlink, access, chdir, fork, execve, dup, dup2, pipe,
+// getcwd, isatty, ttyname, ttyslot
+# include <stdlib.h>
+// malloc, free, exit, getenv
+# include <string.h>
+// sterror
+# include <dirent.h>
+// opendir, closedir, readdir
+# include <signal.h>
+// kill, sigacation, sigaddset, sigemptyset, signal
+# include <termios.h>
+// tcgetattr, tcsetattr
+# include <termcap.h>
+// tgetent, tgetflag, tgetnum, tgetstr, tgoto, tputs
+# include <sys/wait.h>
+// wait, wait3, wait4, waitpid
+# include <sys/stat.h>
+// stat, fstat, lstat
+# include <sys/ioctl.h>
+// ioctl
+# include <readline/readline.h>
+// readline, rl_on_new_line, rl_replace_line, rl_redisplay
+# include <readline/history.h>
+// add_history, rl_clear_history
+# include <limits.h>
 # include <stdbool.h>   // for bool
 # include <stdint.h>    // for UINT32_MAX
-# include <stdio.h>     // for printf
-# include <stdlib.h>    // for malloc, free
 # include <sys/types.h> // for u_int32_t
-# include <unistd.h>    // for write
 
 typedef u_int32_t	t_gc_context;
 typedef u_int32_t	t_operator;
