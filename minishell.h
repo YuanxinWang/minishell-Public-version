@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/11 10:18:05 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/11 12:17:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 # include <unistd.h>    // for write
 
 typedef u_int32_t	t_gc_context;
+typedef u_int32_t	t_operator;
 
 enum				e_gc_context
 {
@@ -33,15 +34,33 @@ enum				e_gc_context
 	GC_CONTEXT_COUNT
 };
 
-// struct ast
+// enum				e_operator
 // {
-// 	u_int32_t	type;
-// 	char		*value;
-// 	void		*left;
-// 	void		*right;
+// 	INPUT_REDIR,	// <
+// 	OUTPUT_REDIR,	// >
+// 	APPEND_REDIR,	// >>
+// 	HERE_DOC,		// <<
+// 	PIPE,			// |
+// 	COMMAND,		// echo
+// 	ARG,			// "Hallo Welt!"
+// 	EOS				// end of struct
 // };
 
-//////////////////////////////////__Utils__////////////////////////////////////
+// struct				s_ast
+// {
+// 	t_operator		type;
+// 	char			*value;
+// 	void			*left;
+// 	void			*right;
+// };
+
+/////////////////////////////////__parsing__////////////////////////////////////
+
+////////////////////////////////__execution__///////////////////////////////////
+
+/////////////////////////////////__builtins__///////////////////////////////////
+
+//////////////////////////////////__utils__/////////////////////////////////////
 // Garbage Colector
 void				*gc_malloc(size_t size, t_gc_context context);
 void				gc_free_all(void);
