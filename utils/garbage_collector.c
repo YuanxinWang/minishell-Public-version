@@ -6,35 +6,84 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/10 16:09:09 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/11 10:17:00 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static void gc_list()
+static t_list	**gc_list(void)
 {
-	static struct list;
+	static t_list	*ptr_list[GC_CONTEXT_COUNT];
 
-	return (&list);
+	return (ptr_list);
 }
 
-void *gc_malloc(size_t size, gc_context context)
+void	*gc_malloc(size_t size, t_gc_context context)
 {
-	
-	malloc(size);
-	return (NULL);
+	void	*ptr;
+	t_list	*new;
+	t_list	**ptr_list;
+
+	ptr = malloc(size);
+	new = ft_lstnew(ptr);
+	if (ptr == NULL || new == NULL)
+	{
+		free(ptr);
+		free(new);
+		gc_free_all();
+		error_exit("gc_malloc has failed", 0);
+	}
+	ptr_list = gc_list();
+	ft_lstadd_front(&ptr_list[context], new);
+	return (ptr);
 }
 
-void gc_free(void *ptr)
+void	gc_free_one(void *ptr, t_gc_context context)
 {
+	t_list	**ptr_list;
+	t_list	*lst;
+	t_list	*lst_before;
+
+	ptr_list = gc_list();
+	lst = ptr_list[context];
+	lst_before = NULL;
+	while (lst != NULL)
+	{
+		if (lst->content == ptr)
+		{
+			if (lst_before == NULL)
+				ptr_list[context] = lst->next;
+			else
+				lst_before->next = lst->next;
+			ft_lstdelone(lst, free);
+			break ;
+		}
+		lst_before = lst;
+		lst = lst->next;
+	}
 }
 
-void gc_free_context()
+void	gc_free_context(t_gc_context context)
 {
+	t_list	**ptr_list;
+
+	ptr_list = gc_list();
+	ft_lstclear(&ptr_list[context], free);
+	ptr_list[context] = NULL;
 }
 
-void gc_free_all()
+void	gc_free_all(void)
 {
-	
+	t_list			**ptr_list;
+	t_gc_context	context;
+
+	ptr_list = gc_list();
+	context = 0;
+	while (context < GC_CONTEXT_COUNT)
+	{
+		ft_lstclear(&ptr_list[context], free);
+		ptr_list[context] = NULL;
+		context++;
+	}
 }
