@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/11 15:02:01 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/12 11:23:47 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
@@ -60,6 +59,23 @@ enum				e_gc_context
 	ENV,
 	GC_CONTEXT_COUNT
 };
+
+typedef enum e_token_type
+{
+	WORD,
+	PIPE,
+	REDIRECT_IN,
+	REDIRECT_OUT,
+	APPEND,
+	HERE_DOC
+}					t_token_type;
+
+typedef struct s_token
+{
+	t_token_type	token_type;
+	char			*content;
+	t_token			*next;
+}					t_token;
 
 enum				e_operator
 {
