@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/12 11:23:47 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/14 14:30:02 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@
 # include <stdbool.h>   // for bool
 # include <stdint.h>    // for UINT32_MAX
 # include <sys/types.h> // for u_int32_t
+// errono
+# include <errno.h>
 
 typedef u_int32_t	t_gc_context;
 typedef u_int32_t	t_operator;
@@ -60,22 +62,23 @@ enum				e_gc_context
 	GC_CONTEXT_COUNT
 };
 
-typedef enum e_token_type
-{
-	WORD,
-	PIPE,
-	REDIRECT_IN,
-	REDIRECT_OUT,
-	APPEND,
-	HERE_DOC
-}					t_token_type;
+// it did not compile on linux
+// typedef enum e_token_type
+// {
+// 	WORD,
+// 	PIPE,
+// 	REDIRECT_IN,
+// 	REDIRECT_OUT,
+// 	APPEND,
+// 	HERE_DOC
+// }					t_token_type;
 
-typedef struct s_token
-{
-	t_token_type	token_type;
-	char			*content;
-	t_token			*next;
-}					t_token;
+// typedef struct s_token
+// {
+// 	t_token_type	token_type;
+// 	char			*content;
+// 	t_token			*next;
+// }					t_token;
 
 enum				e_operator
 {
@@ -87,20 +90,26 @@ enum				e_operator
 	COMMAND
 };
 
-typedef struct s_shell_prompt
+typedef struct s_shell_prompt t_sh_prompt;
+struct s_shell_prompt
 {
 	t_operator		type;
 	char			*value;
 	char			**arg;
 	t_sh_prompt		*left;
 	t_sh_prompt		*right;
-}		t_sh_prompt;
+};
 
 /////////////////////////////////__parsing__////////////////////////////////////
 
 ////////////////////////////////__execution__///////////////////////////////////
 
 /////////////////////////////////__builtins__///////////////////////////////////
+void	exit_builtin(char **arg);
+int		echo_builtin(char **arg);
+void	pwd_builtin(void);
+int		cd_builtin(char **arg);
+void	error_builtin(char *command, char *error_massage, int error_code);
 
 //////////////////////////////////__utils__/////////////////////////////////////
 // Garbage Colector
