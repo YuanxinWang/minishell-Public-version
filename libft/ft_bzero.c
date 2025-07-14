@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bzero.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 08:40:11 by mausperg          #+#    #+#             */
-/*   Updated: 2025/03/13 09:07:55 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/14 12:34:09 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	ft_bzero(void *s, size_t n)
 	char	*str;
 	size_t	i;
 
+	if (!s)
+		return ;
 	str = (char *)s;
 	i = 0;
 	while (i < n)

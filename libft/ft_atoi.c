@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 14:43:08 by mausperg          #+#    #+#             */
-/*   Updated: 2025/03/19 10:22:02 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/14 12:33:04 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ int	ft_atoi(const char *str)
 	int		num;
 	char	*input_str;
 
+	if (!str)
+		return (0);
 	input_str = (char *)str;
 	polarity = ft_check_polarity(&input_str);
 	num = 0;

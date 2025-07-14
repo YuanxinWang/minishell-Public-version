@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strtrim.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 08:08:59 by mausperg          #+#    #+#             */
-/*   Updated: 2025/03/19 10:20:56 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/14 13:21:47 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	char	*s1_end;
 	char	*str_return;
 
+	if (!s1)
+		return (NULL);
 	s1_start = ft_check_str_start(s1, set);
 	s1_end = ft_check_str_end(s1_start, set);
 	str_return = malloc(((s1_end - s1_start) + 1) * sizeof(char));

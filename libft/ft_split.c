@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 09:57:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/03/19 09:06:37 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/14 12:56:06 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,8 @@ char	**ft_split(char const *s, char c)
 	char	**str;
 	size_t	count_split;
 
+	if (!s)
+		return (NULL);
 	count_split = ft_count_split(s, c);
 	str = malloc((count_split + 1) * sizeof(char *));
 	if (str == NULL)
