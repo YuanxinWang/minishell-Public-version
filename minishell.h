@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 14:30:02 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/14 19:09:10 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ enum				e_gc_context
 	TOKEN,
 	AST,
 	ENV,
+	EXEC,
 	GC_CONTEXT_COUNT
 };
 
@@ -90,35 +91,41 @@ enum				e_operator
 	COMMAND
 };
 
-typedef struct s_shell_prompt t_sh_prompt;
-struct s_shell_prompt
+
+typedef struct s_shell_prompt
 {
-	t_operator		type;
-	char			*value;
-	char			**arg;
-	t_sh_prompt		*left;
-	t_sh_prompt		*right;
-};
+	t_operator					type;
+	char						*value;
+	char						**arg;
+	struct s_shell_prompt		*left;
+	struct s_shell_prompt		*right;
+}						t_sh_prompt;
+
+typedef struct s_global
+{
+	char	**env;
+}						t_global;
 
 /////////////////////////////////__parsing__////////////////////////////////////
 
 ////////////////////////////////__execution__///////////////////////////////////
+int			execute(t_global *global, t_sh_prompt *sh_promt);
 
 /////////////////////////////////__builtins__///////////////////////////////////
-void	exit_builtin(char **arg);
-int		echo_builtin(char **arg);
-void	pwd_builtin(void);
-int		cd_builtin(char **arg);
-void	error_builtin(char *command, char *error_massage, int error_code);
+void		exit_builtin(char **arg);
+int			echo_builtin(char **arg);
+void		pwd_builtin(void);
+int			cd_builtin(char **arg);
+void		error_builtin(char *command, char *error_massage, int error_code);
 
 //////////////////////////////////__utils__/////////////////////////////////////
 // Garbage Colector
-void				*gc_malloc(size_t size, t_gc_context context);
-void				gc_free_all(void);
-void				gc_free_context(t_gc_context context);
-void				gc_free_one(void *ptr, t_gc_context context);
+void		*gc_malloc(size_t size, t_gc_context context);
+void		gc_free_all(void);
+void		gc_free_context(t_gc_context context);
+void		gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
-void				error_exit(char *error_massage, int error_code);
+void		print_error(char *command, char *error_massage, int error_code);
 
 #endif

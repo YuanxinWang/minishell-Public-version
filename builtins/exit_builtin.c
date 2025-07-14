@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 11:06:54 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/14 19:07:44 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,14 +65,14 @@ void	exit_builtin(char **arg)
 		exit(EXIT_SUCCESS);
 	}
 	if (arg[1] != NULL)
-		error_builtin("exit", "too many arguments", 1);
+		print_error("exit", "too many arguments", 1);
 	if (is_str_numeric(arg[0]) && !is_above_int_limit(arg[0]))
 	{
 		ft_putendl_fd("exit", STDOUT_FILENO);
 		exit(ft_atoi(arg[0]));
 	}
 	else
-		error_builtin("exit", "numeric argument required", 2);
+		print_error("exit", "numeric argument required", 2);
 }
 
 
