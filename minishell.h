@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 19:09:10 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/15 20:21:25 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,12 +91,14 @@ enum				e_operator
 	COMMAND
 };
 
-
 typedef struct s_shell_prompt
 {
 	t_operator					type;
 	char						*value;
 	char						**arg;
+	int							fd_in;
+	int							fd_out;
+	int							p_fd_to_close;
 	struct s_shell_prompt		*left;
 	struct s_shell_prompt		*right;
 }						t_sh_prompt;
@@ -104,12 +106,14 @@ typedef struct s_shell_prompt
 typedef struct s_global
 {
 	char	**env;
+	int		exit_code;
 }						t_global;
 
 /////////////////////////////////__parsing__////////////////////////////////////
 
 ////////////////////////////////__execution__///////////////////////////////////
-int			execute(t_global *global, t_sh_prompt *sh_promt);
+void			execute(t_global *global, t_sh_prompt *sh_promt);
+int				exec_cmd(t_global *global, t_sh_prompt *sh_promt);
 
 /////////////////////////////////__builtins__///////////////////////////////////
 void		exit_builtin(char **arg);
