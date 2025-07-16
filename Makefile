@@ -8,6 +8,7 @@ NAME		=	minishell
 SRCS		=	minishell.c \
 				execution/execute.c	\
 				execution/exec_cmd.c	\
+				execution/exec_pipe.c	\
 				builtins/exit_builtin.c	\
 				builtins/echo_builtin.c \
 				builtins/pwd_builtin.c	\
