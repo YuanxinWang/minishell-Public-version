@@ -5,9 +5,11 @@ CFLAGS		=	-Wall -Werror -Wextra
 
 NAME		=	minishell
 
+VPATH		=	./parsing:./execution:./utils:./builtins
+
 SRCS		=	minishell.c \
-				utils/garbage_collector.c \
-				utils/error_handler.c
+				garbage_collector.c \
+				error_handler.c
 
 LIB			=	./libft/libft.a \
 
@@ -23,7 +25,7 @@ RESET	= \033[0m
 all: $(NAME)
 
 $(NAME): $(LIB) $(OBJ_DIR) $(OBJS)
-		 @$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L. $(LIB)
+		 @$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L. $(LIB) -lreadline
 		 @echo "$(GREEN)✅ $(NAME) created!$(RESET)"
 
 # Lib

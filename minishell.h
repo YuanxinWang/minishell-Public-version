@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/12 11:23:47 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/16 12:39:12 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,33 +51,32 @@
 typedef u_int32_t	t_gc_context;
 typedef u_int32_t	t_operator;
 
-enum				e_gc_context
+typedef enum e_gc_context
 {
 	PARSING,
 	TOKEN,
 	AST,
 	ENV,
 	GC_CONTEXT_COUNT
-};
+}	t_gc_context;
 
 typedef enum e_token_type
 {
 	WORD,
-	PIPE,
+	PIPE_TOKEN,
 	REDIRECT_IN,
 	REDIRECT_OUT,
 	APPEND,
-	HERE_DOC
-}					t_token_type;
+	HERE_DOC_TOKEN
+}	t_token_type;
 
 typedef struct s_token
 {
 	t_token_type	token_type;
 	char			*content;
-	t_token			*next;
-}					t_token;
+}	t_token;
 
-enum				e_operator
+typedef enum e_operator
 {
 	INPUT_REDIR,	// <
 	OUTPUT_REDIR,	// >
@@ -85,16 +84,16 @@ enum				e_operator
 	HERE_DOC,		// <<
 	PIPE,			// |
 	COMMAND
-};
+}	t_operator;
 
 typedef struct s_shell_prompt
 {
-	t_operator		type;
-	char			*value;
-	char			**arg;
-	t_sh_prompt		*left;
-	t_sh_prompt		*right;
-}		t_sh_prompt;
+	t_operator			type;
+	char				*value;
+	char				**arg;
+	struct s_sh_prompt	*left;
+	struct s_sh_prompt	*right;
+}	t_sh_prompt;
 
 /////////////////////////////////__parsing__////////////////////////////////////
 
