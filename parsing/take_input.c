@@ -6,16 +6,11 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 13:30:50 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/15 12:13:19 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/16 17:36:32 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <readline/readline.h>
-// readline, rl_on_new_line, rl_replace_line, rl_redisplay
-#include <readline/history.h>
-// add_history, rl_clear_history
-#include <stdio.h>
-#include <stdlib.h>
+#include "../minishell.h"
 
 // on call: (no loop - only one valid input per call) - like get next line
 // print out promt (probably minishell path in our case)
@@ -50,24 +45,4 @@ char	*take_user_input(char *promt)
 			return (free(input), tmp);
 		}
 	}
-}
-
-// bash test:
-// echo hello -> hello
-// echo "hello" -> hello
-// echo"hello" -> echohello: command not found
-char	**split_input(char *input)
-{
-	char	**arg_arr;
-
-	
-}
-
-int	main(void)
-{
-	char	*input;
-
-	input = take_user_input("Plese input: ");
-	printf("%s\n", input);
-	return (0);
 }

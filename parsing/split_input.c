@@ -6,12 +6,17 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:10:22 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/16 12:03:48 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/16 17:37:58 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
 #include "../minishell.h"
+
+/*	bash test:
+	echo hello -> hello
+	echo "hello" -> hello
+	echo"hello" -> echohello: command not found
+*/
 
 /*  since we are sure input is not empty, count is at least 1
 
@@ -40,11 +45,6 @@ void	track_quote_status(int *quote_flag, char *quote_type, char c, int *j)
 	}
 }
 
-bool	ft_isspace(char c)
-{
-	return (c == ' ' || (c >= 9 && c <= 13));
-}
-
 int	add_to_inputlist(t_list **head, char **line, int start, int len)
 {
 	char	*argm;
@@ -69,112 +69,82 @@ int	add_to_inputlist(t_list **head, char **line, int start, int len)
 	return (1);
 }
 
+int	loop_to_break_points(char **line, t_idx *idx, t_quote *quote, t_list **head)
+{
+	int	tmp;
+
+	while ((*line)[++(idx->j)])
+	{
+		track_quote_status(&(quote->flag), &(quote->type),
+			(*line)[idx->j], &(idx->j));
+		if (!(*line)[idx->j])
+			break ;
+		if (quote->flag % 2)
+			continue ;
+		tmp = case_splits(line, &(idx->i), &(idx->j), head);
+		if (!tmp)
+			return (0);
+		else if (tmp == 1)
+			break ;
+	}
+	return (1);
+}
+
 // give double char pointer becasue we need to free it after using
 // split by white space; >; | and so on when not inside an open quote
 // note: quote will not separeate the argument. test with bash:
 // echo"Hello" -> echoHello: command not found. If separated by quote,
 // will become two arguments instead and not fail here.
+// norminette reason, use i[2] to store i and j for 2 while loops
 t_list	*split_input(char **line)
 {
-	int		i;
-	int		j;
-	int		quote_flag;
-	char	quote_type;
+	t_idx	idx;
+	t_quote	quote;
 	t_list	*head;
 
-	quote_flag = 0;
-	i = -1;
+	quote.flag = 0;
+	idx.i = -1;
 	head = NULL;
-	while ((*line)[++i])
+	while ((*line)[++(idx.i)])
 	{
-		if (ft_isspace((*line)[i]))
+		if (ft_isspace((*line)[idx.i]))
 			continue ;
-		j = i;
-		while ((*line)[j])
+		idx.j = idx.i - 1;
+		if (!loop_to_break_points(line, &idx, &quote, &head))
+			return (NULL);
+		if (!(*line)[idx.j])
 		{
-			track_quote_status(&quote_flag, &quote_type, (*line)[j], &j);
-			if (!(*line)[j])
-				break ;
-			if (ft_isspace((*line)[j]) && !(quote_flag % 2)
-				&& !ft_isspace((*line)[j - 1]))
-			{
-				if (!add_to_inputlist(&head, line, i, j - i))
-					return (NULL);
-				i = j;
-				break ;
-			}
-			if (((*line)[j] == '>' || (*line)[j] == '<') && !(quote_flag % 2))
-			{
-				if ((*line)[j + 1] == (*line)[j])
-				{
-					if (!ft_isspace((*line)[j - 1]) && (*line)[j - 1] != '>'
-					&& (*line)[j - 1] != '<' && (*line)[j - 1] != '|')
-					{
-						if (!add_to_inputlist(&head, line, i, j - i))
-							return (NULL);
-					}
-					if (!add_to_inputlist(&head, line, j, 2))
-						return (NULL);
-					j++;
-				}
-				else
-				{
-					if (!ft_isspace((*line)[j - 1]) && (*line)[j - 1] != '>'
-						&& (*line)[j - 1] != '<' && (*line)[j - 1] != '|')
-					{
-						if (!add_to_inputlist(&head, line, i, j - i))
-							return (NULL);
-					}
-					if (!add_to_inputlist(&head, line, j, 1))
-						return (NULL);
-				}
-				i = j;
-				break ;
-			}
-			if ((*line)[j] == '|' && !(quote_flag % 2))
-			{
-				if (!ft_isspace((*line)[j - 1]) && (*line)[j - 1] != '>'
-				&& (*line)[j - 1] != '<' && (*line)[j - 1] != '|')
-				{
-					if (!add_to_inputlist(&head, line, i, j - i))
-						return (NULL);
-				}
-				if (!add_to_inputlist(&head, line, j, 1))
-					return (NULL);
-				i = j;
-				break ;
-			}
-			j++;
-		}
-		if (!(*line)[j])
-		{
-			if (!add_to_inputlist(&head, line, i, j - i))
+			if (!add_to_inputlist(&head, line, idx.i, (idx.j - idx.i)))
 				return (NULL);
+			free(*line);
 			return (head);
 		}
 	}
+	free(*line);
 	return (head);
 }
 
-int	main(void)
-{
-	char	*input = "echo '\"h\"'ello >>>><||<<|>|||< bye|ke'vin'";
-	t_list	*result;
+// int	main(void)
+// {
+// 	char	*input;
+// 	t_list	*result;
+// 	t_list	*tmp;
 
-	result = split_input(&input);
-	if (!result)
-	{
-		printf("Error splitting input\n");
-		return (1);
-	}
+// 	input = take_user_input("Please input: ");
+// 	result = split_input(&input);
+// 	if (!result)
+// 	{
+// 		printf("Error splitting input\n");
+// 		return (1);
+// 	}
+// 	tmp = result;
+// 	while (tmp)
+// 	{
+// 		printf("%s\n", (char *)tmp->content);
+// 		tmp = tmp->next;
+// 	}
+// 	ft_lstclear(&result, free);
+// 	return (0);
+// }
 
-	t_list	*tmp = result;
-	while (tmp)
-	{
-		printf("%s\n", (char *)tmp->content);
-		tmp = tmp->next;
-	}
-
-	ft_lstclear(&result, free);
-	return (0);
-}
+//  	echo 'hi' '\"h\"'ello >>>><||<<|>|||< bye|ke'vin'

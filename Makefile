@@ -7,9 +7,10 @@ NAME		=	minishell
 
 VPATH		=	./parsing:./execution:./utils:./builtins
 
-SRCS		=	minishell.c \
-				garbage_collector.c \
-				error_handler.c
+SRCS		=	split_input.c \
+				split_helping_functions.c \
+				split_cases.c \
+				take_input.c
 
 LIB			=	./libft/libft.a \
 

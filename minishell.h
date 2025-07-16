@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/16 12:39:12 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/16 17:37:16 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,6 @@
 # include <stdbool.h>   // for bool
 # include <stdint.h>    // for UINT32_MAX
 # include <sys/types.h> // for u_int32_t
-
-typedef u_int32_t	t_gc_context;
-typedef u_int32_t	t_operator;
 
 typedef enum e_gc_context
 {
@@ -95,8 +92,35 @@ typedef struct s_shell_prompt
 	struct s_sh_prompt	*right;
 }	t_sh_prompt;
 
-/////////////////////////////////__parsing__////////////////////////////////////
+typedef struct s_quote
+{
+	char	type; // ' or "
+	int		flag; // even: closed, odd: open
+}	t_quote;
 
+typedef struct s_idx
+{
+	int	i;
+	int	j;
+}	t_idx;
+/////////////////////////////////__parsing__////////////////////////////////////
+char	*take_user_input(char *promt);
+
+bool	ft_isspace(char c);
+bool	is_special_char(char c);
+bool	have_leftovers(char **line, int j);
+
+int		split_leftovers(char **line, int *i, int *j, t_list **head);
+int		case_split_by_blank(char **line, int *i, int *j, t_list **head);
+int		case_split_by_rdrct(char **line, int *i, int *j, t_list **head);
+int		case_split_by_pipe(char **line, int *i, int *j, t_list **head);
+int		case_splits(char **line, int *i, int *j, t_list **head);
+
+void	track_quote_status(int *quote_flag, char *quote_type, char c, int *j);
+int		add_to_inputlist(t_list **head, char **line, int start, int len);
+int		loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
+			t_list **head);
+t_list	*split_input(char **line);
 ////////////////////////////////__execution__///////////////////////////////////
 
 /////////////////////////////////__builtins__///////////////////////////////////
