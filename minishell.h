@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/16 11:02:10 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/16 14:15:11 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,6 @@ enum				e_operator
 typedef struct s_shell_prompt
 {
 	t_operator					type;
-	char						*value;
 	char						**arg;
 	struct s_shell_prompt		*left;
 	struct s_shell_prompt		*right;
@@ -113,6 +112,9 @@ void			execute(t_global *global, t_sh_prompt *sh_promt);
 int				exec_cmd(t_global *global, t_sh_prompt *sh_promt);
 int				traverse_ast(t_global *global, t_sh_prompt *node);
 int				create_pipe(t_global *global, t_sh_prompt *node);
+int				create_input_redir(t_global *global, t_sh_prompt *node);
+int				create_output_redir(t_global *global, t_sh_prompt *node);
+int				create_append_redir(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
 void		exit_builtin(char **arg);

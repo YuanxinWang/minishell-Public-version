@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 11:01:03 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 12:07:05 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:18:46 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ static void	print_arg(char **arg)
 	}
 }
 
-int echo_builtin(char **arg)
+int	echo_builtin(char **arg)
 {
-	bool n_flag;
+	bool	n_flag;
 
 	n_flag = false;
 	if (arg != NULL && arg[0] != NULL)

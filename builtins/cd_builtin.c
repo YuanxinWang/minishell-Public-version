@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 14:25:57 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 19:08:00 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:18:34 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	cd_builtin(char **arg)
 		{
 			print_error("cd", strerror(errno), 1);
 			return (EXIT_FAILURE);
-		} 
+		}
 	}
 	return (EXIT_SUCCESS);
 }

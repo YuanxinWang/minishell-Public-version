@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 19:07:44 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:18:54 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,8 +74,6 @@ void	exit_builtin(char **arg)
 	else
 		print_error("exit", "numeric argument required", 2);
 }
-
-
 
 // int main()
 // {
