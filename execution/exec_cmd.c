@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/16 15:49:04 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/18 09:18:22 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,12 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 	cmd_path = sh_promt->arg[0];
 	pid = fork();
 	if (pid < 0)
-	{
-		print_error(sh_promt->arg[0], strerror(errno), 1);
-		return (EXIT_FAILURE);
-	}
+		return (print_error(sh_promt->arg[0], strerror(errno), 1),
+			EXIT_FAILURE);
 	else if (pid == 0)
 	{
-		if (sh_promt->arg[0][0] != '/' && ft_strncmp(sh_promt->arg[0], "./", 2) != 0)
+		if (sh_promt->arg[0][0] != '/' &&
+			ft_strncmp(sh_promt->arg[0], "./", 2) != 0)
 			cmd_path = get_path(sh_promt->arg[0]);
 		if (execve(cmd_path, sh_promt->arg, global->env) == -1)
 		{

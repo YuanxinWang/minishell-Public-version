@@ -6,13 +6,13 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 10:53:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/16 13:54:33 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/18 09:12:58 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-pid_t	fork_left_node(t_global *global, t_sh_prompt *node, int *p_fd)
+static pid_t	fork_left_node(t_global *global, t_sh_prompt *node, int *p_fd)
 {
 	pid_t	pid;
 
@@ -32,7 +32,7 @@ pid_t	fork_left_node(t_global *global, t_sh_prompt *node, int *p_fd)
 	return (pid);
 }
 
-pid_t	fork_right_node(t_global *global, t_sh_prompt *node, int *p_fd)
+static pid_t	fork_right_node(t_global *global, t_sh_prompt *node, int *p_fd)
 {
 	pid_t	pid;
 
@@ -52,6 +52,7 @@ pid_t	fork_right_node(t_global *global, t_sh_prompt *node, int *p_fd)
 	return (pid);
 }
 
+// ToDo: only returns the return value of the right side, is this enough?
 int	create_pipe(t_global *global, t_sh_prompt *node)
 {
 	int		p_fd[2];
@@ -65,7 +66,7 @@ int	create_pipe(t_global *global, t_sh_prompt *node)
 	pid_right = fork_right_node(global, node, p_fd);
 	close(p_fd[0]);
 	close(p_fd[1]);
-	waitpid(pid_left, &status, 0); // warte auf rechte Seite (meist entscheidend)
+	waitpid(pid_left, &status, 0);
 	waitpid(pid_right, NULL, 0);
 	return (WEXITSTATUS(status));
 }

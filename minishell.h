@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/16 14:15:11 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/18 09:09:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,11 +44,15 @@
 # include <readline/history.h>
 // add_history, rl_clear_history
 # include <limits.h>
-# include <stdbool.h>   // for bool
-# include <stdint.h>    // for UINT32_MAX
-# include <sys/types.h> // for u_int32_t
-// errono
+// INT_FAST32_MAX
+# include <stdbool.h>
+// bool
+# include <stdint.h> 
+// u_int32_t
+# include <sys/types.h>
+// pid_t
 # include <errno.h>
+// errono
 
 typedef u_int32_t	t_gc_context;
 typedef u_int32_t	t_operator;
@@ -108,13 +112,13 @@ typedef struct s_global
 /////////////////////////////////__parsing__////////////////////////////////////
 
 ////////////////////////////////__execution__///////////////////////////////////
-void			execute(t_global *global, t_sh_prompt *sh_promt);
-int				exec_cmd(t_global *global, t_sh_prompt *sh_promt);
-int				traverse_ast(t_global *global, t_sh_prompt *node);
-int				create_pipe(t_global *global, t_sh_prompt *node);
-int				create_input_redir(t_global *global, t_sh_prompt *node);
-int				create_output_redir(t_global *global, t_sh_prompt *node);
-int				create_append_redir(t_global *global, t_sh_prompt *node);
+void		execute(t_global *global, t_sh_prompt *sh_promt);
+int			exec_cmd(t_global *global, t_sh_prompt *sh_promt);
+int			traverse_ast(t_global *global, t_sh_prompt *node);
+int			create_pipe(t_global *global, t_sh_prompt *node);
+int			create_input_redir(t_global *global, t_sh_prompt *node);
+int			create_output_redir(t_global *global, t_sh_prompt *node);
+int			create_append_redir(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
 void		exit_builtin(char **arg);
