@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/18 09:09:20 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/18 09:57:55 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,23 +67,22 @@ enum				e_gc_context
 	GC_CONTEXT_COUNT
 };
 
-// it did not compile on linux
-// typedef enum e_token_type
-// {
-// 	WORD,
-// 	PIPE,
-// 	REDIRECT_IN,
-// 	REDIRECT_OUT,
-// 	APPEND,
-// 	HERE_DOC
-// }					t_token_type;
+typedef enum e_token_type
+{
+	WORD,
+	PIPE,
+	REDIRECT_IN,
+	REDIRECT_OUT,
+	APPEND,
+	HERE_DOC
+}					t_token_type;
 
-// typedef struct s_token
-// {
-// 	t_token_type	token_type;
-// 	char			*content;
-// 	t_token			*next;
-// }					t_token;
+typedef struct s_token
+{
+	t_token_type	token_type;
+	char			*content;
+	t_token			*next;
+}					t_token;
 
 enum				e_operator
 {
