@@ -6,6 +6,14 @@ CFLAGS		=	-Wall -Werror -Wextra
 NAME		=	minishell
 
 SRCS		=	minishell.c \
+				execution/execute.c	\
+				execution/exec_cmd.c	\
+				execution/exec_pipe.c	\
+				execution/exec_redir.c	\
+				builtins/exit_builtin.c	\
+				builtins/echo_builtin.c \
+				builtins/pwd_builtin.c	\
+				builtins/cd_builtin.c	\
 				utils/garbage_collector.c \
 				utils/error_handler.c
 
@@ -33,6 +41,8 @@ $(LIB):
 $(OBJ_DIR):
 		@mkdir $(OBJ_DIR)
 		@mkdir $(OBJ_DIR)/utils
+		@mkdir $(OBJ_DIR)/builtins
+		@mkdir $(OBJ_DIR)/execution
 
 $(OBJ_DIR)%.o: %.c
 		$(CC) $(CFLAGS) -c $< -o $@
