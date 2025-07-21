@@ -13,6 +13,7 @@ SRCS		=	minishell.c \
 				execution/exec_cmd.c	\
 				execution/exec_pipe.c	\
 				execution/exec_redir.c	\
+				execution/exec_builtin.c \
 				builtins/exit_builtin.c	\
 				builtins/echo_builtin.c \
 				builtins/pwd_builtin.c	\

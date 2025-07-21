@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:59:38 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/16 14:17:57 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/18 10:35:31 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,13 @@ int	traverse_ast(t_global *global, t_sh_prompt *node)
 	if (node->type == HERE_DOC)
 		printf("<<\n");
 	if (node->type == PIPE)
-	{
 		exit_code = create_pipe(global, node);
-	}
 	if (node->type == COMMAND)
 	{
-		exit_code = exec_cmd(global, node);
+		if (is_builtin(node))
+			exit_code = exec_builtin(global, node);
+		else
+			exit_code = exec_cmd(global, node);
 	}
 	return (exit_code);
 }
