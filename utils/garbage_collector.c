@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/11 14:55:22 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/14 19:21:10 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	*gc_malloc(size_t size, t_gc_context context)
 		free(ptr);
 		free(new);
 		gc_free_all();
-		error_exit("gc_malloc has failed", 0);
+		print_error("malloc", "gc_malloc has failed", 0);
 	}
 	ptr_list = gc_list();
 	ft_lstadd_front(&ptr_list[context], new);

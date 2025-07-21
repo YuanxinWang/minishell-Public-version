@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
 /*   Updated: 2025/07/16 17:37:16 by yuawang          ###   ########.fr       */
@@ -44,9 +44,15 @@
 # include <readline/history.h>
 // add_history, rl_clear_history
 # include <limits.h>
-# include <stdbool.h>   // for bool
-# include <stdint.h>    // for UINT32_MAX
-# include <sys/types.h> // for u_int32_t
+// INT_FAST32_MAX
+# include <stdbool.h>
+// bool
+# include <stdint.h> 
+// u_int32_t
+# include <sys/types.h>
+// pid_t
+# include <errno.h>
+// errono
 
 typedef enum e_gc_context
 {
@@ -54,6 +60,7 @@ typedef enum e_gc_context
 	TOKEN,
 	AST,
 	ENV,
+	EXEC,
 	GC_CONTEXT_COUNT
 }	t_gc_context;
 
@@ -83,20 +90,25 @@ typedef enum e_operator
 	COMMAND
 }	t_operator;
 
-typedef struct s_shell_prompt
-{
-	t_operator			type;
-	char				*value;
-	char				**arg;
-	struct s_sh_prompt	*left;
-	struct s_sh_prompt	*right;
-}	t_sh_prompt;
-
 typedef struct s_quote
 {
 	char	type; // ' or "
 	int		flag; // even: closed, odd: open
 }	t_quote;
+
+typedef struct s_shell_prompt
+{
+	t_operator					type;
+	char						**arg;
+	struct s_shell_prompt		*left;
+	struct s_shell_prompt		*right;
+}						t_sh_prompt;
+
+typedef struct s_global
+{
+	char	**env;
+	int		exit_code;
+}						t_global;
 
 typedef struct s_idx
 {
@@ -122,17 +134,29 @@ int		loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
 			t_list **head);
 t_list	*split_input(char **line);
 ////////////////////////////////__execution__///////////////////////////////////
+void		execute(t_global *global, t_sh_prompt *sh_promt);
+int			exec_cmd(t_global *global, t_sh_prompt *sh_promt);
+int			traverse_ast(t_global *global, t_sh_prompt *node);
+int			create_pipe(t_global *global, t_sh_prompt *node);
+int			create_input_redir(t_global *global, t_sh_prompt *node);
+int			create_output_redir(t_global *global, t_sh_prompt *node);
+int			create_append_redir(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
+void		exit_builtin(char **arg);
+int			echo_builtin(char **arg);
+void		pwd_builtin(void);
+int			cd_builtin(char **arg);
+void		error_builtin(char *command, char *error_massage, int error_code);
 
 //////////////////////////////////__utils__/////////////////////////////////////
 // Garbage Colector
-void				*gc_malloc(size_t size, t_gc_context context);
-void				gc_free_all(void);
-void				gc_free_context(t_gc_context context);
-void				gc_free_one(void *ptr, t_gc_context context);
+void		*gc_malloc(size_t size, t_gc_context context);
+void		gc_free_all(void);
+void		gc_free_context(t_gc_context context);
+void		gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
-void				error_exit(char *error_massage, int error_code);
+void		print_error(char *command, char *error_massage, int error_code);
 
 #endif
