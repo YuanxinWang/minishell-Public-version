@@ -1,0 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exec_builtin.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/18 10:23:10 by mausperg          #+#    #+#             */
+/*   Updated: 2025/07/18 10:43:55 by mausperg         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../minishell.h"
+
+bool	is_builtin(t_sh_prompt *node)
+{
+	if (ft_strncmp(node->arg[0], "echo", 5) == 0)
+		return (true);
+	if (ft_strncmp(node->arg[0], "cd", 3) == 0)
+		return (true);
+	if (ft_strncmp(node->arg[0], "pwd", 4) == 0)
+		return (true);
+	if (ft_strncmp(node->arg[0], "export", 7) == 0)
+		return (true);
+	if (ft_strncmp(node->arg[0], "unset", 6) == 0)
+		return (true);
+	if (ft_strncmp(node->arg[0], "env", 4) == 0)
+		return (true);
+	if (ft_strncmp(node->arg[0], "exit", 5) == 0)
+		return (true);
+	return (false);
+}
+
+// ToDo: remove (void)global
+int	exec_builtin(t_global *global, t_sh_prompt *node)
+{
+	(void)global;
+	if (ft_strncmp(node->arg[0], "echo", 5) == 0)
+		return (echo_builtin(&node->arg[1]));
+	if (ft_strncmp(node->arg[0], "cd", 3) == 0)
+		return (cd_builtin(&node->arg[1]));
+	if (ft_strncmp(node->arg[0], "pwd", 4) == 0)
+		return (pwd_builtin());
+	if (ft_strncmp(node->arg[0], "export", 7) == 0)
+		return (printf("export\n"));
+	if (ft_strncmp(node->arg[0], "unset", 6) == 0)
+		return (printf("unset\n"));
+	if (ft_strncmp(node->arg[0], "env", 4) == 0)
+		return (printf("env\n"));
+	if (ft_strncmp(node->arg[0], "exit", 5) == 0)
+		return (exit_builtin(&node->arg[1]), 0);
+	return (0);
+}

@@ -6,13 +6,13 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 12:14:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 19:07:36 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/18 10:37:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void	pwd_builtin(void)
+int	pwd_builtin(void)
 {
 	char	*cwd;
 
@@ -23,4 +23,5 @@ void	pwd_builtin(void)
 	}
 	ft_putendl_fd(cwd, STDOUT_FILENO);
 	free(cwd);
+	return EXIT_SUCCESS;
 }

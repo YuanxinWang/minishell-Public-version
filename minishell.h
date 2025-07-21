@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/18 09:57:55 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/18 10:39:50 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,22 +67,22 @@ enum				e_gc_context
 	GC_CONTEXT_COUNT
 };
 
-typedef enum e_token_type
-{
-	WORD,
-	PIPE,
-	REDIRECT_IN,
-	REDIRECT_OUT,
-	APPEND,
-	HERE_DOC
-}					t_token_type;
+// typedef enum e_token_type
+// {
+// 	WORD,
+// 	PIPE,
+// 	REDIRECT_IN,
+// 	REDIRECT_OUT,
+// 	APPEND,
+// 	HERE_DOC
+// }					t_token_type;
 
-typedef struct s_token
-{
-	t_token_type	token_type;
-	char			*content;
-	t_token			*next;
-}					t_token;
+// typedef struct s_token
+// {
+// 	t_token_type	token_type;
+// 	char			*content;
+// 	t_token			*next;
+// }					t_token;
 
 enum				e_operator
 {
@@ -118,13 +118,14 @@ int			create_pipe(t_global *global, t_sh_prompt *node);
 int			create_input_redir(t_global *global, t_sh_prompt *node);
 int			create_output_redir(t_global *global, t_sh_prompt *node);
 int			create_append_redir(t_global *global, t_sh_prompt *node);
+bool		is_builtin(t_sh_prompt *node);
+int			exec_builtin(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
 void		exit_builtin(char **arg);
 int			echo_builtin(char **arg);
-void		pwd_builtin(void);
+int			pwd_builtin(void);
 int			cd_builtin(char **arg);
-void		error_builtin(char *command, char *error_massage, int error_code);
 
 //////////////////////////////////__utils__/////////////////////////////////////
 // Garbage Colector
