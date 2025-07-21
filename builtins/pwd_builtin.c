@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 12:14:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/18 10:37:20 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/21 11:51:40 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,5 @@ int	pwd_builtin(void)
 	}
 	ft_putendl_fd(cwd, STDOUT_FILENO);
 	free(cwd);
-	return EXIT_SUCCESS;
+	return (EXIT_SUCCESS);
 }

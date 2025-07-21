@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/18 10:39:50 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/21 11:42:54 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,5 +136,7 @@ void		gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
 void		print_error(char *command, char *error_massage, int error_code);
+void		error_exit(char *command, char *error_massage, int error_code);
+void		clean_exit(int exit_code);
 
 #endif

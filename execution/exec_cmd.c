@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/18 09:18:22 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/21 12:39:18 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ void	ft_free_split(char **str_spilt)
 }
 
 // ToDo: remove getenv() and use the global.env;
+// ToDo: clean exit if error accure (error_exit())
+// get the path of the executable
 char	*get_path(char *cmd)
 {
 	char	*path_env;
@@ -54,7 +56,7 @@ char	*get_path(char *cmd)
 	return (ft_free_split(path_spilt), NULL);
 }
 
-// The wait/wait pid has to be improved to forward the return value.
+// execute a singel command linke {"ls", "-la"}
 int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 {
 	pid_t	pid;
@@ -64,8 +66,7 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 	cmd_path = sh_promt->arg[0];
 	pid = fork();
 	if (pid < 0)
-		return (print_error(sh_promt->arg[0], strerror(errno), 1),
-			EXIT_FAILURE);
+		error_exit(sh_promt->arg[0], strerror(errno), 1);
 	else if (pid == 0)
 	{
 		if (sh_promt->arg[0][0] != '/' &&
@@ -74,10 +75,9 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 		if (execve(cmd_path, sh_promt->arg, global->env) == -1)
 		{
 			if (cmd_path == NULL)
-				print_error(sh_promt->arg[0], "command not found", 127);
+				error_exit(sh_promt->arg[0], "command not found", 127);
 			else
-				print_error(sh_promt->arg[0], strerror(errno), 127);
-			exit(127);
+				error_exit(sh_promt->arg[0], strerror(errno), 127);
 		}
 	}
 	waitpid(pid, &status, 0);
