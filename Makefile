@@ -1,9 +1,12 @@
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra
+CFLAGS		=	-Wall -Werror -Wextra -g
 #CFLAGS		+=  -g -fsanitize=thread
 #CFLAGS		+=  -g -fsanitize=address
 
 NAME		=	minishell
+
+
+VPATH		=	./parsing:./execution:./utils:./builtins
 
 SRCS		=	minishell.c \
 				execution/execute.c	\
@@ -16,7 +19,11 @@ SRCS		=	minishell.c \
 				builtins/pwd_builtin.c	\
 				builtins/cd_builtin.c	\
 				utils/garbage_collector.c \
-				utils/error_handler.c
+				utils/error_handler.c \
+        split_input.c \
+				split_helping_functions.c \
+				split_cases.c \
+				take_input.c
 
 LIB			=	./libft/libft.a \
 
@@ -32,7 +39,7 @@ RESET	= \033[0m
 all: $(NAME)
 
 $(NAME): $(LIB) $(OBJ_DIR) $(OBJS)
-		 @$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L. $(LIB)
+		 @$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L. $(LIB) -lreadline
 		 @echo "$(GREEN)✅ $(NAME) created!$(RESET)"
 
 # Lib
