@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 07:50:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/05/19 09:42:15 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:47:07 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static unsigned int	int_length(int n)
 	return (nb_length);
 }
 
-char	*ft_itoa(int n)
+char	*ft_itoa(int n, t_gc_context context)
 {
 	unsigned int	nb_length;
 	unsigned int	nb;
@@ -67,7 +67,7 @@ char	*ft_itoa(int n)
 	nb = (unsigned int)n;
 	if (n < 0)
 		nb = n * -1;
-	str = malloc(nb_length * sizeof(char));
+	str = gc_malloc(nb_length * sizeof(char), context);
 	if (str == NULL)
 		return (NULL);
 	str = number_to_str(nb, str, nb_length);

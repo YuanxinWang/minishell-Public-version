@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 09:57:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 12:56:06 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/22 10:31:47 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,8 @@ static size_t	ft_count_split(char const *s, char c)
 	return (count_split);
 }
 
-static char	**ft_get_substr(char **str, char const *s, char c)
+static char	**ft_get_substr(char **str, char const *s, char c,
+				t_gc_context context)
 {
 	size_t	i;
 	size_t	j;
@@ -68,7 +69,7 @@ static char	**ft_get_substr(char **str, char const *s, char c)
 			j = 1;
 			while (s[i + j] != c && s[i + j] != '\0')
 				j++;
-			str[count_split] = ft_substr(s, i, j);
+			str[count_split] = ft_substr(s, i, j, context);
 			if (str[count_split] == NULL)
 				return (ft_free(str, count_split));
 			count_split++;
@@ -78,7 +79,7 @@ static char	**ft_get_substr(char **str, char const *s, char c)
 	return (str);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(char const *s, char c, t_gc_context context)
 {
 	char	**str;
 	size_t	count_split;
@@ -86,10 +87,10 @@ char	**ft_split(char const *s, char c)
 	if (!s)
 		return (NULL);
 	count_split = ft_count_split(s, c);
-	str = malloc((count_split + 1) * sizeof(char *));
+	str = gc_malloc((count_split + 1) * sizeof(char *), context);
 	if (str == NULL)
 		return (NULL);
-	str = ft_get_substr(str, s, c);
+	str = ft_get_substr(str, s, c, context);
 	if (str != NULL)
 		str[count_split] = NULL;
 	return (str);
