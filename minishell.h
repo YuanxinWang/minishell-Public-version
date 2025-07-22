@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 10:42:54 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/22 17:18:58 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,6 +152,8 @@ void		clean_exit(int exit_code);
 
 // ENV Handler
 void		init_env(char **env);
-char		*ft_getenv(const char *name);
+char		*ft_getenv(const char *name, t_gc_context context);
+void		ft_setenv(const char *name, const char *value, int overwrite);
+int			ft_unsetenv(const char *name);
 
 #endif
