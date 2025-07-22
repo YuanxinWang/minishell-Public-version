@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_input.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:10:22 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/21 13:49:05 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/22 14:40:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,14 +50,14 @@ int	add_to_inputlist(t_list **head, char **line, int start, int len)
 	char	*argm;
 	t_list	*new;
 
-	argm = ft_substr(*line, start, len);
+	argm = ft_substr(*line, start, len, PARSING);
 	if (!argm)
 	{
 		ft_lstclear(head, free);
 		free(*line);
 		return (0);
 	}
-	new = ft_lstnew(argm);
+	new = ft_lstnew(argm, PARSING);
 	if (!new)
 	{
 		free(*line);
@@ -147,4 +147,4 @@ t_list	*split_input(char **line)
 // 	return (0);
 // }
 
-//  	echo 'hi' '\"h\"'ello >>>><||<<|>|||< bye|ke'vin'
+//  	echo 'hi' '\"h\"'ello >>>>>>>><>>||<<|>|||< bye|ke'vin'

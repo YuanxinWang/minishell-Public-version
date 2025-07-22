@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   take_input.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 13:30:50 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/16 17:36:32 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/22 11:15:55 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ char	*take_user_input(char *promt)
 				tmp++;
 			if (*tmp == '\0')
 				continue ;
-			tmp = ft_strdup(tmp);
+			tmp = ft_strdup(tmp, PARSING);
 			if (!tmp)
 				return (free(input), NULL);
 			return (free(input), tmp);

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 11:42:54 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/22 10:42:54 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,16 +53,6 @@
 // pid_t
 # include <errno.h>
 // errono
-
-typedef enum e_gc_context
-{
-	PARSING,
-	TOKEN,
-	AST,
-	ENV,
-	EXEC,
-	GC_CONTEXT_COUNT
-}	t_gc_context;
 
 typedef enum e_token_type
 {
@@ -117,23 +107,25 @@ typedef struct s_idx
 }	t_idx;
 
 /////////////////////////////////__parsing__////////////////////////////////////
-char	*take_user_input(char *promt);
+char		*take_user_input(char *promt);
 
-bool	ft_isspace(char c);
-bool	is_special_char(char c);
-bool	have_leftovers(char **line, int j);
+bool		ft_isspace(char c);
+bool		is_special_char(char c);
+bool		have_leftovers(char **line, int j);
 
-int		split_leftovers(char **line, int *i, int *j, t_list **head);
-int		case_split_by_blank(char **line, int *i, int *j, t_list **head);
-int		case_split_by_rdrct(char **line, int *i, int *j, t_list **head);
-int		case_split_by_pipe(char **line, int *i, int *j, t_list **head);
-int		case_splits(char **line, int *i, int *j, t_list **head);
+int			split_leftovers(char **line, int *i, int *j, t_list **head);
+int			case_split_by_blank(char **line, int *i, int *j, t_list **head);
+int			case_split_by_rdrct(char **line, int *i, int *j, t_list **head);
+int			case_split_by_pipe(char **line, int *i, int *j, t_list **head);
+int			case_splits(char **line, int *i, int *j, t_list **head);
 
-void	track_quote_status(int *quote_flag, char *quote_type, char c, int *j);
-int		add_to_inputlist(t_list **head, char **line, int start, int len);
-int		loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
-			t_list **head);
-t_list	*split_input(char **line);
+void		track_quote_status(int *quote_flag, char *quote_type,
+				char c, int *j);
+int			add_to_inputlist(t_list **head, char **line, int start, int len);
+int			loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
+				t_list **head);
+t_list		*split_input(char **line);
+
 ////////////////////////////////__execution__///////////////////////////////////
 void		execute(t_global *global, t_sh_prompt *sh_promt);
 int			exec_cmd(t_global *global, t_sh_prompt *sh_promt);
@@ -152,15 +144,14 @@ int			pwd_builtin(void);
 int			cd_builtin(char **arg);
 
 //////////////////////////////////__utils__/////////////////////////////////////
-// Garbage Colector
-void		*gc_malloc(size_t size, t_gc_context context);
-void		gc_free_all(void);
-void		gc_free_context(t_gc_context context);
-void		gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
 void		print_error(char *command, char *error_massage, int error_code);
 void		error_exit(char *command, char *error_massage, int error_code);
 void		clean_exit(int exit_code);
+
+// ENV Handler
+void		init_env(char **env);
+char		*ft_getenv(const char *name);
 
 #endif

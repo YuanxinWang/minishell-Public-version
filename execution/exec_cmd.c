@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 12:39:18 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/22 11:14:47 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,16 @@
 
 void	ft_free_split(char **str_spilt)
 {
-	size_t	i;
+	(void)str_spilt;
+	// size_t	i;
 
-	i = 0;
-	while (str_spilt[i])
-	{
-		free(str_spilt[i]);
-		i++;
-	}
-	free(str_spilt);
+	// i = 0;
+	// while (str_spilt[i])
+	// {
+	// 	free(str_spilt[i]);
+	// 	i++;
+	// }
+	// free(str_spilt);
 }
 
 // ToDo: remove getenv() and use the global.env;
@@ -37,14 +38,14 @@ char	*get_path(char *cmd)
 	int		i;
 
 	path_env = getenv("PATH");
-	path_spilt = ft_split(path_env, ':');
+	path_spilt = ft_split(path_env, ':', EXEC);
 	i = -1;
 	while (path_spilt[++i] != NULL)
 	{
-		path_tmp = ft_strjoin(path_spilt[i], "/");
+		path_tmp = ft_strjoin(path_spilt[i], "/", EXEC);
 		if (path_tmp == NULL)
 			return (ft_free_split(path_spilt), cmd);
-		path = ft_strjoin(path_tmp, cmd);
+		path = ft_strjoin(path_tmp, cmd, EXEC);
 		free(path_tmp);
 		if (access(path, F_OK | X_OK) == 0)
 		{

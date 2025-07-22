@@ -6,11 +6,11 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 12:35:54 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/22 11:12:27 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../libft.h"
 
 static t_list	**gc_list(void)
 {
@@ -19,7 +19,7 @@ static t_list	**gc_list(void)
 	return (ptr_list);
 }
 
-// ToDo: remove gc_free_all() is alrady in error_exit();
+// ToDo: correct exit colde.
 void	*gc_malloc(size_t size, t_gc_context context)
 {
 	void	*ptr;
@@ -27,13 +27,16 @@ void	*gc_malloc(size_t size, t_gc_context context)
 	t_list	**ptr_list;
 
 	ptr = malloc(size);
-	new = ft_lstnew(ptr);
+	new = gc_lstnew(ptr);
 	if (ptr == NULL || new == NULL)
 	{
 		free(ptr);
 		free(new);
 		gc_free_all();
-		error_exit("malloc", "gc_malloc has failed", 1);
+		ft_putstr_fd("gc_malloc has failed: ", STDERR_FILENO);
+		ft_putstr_fd(strerror(errno), STDERR_FILENO);
+		ft_putstr_fd("\n", STDERR_FILENO);
+		exit(1);
 	}
 	ptr_list = gc_list();
 	ft_lstadd_front(&ptr_list[context], new);
