@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_input.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:10:22 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/22 14:40:20 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/22 16:41:12 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,31 +45,18 @@ void	track_quote_status(int *quote_flag, char *quote_type, char c, int *j)
 	}
 }
 
-int	add_to_inputlist(t_list **head, char **line, int start, int len)
+void	add_to_inputlist(t_list **head, char **line, int start, int len)
 {
 	char	*argm;
 	t_list	*new;
 
 	argm = ft_substr(*line, start, len, PARSING);
-	if (!argm)
-	{
-		ft_lstclear(head, free);
-		free(*line);
-		return (0);
-	}
 	new = ft_lstnew(argm, PARSING);
-	if (!new)
-	{
-		free(*line);
-		free(argm);
-		ft_lstclear(head, free);
-		return (0);
-	}
 	ft_lstadd_back(head, new);
-	return (1);
 }
 
-int	loop_to_break_points(char **line, t_idx *idx, t_quote *quote, t_list **head)
+void	loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
+		t_list **head)
 {
 	int	tmp;
 
@@ -82,12 +69,9 @@ int	loop_to_break_points(char **line, t_idx *idx, t_quote *quote, t_list **head)
 		if (quote->flag % 2)
 			continue ;
 		tmp = case_splits(line, &(idx->i), &(idx->j), head);
-		if (!tmp)
-			return (0);
-		else if (tmp == 1)
+		if (tmp == 1)
 			break ;
 	}
-	return (1);
 }
 
 // give double char pointer becasue we need to free it after using
@@ -110,17 +94,13 @@ t_list	*split_input(char **line)
 		if (ft_isspace((*line)[idx.i]))
 			continue ;
 		idx.j = idx.i - 1;
-		if (!loop_to_break_points(line, &idx, &quote, &head))
-			return (NULL);
+		loop_to_break_points(line, &idx, &quote, &head);
 		if (!(*line)[idx.j])
 		{
-			if (!add_to_inputlist(&head, line, idx.i, (idx.j - idx.i)))
-				return (NULL);
-			free(*line);
+			add_to_inputlist(&head, line, idx.i, (idx.j - idx.i));
 			return (head);
 		}
 	}
-	free(*line);
 	return (head);
 }
 
