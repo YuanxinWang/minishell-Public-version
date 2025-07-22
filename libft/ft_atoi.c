@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 14:43:08 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 12:33:04 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/22 10:17:44 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,22 +57,20 @@ int	ft_atoi(const char *str)
 	int		j;
 	int		polarity;
 	int		num;
-	char	*input_str;
 
 	if (!str)
 		return (0);
-	input_str = (char *)str;
-	polarity = ft_check_polarity(&input_str);
+	polarity = ft_check_polarity((char **)&str);
 	num = 0;
 	i = 0;
-	if (input_str[i] >= '0' && input_str[i] <= '9')
+	if (str[i] >= '0' && str[i] <= '9')
 	{
-		while (input_str[i] >= '0' && input_str[i] <= '9')
+		while (str[i] >= '0' && str[i] <= '9')
 			i++;
 		j = 0;
 		while (i > 0)
 		{
-			num += (input_str[j] - '0') * ft_potenz(i);
+			num += (str[j] - '0') * ft_potenz(i);
 			j++;
 			i--;
 		}

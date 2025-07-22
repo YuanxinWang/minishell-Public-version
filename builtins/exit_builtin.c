@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 11:51:27 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:38:55 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	exit_builtin(char **arg)
 // {
 // 	char **arg;
 
-// 	arg = gc_malloc(sizeof(char *) * 2, ENV);
+// arg = gc_malloc(sizeof(char *) * 2, ENV);
 // 	arg[0] = "34";
 // 	arg[1] = NULL;
 // 	exit_builtin(arg);

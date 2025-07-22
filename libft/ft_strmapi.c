@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strmapi.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 10:51:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/14 13:20:58 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/22 10:10:08 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char),
+			t_gc_context context)
 {
 	size_t	i;
 	char	*str;
@@ -22,7 +23,7 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	i = 0;
 	while (s[i])
 		i++;
-	str = malloc((i + 1) * sizeof(char));
+	str = gc_malloc((i + 1) * sizeof(char), context);
 	if (str == NULL)
 		return (NULL);
 	i = 0;

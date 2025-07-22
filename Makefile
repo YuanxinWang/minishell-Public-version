@@ -9,18 +9,18 @@ NAME		=	minishell
 VPATH		=	./parsing:./execution:./utils:./builtins
 
 SRCS		=	minishell.c \
-				execution/execute.c	\
-				execution/exec_cmd.c	\
-				execution/exec_pipe.c	\
-				execution/exec_redir.c	\
-				execution/exec_builtin.c \
-				builtins/exit_builtin.c	\
-				builtins/echo_builtin.c \
-				builtins/pwd_builtin.c	\
-				builtins/cd_builtin.c	\
-				utils/garbage_collector.c \
-				utils/error_handler.c \
-        split_input.c \
+				execute.c	\
+				exec_cmd.c	\
+				exec_pipe.c	\
+				exec_redir.c	\
+				exec_builtin.c \
+				exit_builtin.c	\
+				echo_builtin.c \
+				pwd_builtin.c	\
+				cd_builtin.c	\
+				env_handler.c	\
+				error_handler.c \
+        		split_input.c \
 				split_helping_functions.c \
 				split_cases.c \
 				take_input.c
