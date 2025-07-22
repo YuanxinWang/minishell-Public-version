@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 11:44:51 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/21 18:34:32 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/22 11:39:21 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,7 +144,7 @@ t_sh_prompt	**build_tree(t_token *arg, t_sh_prompt **array, int end_idx, int *co
 	(*array)[*count] = *tree;
 	(*count)++;
 	free(tree);
-	// maybe free tokcen arry;
+	// maybe free token arry;
 	return (array);
 }
 
