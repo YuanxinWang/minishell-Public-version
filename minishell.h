@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
 /*   Updated: 2025/07/22 17:18:58 by mausperg         ###   ########.fr       */
@@ -105,6 +105,16 @@ typedef struct s_idx
 	int	i;
 	int	j;
 }	t_idx;
+
+typedef struct type_count
+{
+	int	pipe_count;
+	int	in_rdrct_count;
+	int	out_rdrct_count;
+	int	apd_rdrct_count;
+	int	here_doc_count;
+	int	all_count; // total number of tokens
+}	t_type_count;
 
 /////////////////////////////////__parsing__////////////////////////////////////
 char		*take_user_input(char *promt);
