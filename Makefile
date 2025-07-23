@@ -1,7 +1,7 @@
 CC			=	cc
 CFLAGS		=	-Wall -Werror -Wextra -g
 #CFLAGS		+=  -g -fsanitize=thread
-#CFLAGS		+=  -g -fsanitize=address
+CFLAGS		+=  -g -fsanitize=address
 
 NAME		=	minishell
 
@@ -19,6 +19,7 @@ SRCS		=	minishell.c \
 				pwd_builtin.c	\
 				cd_builtin.c	\
 				env_handler.c	\
+				env_utils.c		\
 				error_handler.c \
         		split_input.c \
 				split_helping_functions.c \

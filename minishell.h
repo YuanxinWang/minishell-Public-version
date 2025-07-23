@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 17:18:58 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 10:37:39 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,7 +161,10 @@ void		error_exit(char *command, char *error_massage, int error_code);
 void		clean_exit(int exit_code);
 
 // ENV Handler
+t_list		**env_holder();
 void		init_env(char **env);
+char		**split_env(char *env, t_gc_context context);
+t_list		*find_env(const char *name);
 char		*ft_getenv(const char *name, t_gc_context context);
 void		ft_setenv(const char *name, const char *value, int overwrite);
 int			ft_unsetenv(const char *name);
