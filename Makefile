@@ -8,22 +8,13 @@ NAME		=	minishell
 
 VPATH		=	./parsing:./execution:./utils:./builtins
 
-SRCS		=	minishell.c \
-				execute.c	\
-				exec_cmd.c	\
-				exec_pipe.c	\
-				exec_redir.c	\
-				exec_builtin.c \
-				exit_builtin.c	\
-				echo_builtin.c \
-				pwd_builtin.c	\
-				cd_builtin.c	\
-				env_handler.c	\
-				error_handler.c \
+SRCS		=	error_handler.c \
         		split_input.c \
 				split_helping_functions.c \
 				split_cases.c \
-				take_input.c
+				take_input.c \
+				token.c \
+				build_ast.c
 
 LIB			=	./libft/libft.a \
 

@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 11:44:51 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/22 11:39:21 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/23 20:06:58 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,33 +16,28 @@
 t_type_count	*count_type(t_token *arg)
 {
 	t_type_count	*type_count;
-	int				i;
 
-	type_count = malloc(sizeof(t_type_count));
-	if (!type_count)
-		return (NULL); // TODO: clean exit
+	type_count = gc_malloc(sizeof(t_type_count), TOKEN);
 	type_count->pipe_count = 0;
 	type_count->in_rdrct_count = 0;
 	type_count->out_rdrct_count = 0;
 	type_count->apd_rdrct_count = 0;
 	type_count->here_doc_count = 0;
 	type_count->all_count = 0;
-	i = 0;
-	while (arg[i].content)
+	while (arg[type_count->all_count].content)
 	{
-		if (arg[i].token_type == PIPE_TOKEN)
+		if (arg[type_count->all_count].type == PIPE_TOKEN)
 			type_count->pipe_count++;
-		else if (arg[i].token_type == REDIRECT_IN)
+		else if (arg[type_count->all_count].type == REDIRECT_IN)
 			type_count->in_rdrct_count++;
-		else if (arg[i].token_type == REDIRECT_OUT)
+		else if (arg[type_count->all_count].type == REDIRECT_OUT)
 			type_count->out_rdrct_count++;
-		else if (arg[i].token_type == APPEND_REDIR)
+		else if (arg[type_count->all_count].type == APPEND_REDIR)
 			type_count->apd_rdrct_count++;
-		else if (arg[i].token_type == HERE_DOC_TOKEN)
+		else if (arg[type_count->all_count].type == HERE_DOC_TOKEN)
 			type_count->here_doc_count++;
-		i++;
+		(type_count->all_count)++;
 	}
-	type_count->all_count = i;
 	return (type_count);
 }
 
@@ -58,17 +53,12 @@ t_sh_prompt	*help_array(t_token *arg)
 	count = type_count->pipe_count + type_count->in_rdrct_count
 		+ type_count->out_rdrct_count + type_count->apd_rdrct_count
 		+ type_count->here_doc_count;
-	array = malloc(sizeof(t_sh_prompt) * (count + 1));
-	if (!array)
-	{
-		free(type_count);
-		return (NULL); // TODO: clean exit
-	}
+	array = gc_malloc(sizeof(t_sh_prompt) * (count + 1), TOKEN);
 	return (free(type_count), array);
 }
 
 // find the top of current chain, return the idx
-// return -1 if the chain is empty
+// TODO: return -1 if the chain is empty
 int	find_tree_top(t_token *arg, int end_idx)
 {
 	int				count;
@@ -100,50 +90,38 @@ int	find_tree_top(t_token *arg, int end_idx)
 t_sh_prompt	**build_tree(t_token *arg, t_sh_prompt **array, int end_idx, int *count)
 {
 	int			idx;
-	t_sh_prompt	*tree;
+	t_sh_prompt	*tree_top;
 	int			i;
 
 	i = 0;
 	idx = find_tree_top(arg, end_idx);
-	tree = malloc(sizeof(t_sh_prompt));
-	if (!tree)
-		return (NULL);
-		// TODO: clean exit
-	tree->type = arg[idx].token_type;
-	if (tree->type != WORD)
+	tree_top = gc_malloc(sizeof(t_sh_prompt), TOKEN);
+	tree_top->type = arg[idx].token_type;
+	if (tree_top->type != WORD)
 	{
-		tree->arg = malloc(sizeof(char *) * (end_idx - (idx + 1) + 1));
-		if (!tree->arg)
-			return (NULL);
-			// TODO: clean exit
+		tree_top->arg = gc_malloc(sizeof(char *) * (end_idx - idx), TOKEN);
 		while (i < (end_idx - (idx + 1)))
 		{
-			tree->arg[i] = arg[i + (idx + 1)].content;
+			tree_top->arg[i] = arg[i + (idx + 1)].content;
 			i++;
 		}
-		tree->arg[i] = NULL;
+		tree_top->arg[i] = NULL;
 	}
 	else
 	{
-		tree->arg = malloc(sizeof(char *) * (end_idx - idx + 1));
-		if (!tree->arg)
-			return (NULL);
-			// TODO: clean exit
+		tree_top->arg = gc_malloc(sizeof(char *) * (end_idx - idx + 1), TOKEN);
 		while (i < (end_idx - idx))
 		{
-			tree->arg[i] = ft_strdup(arg[i + idx].content);
-			if (!tree->arg[i])
-				return (NULL);
-				// TODO: clean exit
+			tree_top->arg[i] = ft_strdup(arg[i + idx].content, AST);
 			i++;
 		}
-		tree->arg[i] = NULL;
+		tree_top->arg[i] = NULL;
 	}
 	if (idx > 0)
 		build_tree(arg, array, idx, count);
-	(*array)[*count] = *tree;
+	(*array)[*count] = *tree_top;
 	(*count)++;
-	free(tree);
+	free(tree_top);
 	// maybe free token arry;
 	return (array);
 }

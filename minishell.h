@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 10:58:41 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/23 20:25:33 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,9 @@ typedef enum e_token_type
 
 typedef struct s_token
 {
-	t_token_type	token_type;
+	t_token_type	type;
 	char			*content;
+	int				prio;
 }	t_token;
 
 typedef enum e_operator
@@ -92,13 +93,13 @@ typedef struct s_shell_prompt
 	char						**arg;
 	struct s_shell_prompt		*left;
 	struct s_shell_prompt		*right;
-}						t_sh_prompt;
+}	t_sh_prompt;
 
 typedef struct s_global
 {
 	char	**env;
 	int		exit_code;
-}						t_global;
+}	t_global;
 
 typedef struct s_idx
 {
@@ -134,6 +135,10 @@ void	add_to_inputlist(t_list **head, char **line, int start, int len);
 void	loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
 			t_list **head);
 t_list	*split_input(char **line);
+
+int		judge_type(char *s);
+void	str_to_struct(t_token *token_arg, t_list *arg);
+t_token	*token_argument(t_list **arg);
 ////////////////////////////////__execution__///////////////////////////////////
 void	execute(t_global *global, t_sh_prompt *sh_promt);
 int		exec_cmd(t_global *global, t_sh_prompt *sh_promt);
@@ -153,14 +158,15 @@ int		cd_builtin(char **arg);
 
 //////////////////////////////////__utils__/////////////////////////////////////
 // Garbage Colector
-void		*gc_malloc(size_t size, t_gc_context context);
-void		gc_free_all(void);
-void		gc_free_context(t_gc_context context);
-void		gc_free_one(void *ptr, t_gc_context context);
+void	*gc_malloc(size_t size, t_gc_context context);
+void	gc_free_all(void);
+void	gc_free_context(t_gc_context context);
+void	gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
-void		print_error(char *command, char *error_massage, int error_code);
-void		error_exit(char *command, char *error_massage, int error_code);
-void		clean_exit(int exit_code);
+void	print_error(char *command, char *error_massage, int error_code);
+void	error_exit(char *command, char *error_massage, int error_code);
+void	clean_exit(int exit_code);
+void	syntax_error(char *token);
 
 #endif

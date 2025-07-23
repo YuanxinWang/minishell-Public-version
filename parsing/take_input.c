@@ -6,12 +6,13 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 13:30:50 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/22 16:16:57 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/23 13:33:45 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+// **!!** input is created by readline, and is not added in gc. Freed mannually.
 // on call: (no loop - only one valid input per call) - like get next line
 // print out promt (probably minishell path in our case)
 // take user input and store history
@@ -40,8 +41,6 @@ char	*take_user_input(char *promt)
 			if (*tmp == '\0')
 				continue ;
 			tmp = ft_strdup(tmp, PARSING);
-			if (!tmp)
-				return (free(input), NULL);
 			return (free(input), tmp);
 		}
 	}
