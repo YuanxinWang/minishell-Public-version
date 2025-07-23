@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 10:59:12 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 15:39:56 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,15 +18,10 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	(void)env;
 
-	init_env(env);
+	t_global global;
 
-	printf("%s\n", ft_getenv("USER", ENV));
-	ft_setenv("USER", "", true);
-	printf("%s\n", ft_getenv("USER", ENV));
-	ft_unsetenv("USER");
-	printf("%s\n", ft_getenv("USER", ENV));
-	gc_free_context(INIT_ENV);
+	//init_env(env);
 
-	gc_free_context(ENV);
+
   	return (EXIT_SUCCESS);
 }

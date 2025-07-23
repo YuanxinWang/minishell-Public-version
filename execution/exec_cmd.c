@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 11:13:09 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 14:00:42 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,13 +52,10 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 		if (sh_promt->arg[0][0] != '/' &&
 			ft_strncmp(sh_promt->arg[0], "./", 2) != 0)
 			cmd_path = get_path(sh_promt->arg[0]);
-		if (execve(cmd_path, sh_promt->arg, global->env) == -1)
-		{
-			if (cmd_path == NULL)
-				error_exit(sh_promt->arg[0], "command not found", 127);
-			else
-				error_exit(sh_promt->arg[0], strerror(errno), 127);
-		}
+		if (cmd_path == NULL)
+			error_exit(sh_promt->arg[0], "command not found", 127);
+		if (execve(cmd_path, sh_promt->arg, ft_getenv_array(true, EXEC)) == -1)
+			error_exit(sh_promt->arg[0], strerror(errno), 127);
 	}
 	waitpid(pid, &status, 0);
 	return (WEXITSTATUS(status));

@@ -6,11 +6,41 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 11:02:13 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 13:55:58 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+
+// evt. strdup for full copy of the env
+char	**ft_getenv_array(bool skip_emty_env, t_gc_context context)
+{
+	t_list	*lst;
+	char	**env;
+	int		count;
+
+	lst = env_holder()[0];
+	count = 0;
+	while (lst != NULL)
+	{
+		if (!skip_emty_env || split_env(lst->content, GETENV_ARRAY)[1] != NULL)
+			count++;
+		gc_free_context(GETENV_ARRAY);
+		lst = lst->next;
+	}
+	env = gc_malloc(sizeof(char *) * count + 1, context);
+	lst = env_holder()[0];
+	count = 0;
+	while (lst != NULL)
+	{
+		if (!skip_emty_env || split_env(lst->content, GETENV_ARRAY)[1] != NULL)
+			env[count++] = lst->content;
+		gc_free_context(GETENV_ARRAY);
+		lst = lst->next;
+	}
+	env[count] = NULL;
+	return (env);
+}
 
 char	*ft_getenv(const char *name, t_gc_context context)
 {
@@ -51,8 +81,6 @@ void	ft_setenv(const char *name, const char *value, int overwrite)
 	gc_free_context(SETENV);
 }
 
-// ToDo: Check if the use of a gc_collector is realy sensfull at this point...
-// maby it is better to have a normal libft and then a gc libft...
 int	ft_unsetenv(const char *name)
 {
 	t_list	*lst;

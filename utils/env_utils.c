@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 10:26:58 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 11:03:34 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 13:55:02 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 t_list	**env_holder()
 {
-	static t_list	*env;
+	static t_list	*env = NULL;
 
 	return (&env);
 }

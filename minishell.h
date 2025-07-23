@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 10:37:39 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 14:00:21 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,6 +165,7 @@ t_list		**env_holder();
 void		init_env(char **env);
 char		**split_env(char *env, t_gc_context context);
 t_list		*find_env(const char *name);
+char		**ft_getenv_array(bool skip_emty_env, t_gc_context context);
 char		*ft_getenv(const char *name, t_gc_context context);
 void		ft_setenv(const char *name, const char *value, int overwrite);
 int			ft_unsetenv(const char *name);
