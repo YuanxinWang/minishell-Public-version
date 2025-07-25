@@ -1,6 +1,6 @@
 CC			=	cc
 CFLAGS		=	-Wall -Werror -Wextra -g
-#CFLAGS		+=  -g -fsanitize=thread
+#CFLAGS		+=  -g -fsanitize=thread 
 #CFLAGS		+=  -g -fsanitize=address
 
 NAME		=	minishell
