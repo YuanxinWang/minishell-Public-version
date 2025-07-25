@@ -24,6 +24,7 @@ SRCS		=	minishell.c							\
 				env_handler.c						\
 				env_utils.c							\
 				error_handler.c						\
+				signal_handler.c					\
         		split_input.c						\
 				split_helping_functions.c 			\
 				split_cases.c						\

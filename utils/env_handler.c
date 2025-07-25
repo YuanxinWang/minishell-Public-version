@@ -6,13 +6,14 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 10:42:51 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 11:44:01 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
 // evt. strdup for full copy of the env
+// ToDo: evt. neu schreiben mit link list und ohen 2D array
 char	**ft_getenv_array(bool skip_emty_env, t_gc_context context)
 {
 	t_list	*lst;
@@ -42,6 +43,8 @@ char	**ft_getenv_array(bool skip_emty_env, t_gc_context context)
 	return (env);
 }
 
+/// @brief  The ft_getenv() function searches the environment list to find the environment variable name
+/// @return a pointer to the corresponding value string
 char	*ft_getenv(const char *name, t_gc_context context)
 {
 	t_list	*lst;
@@ -59,6 +62,11 @@ char	*ft_getenv(const char *name, t_gc_context context)
 }
 
 // ToDo: set it at the alphabetical
+/* 
+The  ft_setenv()  function adds the variable name to the environment with the value value, if name does not already exist.
+If name does exist in the environment, then its value is changed to value if overwrite is 1; if overwrite is 0, 
+then the value of name is not changed.
+*/
 void	ft_setenv(const char *name, const char *value, int overwrite)
 {
 	t_list	*lst;
@@ -82,6 +90,11 @@ void	ft_setenv(const char *name, const char *value, int overwrite)
 	gc_free_context(SETENV);
 }
 
+/*
+ The  ft_unsetenv() function deletes the variable name from the environment.
+ If name does not exist in the environment, then the function succeeds, and the environment is unchanged.
+*/
+/// @return zero on success, or -1 on error 
 int	ft_unsetenv(const char *name)
 {
 	t_list	*lst;

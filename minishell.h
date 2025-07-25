@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 11:08:46 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 14:02:58 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,7 @@ typedef struct s_global
 {
 	char	**env;
 	int		exit_code;
+	bool	is_child;
 }						t_global;
 
 typedef struct s_idx
@@ -172,5 +173,10 @@ char		**ft_getenv_array(bool skip_emty_env, t_gc_context context);
 char		*ft_getenv(const char *name, t_gc_context context);
 void		ft_setenv(const char *name, const char *value, int overwrite);
 int			ft_unsetenv(const char *name);
+
+// Signal Handler
+void		signal_init();
+void    	signal_ignore();
+void		signal_default();
 
 #endif
