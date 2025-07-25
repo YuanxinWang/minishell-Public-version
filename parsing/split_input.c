@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:10:22 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/23 14:35:48 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/25 17:02:37 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,3 +128,4 @@ t_list	*split_input(char **line)
 // }
 
 //  	echo 'hi' '\"h\"'ello >>>>>>>><>>||<<|>|||< bye|ke'vin'
+//	< server.log grep "ERROR" | sort | uniq > errors_sorted.txt

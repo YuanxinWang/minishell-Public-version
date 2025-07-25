@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 14:39:18 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/16 17:36:40 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/25 17:01:53 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,7 @@ bool	is_special_char(char c)
 
 bool	have_leftovers(char **line, int j)
 {
+	if (!j)
+		return (false);
 	return (!is_special_char((*line)[j - 1]));
 }
