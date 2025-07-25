@@ -1,29 +1,32 @@
 CC			=	cc
 CFLAGS		=	-Wall -Werror -Wextra -g
 #CFLAGS		+=  -g -fsanitize=thread
-CFLAGS		+=  -g -fsanitize=address
+#CFLAGS		+=  -g -fsanitize=address
 
 NAME		=	minishell
 
 
 VPATH		=	./parsing:./execution:./utils:./builtins
 
-SRCS		=	minishell.c \
-				execute.c	\
-				exec_cmd.c	\
-				exec_pipe.c	\
-				exec_redir.c	\
-				exec_builtin.c \
-				exit_builtin.c	\
-				echo_builtin.c \
-				pwd_builtin.c	\
-				cd_builtin.c	\
-				env_handler.c	\
-				env_utils.c		\
-				error_handler.c \
-        		split_input.c \
-				split_helping_functions.c \
-				split_cases.c \
+SRCS		=	minishell.c							\
+				execute.c							\
+				exec_cmd.c							\
+				exec_pipe.c							\
+				exec_redir.c						\
+				exec_builtin.c						\
+				exit_builtin.c						\
+				echo_builtin.c						\
+				pwd_builtin.c						\
+				cd_builtin.c						\
+				env_builtin.c						\
+				export_builtin.c					\
+				unset_builtin.c						\
+				env_handler.c						\
+				env_utils.c							\
+				error_handler.c						\
+        		split_input.c						\
+				split_helping_functions.c 			\
+				split_cases.c						\
 				take_input.c
 
 LIB			=	./libft/libft.a \

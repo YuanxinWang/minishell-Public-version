@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 15:39:56 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 11:12:52 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	(void)env;
 
-	t_global global;
+	//t_global global;
 
-	//init_env(env);
-
+	init_env(env);
+	
 
   	return (EXIT_SUCCESS);
 }

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 14:00:42 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 09:58:15 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ char	*get_path(char *cmd)
 	return (gc_free_context(GET_PATH), NULL);
 }
 
+// ToDo: remove (void)global;
 // execute a singel command linke {"ls", "-la"}
 int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 {
@@ -43,6 +44,7 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 	int		status;
 	char	*cmd_path;
 
+	(void)global;
 	cmd_path = sh_promt->arg[0];
 	pid = fork();
 	if (pid < 0)

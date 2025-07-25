@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 14:00:21 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 11:08:46 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,6 +152,9 @@ void		exit_builtin(char **arg);
 int			echo_builtin(char **arg);
 int			pwd_builtin(void);
 int			cd_builtin(char **arg);
+int			env_builtin(void);
+int			export_builtin(char **arg);
+int			unset_builtin(char **arg);
 
 //////////////////////////////////__utils__/////////////////////////////////////
 

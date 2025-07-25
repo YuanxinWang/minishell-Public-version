@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 13:23:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 15:39:23 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 10:59:10 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,28 +50,39 @@ static bool	is_valid_name(char *name)
 	return (true);
 }
 
+static void	print_export_error(char *arg)
+{
+	char	*error_msg;
+
+	error_msg = ft_strjoin("`", arg, EXPORT_BUILTIN);
+	error_msg = ft_strjoin(error_msg, "\': not a valid identifier",
+					EXPORT_BUILTIN);
+	print_error("export", error_msg, 1);
+	gc_free_context(EXPORT_BUILTIN);
+}
 
 int	export_builtin(char **arg)
 {
 	char	**env;
-	char	*error_msg;
+	int		return_code;
 
+	return_code = EXIT_SUCCESS;
 	if (*arg == NULL)
 		return (print_env());
 	while (*arg != NULL)
 	{
 		if (is_valid_name(*arg) == false)
 		{
-			error_msg = ft_strjoin("`", *arg, EXPORT_BUILTIN);
-			error_msg = ft_strjoin(error_msg, "\': not a valid identifier",
-							EXPORT_BUILTIN);
-			print_error("export", error_msg, 1);
-			return (gc_free_context(EXPORT_BUILTIN), EXIT_FAILURE);
+			print_export_error(*arg);
+			return_code = EXIT_FAILURE;
+			arg++;
+			continue;
 		}
 		env = split_env(*arg, EXPORT_BUILTIN);
-		ft_setenv(env[0], env[1], true);
+		if (env[1] != NULL)
+			ft_setenv(env[0], env[1], true);
 		gc_free_context(EXPORT_BUILTIN);
 		arg++;
 	}
-	return (EXIT_SUCCESS);
+	return (return_code);
 }

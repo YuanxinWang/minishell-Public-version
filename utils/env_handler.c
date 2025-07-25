@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 13:55:58 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 10:42:51 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,9 +64,10 @@ void	ft_setenv(const char *name, const char *value, int overwrite)
 	t_list	*lst;
 	char	*new_env;
 
-	new_env = (char *)name;
 	if (value != NULL)
 		new_env = ft_strjoin(ft_strjoin(name, "=", SETENV), value, INIT_ENV);
+	else
+		new_env = ft_strdup(name, INIT_ENV);
 	lst = find_env(name);
 	if (lst != NULL)
 	{
