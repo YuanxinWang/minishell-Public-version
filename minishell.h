@@ -174,4 +174,10 @@ void	error_exit(char *command, char *error_massage, int error_code);
 void	clean_exit(int exit_code);
 void	syntax_error(char *token);
 
+// ENV Handler
+void		init_env(char **env);
+char		*ft_getenv(const char *name, t_gc_context context);
+void		ft_setenv(const char *name, const char *value, int overwrite);
+int			ft_unsetenv(const char *name);
+
 #endif

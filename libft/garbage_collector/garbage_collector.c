@@ -43,28 +43,34 @@ void	*gc_malloc(size_t size, t_gc_context context)
 	return (ptr);
 }
 
-void	gc_free_one(void *ptr, t_gc_context context)
+// ToDo: dont loop thru all context if the ptr is alrady found
+void	gc_free(void *ptr)
 {
-	t_list	**ptr_list;
-	t_list	*lst;
-	t_list	*lst_before;
+	t_list			**ptr_list;
+	t_list			*lst;
+	t_list			*lst_before;
+	t_gc_context	context;
 
 	ptr_list = gc_list();
-	lst = ptr_list[context];
-	lst_before = NULL;
-	while (lst != NULL)
+	context = -1;
+	while (++context < GC_CONTEXT_COUNT)
 	{
-		if (lst->content == ptr)
+		lst = ptr_list[context];
+		lst_before = NULL;
+		while (lst != NULL)
 		{
-			if (lst_before == NULL)
-				ptr_list[context] = lst->next;
-			else
-				lst_before->next = lst->next;
-			ft_lstdelone(lst, free);
-			break ;
+			if (lst->content == ptr)
+			{
+				if (lst_before == NULL)
+					ptr_list[context] = lst->next;
+				else
+					lst_before->next = lst->next;
+				ft_lstdelone(lst, free);
+				break;
+			}
+			lst_before = lst;
+			lst = lst->next;
 		}
-		lst_before = lst;
-		lst = lst->next;
 	}
 }
 

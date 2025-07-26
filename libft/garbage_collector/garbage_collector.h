@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 10:23:33 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 11:26:59 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/22 16:00:38 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ typedef enum e_gc_context
 	ERROR,
 	INIT_ENV,
 	GETENV,
+	SETENV,
 	GC_CONTEXT_COUNT
 }	t_gc_context;
 
@@ -55,7 +56,7 @@ typedef enum e_gc_context
 void		*gc_malloc(size_t size, t_gc_context context);
 void		gc_free_all(void);
 void		gc_free_context(t_gc_context context);
-void		gc_free_one(void *ptr, t_gc_context context);
+void		gc_free(void *ptr);
 
 // Utils
 t_list		*gc_lstnew(void *content);
