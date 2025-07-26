@@ -10,11 +10,11 @@ VPATH		=	./parsing:./execution:./utils:./builtins
 
 SRCS		=	error_handler.c \
         		split_input.c \
-				split_helping_functions.c \
 				split_cases.c \
 				take_input.c \
+				bool_helping_functions.c \
 				token.c \
-				build_ast.c
+				mark_ast_order.c
 
 LIB			=	./libft/libft.a \
 
