@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   take_input.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 13:30:50 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/22 11:15:55 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 13:33:45 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+// **!!** input is created by readline, and is not added in gc. Freed mannually.
 // on call: (no loop - only one valid input per call) - like get next line
 // print out promt (probably minishell path in our case)
 // take user input and store history
@@ -30,7 +31,7 @@ char	*take_user_input(char *promt)
 			free(input);
 		input = readline(promt);
 		if (input == NULL)
-			return (NULL);
+			error_exit("parsing", "readline failed", 1);
 		if (input[0])
 		{
 			add_history(input);
@@ -40,8 +41,6 @@ char	*take_user_input(char *promt)
 			if (*tmp == '\0')
 				continue ;
 			tmp = ft_strdup(tmp, PARSING);
-			if (!tmp)
-				return (free(input), NULL);
 			return (free(input), tmp);
 		}
 	}

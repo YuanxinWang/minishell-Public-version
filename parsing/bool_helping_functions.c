@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   split_helping_functions.c                          :+:      :+:    :+:   */
+/*   bool_helping_functions.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 14:39:18 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/16 17:36:40 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/26 19:54:51 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,13 @@ bool	is_special_char(char c)
 
 bool	have_leftovers(char **line, int j)
 {
+	if (!j)
+		return (false);
 	return (!is_special_char((*line)[j - 1]));
+}
+
+bool	is_rdrct(char c)
+{
+	return (c == REDIRECT_IN || c == REDIRECT_OUT
+		|| c == APPEND || c == HERE_DOC_TOKEN);
 }
