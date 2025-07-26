@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 19:42:15 by yuanxin           #+#    #+#             */
-/*   Updated: 2025/07/25 14:26:16 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/26 19:26:24 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,8 @@ t_token	*token_argument(t_list **arg)
 // {
 // 	char	*input;
 // 	t_list	*result;
-// 	t_token *token;
+// 	t_token	*token;
+// 	int		i;
 
 // 	input = take_user_input("Please input: ");
 // 	result = split_input(&input);
@@ -96,10 +97,11 @@ t_token	*token_argument(t_list **arg)
 // 		return (1);
 // 	}
 // 	token = token_argument(&result);
-// 	int i = 0;
+// 	i = 0;
 // 	while (token[i].content != NULL)
 // 	{
-// 		printf("Token %d: Type = %d, Content = %s\n", i, token[i].type, token[i].content);
+// 		printf("Token %d: Type = %d, Content = %s\n",
+// 			i, token[i].type, token[i].content);
 // 		i++;
 // 	}
 // 	gc_free_all();

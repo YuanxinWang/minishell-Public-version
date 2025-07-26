@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 20:25:33 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/26 21:38:22 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,6 @@ typedef enum e_token_type
 	HERE_DOC_TOKEN
 }	t_token_type;
 
-typedef struct s_token
-{
-	t_token_type	type;
-	char			*content;
-	int				prio;
-}	t_token;
-
 typedef enum e_operator
 {
 	INPUT_REDIR,	// <
@@ -80,6 +73,20 @@ typedef enum e_operator
 	PIPE,			// |
 	COMMAND
 }	t_operator;
+
+typedef enum e_search_result
+{
+	ERROR_CASE,
+	NOT_FOUND,
+	FOUND
+}	t_search_result;
+
+typedef struct s_token
+{
+	t_token_type	type;
+	char			*content;
+	int				prio;
+}	t_token;
 
 typedef struct s_quote
 {
@@ -123,6 +130,7 @@ char	*take_user_input(char *promt);
 bool	ft_isspace(char c);
 bool	is_special_char(char c);
 bool	have_leftovers(char **line, int j);
+bool	is_rdrct(char c);
 
 void	split_leftovers(char **line, int *i, int *j, t_list **head);
 int		case_split_by_blank(char **line, int *i, int *j, t_list **head);
@@ -139,6 +147,13 @@ t_list	*split_input(char **line);
 int		judge_type(char *s);
 void	str_to_struct(t_token *token_arg, t_list *arg);
 t_token	*token_argument(t_list **arg);
+
+int		handle_rdrct(t_token *arg, int i, int end_idx, int *count);
+int		rect_to_right(t_token *arg, int beg_idx, int end_idx, int count_right);
+int		case_pipe(t_token *arg, int end_idx, int count);
+int		case_rdrct(t_token *arg, int end_idx, int count);
+int		order_the_tree(t_token *arg, int end_idx, int count);
+
 ////////////////////////////////__execution__///////////////////////////////////
 void	execute(t_global *global, t_sh_prompt *sh_promt);
 int		exec_cmd(t_global *global, t_sh_prompt *sh_promt);
