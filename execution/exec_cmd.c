@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 15:55:56 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/26 15:57:36 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,6 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 	else if (pid == 0)
 	{
 		signal_default();
-		global->is_child = true;
 		if (sh_promt->arg[0][0] != '/' &&
 			ft_strncmp(sh_promt->arg[0], "./", 2) != 0)
 			cmd_path = get_path(sh_promt->arg[0], EXEC_CMD);

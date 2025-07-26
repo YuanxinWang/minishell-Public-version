@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 10:53:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 14:09:11 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/26 16:03:08 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,7 @@ static pid_t	fork_left_node(t_global *global, t_sh_prompt *node, int *p_fd)
 
 	pid = fork();
 	if (pid < 0)
-	{
 		error_exit("pipe/fork", strerror(errno), 1);
-		return (EXIT_FAILURE);
-	}
 	if (pid == 0)
 	{
 		global->is_child = true;
@@ -40,10 +37,7 @@ static pid_t	fork_right_node(t_global *global, t_sh_prompt *node, int *p_fd)
 
 	pid = fork();
 	if (pid < 0)
-	{
 		error_exit("pipe/fork", strerror(errno), 1);
-		return (EXIT_FAILURE);
-	}
 	if (pid == 0)
 	{
 		global->is_child = true;

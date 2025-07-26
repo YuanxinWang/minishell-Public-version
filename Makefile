@@ -53,9 +53,6 @@ $(LIB):
 
 $(OBJ_DIR):
 		@mkdir $(OBJ_DIR)
-		@mkdir $(OBJ_DIR)/utils
-		@mkdir $(OBJ_DIR)/builtins
-		@mkdir $(OBJ_DIR)/execution
 
 $(OBJ_DIR)%.o: %.c
 		$(CC) $(CFLAGS) -c $< -o $@

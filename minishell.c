@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 16:00:54 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/26 16:04:59 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	main(int argc, char **argv, char **env)
 	global.env = env;
 
 	char *line = "";
-	while (strncmp(line, "start", 5) != 0)
+	while (strncmp(line, "ping", 5) != 0)
 	{
 		line = readline(">");
 	}
@@ -45,6 +45,24 @@ int	main(int argc, char **argv, char **env)
 	sh_promt1.right = NULL;
 
 	execute(&global, &sh_promt1);
+	execute(&global, &sh_promt1);
+	while (strncmp(line, "env", 5) != 0)
+	{
+		line = readline(">");
+	}
+	env_builtin();
+
+	while (strncmp(line, "pwd", 5) != 0)
+	{
+		line = readline(">");
+	}
+	pwd_builtin();
+
+	while (strncmp(line, "exit", 5) != 0)
+	{
+		line = readline(">");
+	}
+	exit_builtin(NULL);
 
 	gc_free_context(EXEC);
 	
