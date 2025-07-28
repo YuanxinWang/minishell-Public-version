@@ -6,13 +6,13 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 13:23:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 10:59:10 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 10:39:44 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static int		print_env()
+static int	print_env(void)
 {
 	t_list	*lst;
 	char	**env;
@@ -56,7 +56,7 @@ static void	print_export_error(char *arg)
 
 	error_msg = ft_strjoin("`", arg, EXPORT_BUILTIN);
 	error_msg = ft_strjoin(error_msg, "\': not a valid identifier",
-					EXPORT_BUILTIN);
+			EXPORT_BUILTIN);
 	print_error("export", error_msg, 1);
 	gc_free_context(EXPORT_BUILTIN);
 }
@@ -76,7 +76,7 @@ int	export_builtin(char **arg)
 			print_export_error(*arg);
 			return_code = EXIT_FAILURE;
 			arg++;
-			continue;
+			continue ;
 		}
 		env = split_env(*arg, EXPORT_BUILTIN);
 		if (env[1] != NULL)

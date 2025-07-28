@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/26 15:57:36 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 10:39:04 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,30 +36,36 @@ char	*get_path(char *cmd, t_gc_context context)
 	return (gc_free_context(GET_PATH), NULL);
 }
 
+static void	exec_command_in_child(t_sh_prompt *sh_promt)
+{
+	char	*cmd_path;
+
+	cmd_path = sh_promt->arg[0];
+	signal_default();
+	if (sh_promt->arg[0][0] != '/' &&
+		ft_strncmp(sh_promt->arg[0], "./", 2) != 0)
+		cmd_path = get_path(sh_promt->arg[0], EXEC_CMD);
+	if (cmd_path == NULL)
+		error_exit(sh_promt->arg[0], "command not found", 127);
+	if (execve(cmd_path, sh_promt->arg, ft_getenv_array(true, EXEC_CMD)) == -1)
+		error_exit(sh_promt->arg[0], strerror(errno), 127);
+}
+
 // ToDo: remove (void)global;
 // execute a singel command linke {"ls", "-la"}
 int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 {
 	pid_t	pid;
 	int		status;
-	char	*cmd_path;
 
 	(void)global;
-	cmd_path = sh_promt->arg[0];
 	signal_ignore();
 	pid = fork();
 	if (pid < 0)
 		error_exit(sh_promt->arg[0], strerror(errno), 1);
 	else if (pid == 0)
 	{
-		signal_default();
-		if (sh_promt->arg[0][0] != '/' &&
-			ft_strncmp(sh_promt->arg[0], "./", 2) != 0)
-			cmd_path = get_path(sh_promt->arg[0], EXEC_CMD);
-		if (cmd_path == NULL)
-			error_exit(sh_promt->arg[0], "command not found", 127);
-		if (execve(cmd_path, sh_promt->arg, ft_getenv_array(true, EXEC_CMD)) == -1)
-			error_exit(sh_promt->arg[0], strerror(errno), 127);
+		exec_command_in_child(sh_promt);
 	}
 	waitpid(pid, &status, 0);
 	if (global->is_child == false)

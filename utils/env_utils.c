@@ -6,13 +6,13 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 10:26:58 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 13:55:02 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 10:28:17 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-t_list	**env_holder()
+t_list	**env_holder(void)
 {
 	static t_list	*env = NULL;
 
@@ -42,7 +42,7 @@ char	**split_env(char *env, t_gc_context context)
 	while (env[i] != '=' && env[i] != '\0')
 		i++;
 	if (env[i] == '=')
-		env_split[1] = ft_strdup(&env[i+1], context);
+		env_split[1] = ft_strdup(&env[i + 1], context);
 	if (env[i] == '\0')
 		env_split[1] = NULL;
 	env_split[0] = gc_malloc(sizeof(char) * (i + 1), context);

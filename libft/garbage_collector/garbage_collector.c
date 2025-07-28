@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 09:30:15 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 10:31:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	gc_free(void *ptr)
 				else
 					lst_before->next = lst->next;
 				ft_lstdelone(lst, free);
-				break;
+				break ;
 			}
 			lst_before = lst;
 			lst = lst->next;

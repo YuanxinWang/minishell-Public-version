@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 14:02:58 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 10:41:46 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,7 +165,7 @@ void		error_exit(char *command, char *error_massage, int error_code);
 void		clean_exit(int exit_code);
 
 // ENV Handler
-t_list		**env_holder();
+t_list		**env_holder(void);
 void		init_env(char **env);
 char		**split_env(char *env, t_gc_context context);
 t_list		*find_env(const char *name);
@@ -175,8 +175,8 @@ void		ft_setenv(const char *name, const char *value, int overwrite);
 int			ft_unsetenv(const char *name);
 
 // Signal Handler
-void		signal_init();
-void    	signal_ignore();
-void		signal_default();
+void		signal_init(void);
+void		signal_ignore(void);
+void		signal_default(void);
 
 #endif
