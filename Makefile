@@ -30,8 +30,9 @@ SRCS		=	minishell.c							\
 				take_input.c            			\
         		mark_ast_order.c       				\
         		bool_helping_functions.c 			\
-        		token.c
-
+        		token.c \
+            build_ast.c \
+				from_input_to_ast.c
 
 LIB			=	./libft/libft.a \
 
