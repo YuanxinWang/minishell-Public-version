@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 19:18:36 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/28 13:01:15 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 14:09:11 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,3 +139,5 @@ int	main(void)
 	}
 	return (gc_free_all(), 0);
 }
+
+// < server.log grep "ERROR" | sort | uniq > errors_sorted.txt
