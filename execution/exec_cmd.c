@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 10:39:04 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 15:45:00 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ char	*get_path(char *cmd, t_gc_context context)
 		path_tmp = ft_strjoin(path_spilt[i], "/", GET_PATH);
 		path = ft_strjoin(path_tmp, cmd, context);
 		gc_free(path_tmp);
-		if (access(path, F_OK | X_OK) == 0)
+		if (access(path, F_OK) == 0)
 			return (gc_free_context(GET_PATH), path);
 		gc_free(path);
 	}
@@ -48,7 +48,11 @@ static void	exec_command_in_child(t_sh_prompt *sh_promt)
 	if (cmd_path == NULL)
 		error_exit(sh_promt->arg[0], "command not found", 127);
 	if (execve(cmd_path, sh_promt->arg, ft_getenv_array(true, EXEC_CMD)) == -1)
+	{
+		if (errno == EACCES)
+			error_exit(sh_promt->arg[0], strerror(errno), 126);
 		error_exit(sh_promt->arg[0], strerror(errno), 127);
+	}
 }
 
 // ToDo: remove (void)global;
@@ -62,7 +66,7 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 	signal_ignore();
 	pid = fork();
 	if (pid < 0)
-		error_exit(sh_promt->arg[0], strerror(errno), 1);
+		error_exit("fork", strerror(errno), 1);
 	else if (pid == 0)
 	{
 		exec_command_in_child(sh_promt);

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 12:47:14 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 14:48:14 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,7 +159,7 @@ bool		is_builtin(t_sh_prompt *node);
 int			exec_builtin(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
-void		exit_builtin(char **arg);
+int			exit_builtin(char **arg);
 int			echo_builtin(char **arg);
 int			pwd_builtin(void);
 int			cd_builtin(char **arg);

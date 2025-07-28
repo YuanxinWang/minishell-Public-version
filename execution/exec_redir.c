@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 13:47:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 14:00:27 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 15:44:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static int	create_redir(t_global *global, t_sh_prompt *node, int src_fd,
 	backup_fd = dup(dst_fd);
 	if (backup_fd == -1)
 	{
-		error_exit("create_redir/dup", strerror(errno), 1);
+		error_exit("dup", strerror(errno), 1);
 	}
 	dup2(src_fd, dst_fd);
 	close(src_fd);
@@ -38,7 +38,7 @@ int	create_input_redir(t_global *global, t_sh_prompt *node)
 	fd = open(node->arg[0], O_RDONLY);
 	if (fd == -1)
 	{
-		error_exit("input_redir/open", strerror(errno), 1);
+		error_exit("open", strerror(errno), 1);
 	}
 	return (create_redir(global, node, fd, STDIN_FILENO));
 }
@@ -50,7 +50,7 @@ int	create_output_redir(t_global *global, t_sh_prompt *node)
 	fd = open(node->arg[0], O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd == -1)
 	{
-		error_exit("create_output_redir/open", strerror(errno), 1);
+		error_exit("open", strerror(errno), 1);
 	}
 	return (create_redir(global, node, fd, STDOUT_FILENO));
 }
@@ -62,7 +62,7 @@ int	create_append_redir(t_global *global, t_sh_prompt *node)
 	fd = open(node->arg[0], O_WRONLY | O_CREAT | O_APPEND, 0644);
 	if (fd == -1)
 	{
-		error_exit("create_append_redir/open", strerror(errno), 1);
+		error_exit("open", strerror(errno), 1);
 	}
 	return (create_redir(global, node, fd, STDOUT_FILENO));
 }

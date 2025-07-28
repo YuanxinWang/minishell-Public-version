@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 18:38:55 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 14:49:30 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static bool	is_above_int_limit(char *int_str)
 
 // give its struct which tells how the process comand heis dier was called
 // in place of exit() should still be freed ferschiedene things
-void	exit_builtin(char **arg)
+int	exit_builtin(char **arg)
 {
 	if (arg == NULL || arg[0] == NULL)
 	{
@@ -65,14 +65,13 @@ void	exit_builtin(char **arg)
 		clean_exit(EXIT_SUCCESS);
 	}
 	if (arg[1] != NULL)
-		print_error("exit", "too many arguments", 1);
+		return(print_error("exit", "too many arguments", 1), 1);
 	if (is_str_numeric(arg[0]) && !is_above_int_limit(arg[0]))
 	{
 		ft_putendl_fd("exit", STDOUT_FILENO);
 		clean_exit(ft_atoi(arg[0]));
 	}
-	else
-		print_error("exit", "numeric argument required", 2);
+	return(print_error("exit", "numeric argument required", 2), 2);
 }
 
 // int main()

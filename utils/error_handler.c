@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 10:03:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 13:07:57 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 15:29:19 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ void	error_exit(char *command, char *error_massage, int error_code)
 	gc_free_all();
 	rl_clear_history();
 	signal_default();
+	fflush (stdout);
+	fflush (stderr);
 	exit(error_code);
 }
 
@@ -41,6 +43,8 @@ void	clean_exit(int exit_code)
 	gc_free_all();
 	rl_clear_history();
 	signal_default();
+	fflush (stdout);
+	fflush (stderr);
 	exit(exit_code);
 }
 
