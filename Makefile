@@ -1,6 +1,6 @@
 CC			=	cc
 CFLAGS		=	-Wall -Werror -Wextra -g
-#CFLAGS		+=  -g -fsanitize=thread
+#CFLAGS		+=  -g -fsanitize=thread 
 #CFLAGS		+=  -g -fsanitize=address
 
 NAME		=	minishell
@@ -25,10 +25,14 @@ SRCS		=	minishell.c							\
 				env_utils.c							\
 				error_handler.c						\
 				signal_handler.c					\
-        		split_input.c						\
+        split_input.c						\
 				split_helping_functions.c 			\
 				split_cases.c						\
-				take_input.c
+				take_input.c            \
+        mark_ast_order.c        \
+        bool_helping_functions.c \
+        token.c
+
 
 LIB			=	./libft/libft.a \
 

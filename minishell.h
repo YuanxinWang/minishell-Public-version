@@ -64,12 +64,6 @@ typedef enum e_token_type
 	HERE_DOC_TOKEN
 }	t_token_type;
 
-typedef struct s_token
-{
-	t_token_type	token_type;
-	char			*content;
-}	t_token;
-
 typedef enum e_operator
 {
 	INPUT_REDIR,	// <
@@ -79,6 +73,20 @@ typedef enum e_operator
 	PIPE,			// |
 	COMMAND
 }	t_operator;
+
+typedef enum e_search_result
+{
+	ERROR_CASE,
+	NOT_FOUND,
+	FOUND
+}	t_search_result;
+
+typedef struct s_token
+{
+	t_token_type	type;
+	char			*content;
+	int				prio;
+}	t_token;
 
 typedef struct s_quote
 {
@@ -92,7 +100,7 @@ typedef struct s_shell_prompt
 	char						**arg;
 	struct s_shell_prompt		*left;
 	struct s_shell_prompt		*right;
-}						t_sh_prompt;
+}	t_sh_prompt;
 
 typedef struct s_global
 {
@@ -107,46 +115,46 @@ typedef struct s_idx
 	int	j;
 }	t_idx;
 
-typedef struct type_count
-{
-	int	pipe_count;
-	int	in_rdrct_count;
-	int	out_rdrct_count;
-	int	apd_rdrct_count;
-	int	here_doc_count;
-	int	all_count; // total number of tokens
-}	t_type_count;
-
 /////////////////////////////////__parsing__////////////////////////////////////
-char		*take_user_input(char *promt);
+char	*take_user_input(char *promt);
 
-bool		ft_isspace(char c);
-bool		is_special_char(char c);
-bool		have_leftovers(char **line, int j);
+bool	ft_isspace(char c);
+bool	is_special_char(char c);
+bool	have_leftovers(char **line, int j);
+bool	is_rdrct(char c);
 
-int			split_leftovers(char **line, int *i, int *j, t_list **head);
-int			case_split_by_blank(char **line, int *i, int *j, t_list **head);
-int			case_split_by_rdrct(char **line, int *i, int *j, t_list **head);
-int			case_split_by_pipe(char **line, int *i, int *j, t_list **head);
-int			case_splits(char **line, int *i, int *j, t_list **head);
+void	split_leftovers(char **line, int *i, int *j, t_list **head);
+int		case_split_by_blank(char **line, int *i, int *j, t_list **head);
+int		case_split_by_rdrct(char **line, int *i, int *j, t_list **head);
+int		case_split_by_pipe(char **line, int *i, int *j, t_list **head);
+int		case_splits(char **line, int *i, int *j, t_list **head);
 
-void		track_quote_status(int *quote_flag, char *quote_type,
-				char c, int *j);
-int			add_to_inputlist(t_list **head, char **line, int start, int len);
-int			loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
-				t_list **head);
-t_list		*split_input(char **line);
+void	track_quote_status(int *quote_flag, char *quote_type, char c, int *j);
+void	add_to_inputlist(t_list **head, char **line, int start, int len);
+void	loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
+			t_list **head);
+t_list	*split_input(char **line);
+
+int		judge_type(char *s);
+void	str_to_struct(t_token *token_arg, t_list *arg);
+t_token	*token_argument(t_list **arg);
+
+int		handle_rdrct(t_token *arg, int i, int end_idx, int *count);
+int		rect_to_right(t_token *arg, int beg_idx, int end_idx, int count_right);
+int		case_pipe(t_token *arg, int end_idx, int count);
+int		case_rdrct(t_token *arg, int end_idx, int count);
+int		order_the_tree(t_token *arg, int end_idx, int count);
 
 ////////////////////////////////__execution__///////////////////////////////////
-void		execute(t_global *global, t_sh_prompt *sh_promt);
-int			exec_cmd(t_global *global, t_sh_prompt *sh_promt);
-int			traverse_ast(t_global *global, t_sh_prompt *node);
-int			create_pipe(t_global *global, t_sh_prompt *node);
-int			create_input_redir(t_global *global, t_sh_prompt *node);
-int			create_output_redir(t_global *global, t_sh_prompt *node);
-int			create_append_redir(t_global *global, t_sh_prompt *node);
-bool		is_builtin(t_sh_prompt *node);
-int			exec_builtin(t_global *global, t_sh_prompt *node);
+void	execute(t_global *global, t_sh_prompt *sh_promt);
+int		exec_cmd(t_global *global, t_sh_prompt *sh_promt);
+int		traverse_ast(t_global *global, t_sh_prompt *node);
+int		create_pipe(t_global *global, t_sh_prompt *node);
+int		create_input_redir(t_global *global, t_sh_prompt *node);
+int		create_output_redir(t_global *global, t_sh_prompt *node);
+int		create_append_redir(t_global *global, t_sh_prompt *node);
+bool	is_builtin(t_sh_prompt *node);
+int		exec_builtin(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
 void		exit_builtin(char **arg);
@@ -158,11 +166,17 @@ int			export_builtin(char **arg);
 int			unset_builtin(char **arg);
 
 //////////////////////////////////__utils__/////////////////////////////////////
+// Garbage Colector
+void	*gc_malloc(size_t size, t_gc_context context);
+void	gc_free_all(void);
+void	gc_free_context(t_gc_context context);
+void	gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
-void		print_error(char *command, char *error_massage, int error_code);
-void		error_exit(char *command, char *error_massage, int error_code);
-void		clean_exit(int exit_code);
+void	print_error(char *command, char *error_massage, int error_code);
+void	error_exit(char *command, char *error_massage, int error_code);
+void	clean_exit(int exit_code);
+void	syntax_error(char *token);
 
 // ENV Handler
 t_list		**env_holder(void);
