@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 10:23:33 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 16:00:38 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 15:54:09 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,19 @@ typedef enum e_gc_context
 	PARSING,
 	TOKEN,
 	AST,
-	ENV,
 	EXEC,
+	EXEC_CMD,
 	ERROR,
+	ENV,
 	INIT_ENV,
+	FIND_ENV,
+	GETENV_ARRAY,
 	GETENV,
 	SETENV,
+	UNSETENV,
+	GET_PATH,
+	EXPORT_BUILTIN,
+	ENV_BUILTIN,
 	GC_CONTEXT_COUNT
 }	t_gc_context;
 

@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
 /*   Updated: 2025/07/28 20:08:55 by yuawang          ###   ########.fr       */
@@ -106,7 +106,8 @@ typedef struct s_global
 {
 	char	**env;
 	int		exit_code;
-}	t_global;
+	bool	is_child;
+}						t_global;
 
 typedef struct s_idx
 {
@@ -150,39 +151,51 @@ int		build_right(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx);
 t_sh_prompt	*from_input_to_ast(char *prompt);
 
 ////////////////////////////////__execution__///////////////////////////////////
-void	execute(t_global *global, t_sh_prompt *sh_promt);
-int		exec_cmd(t_global *global, t_sh_prompt *sh_promt);
-int		traverse_ast(t_global *global, t_sh_prompt *node);
-int		create_pipe(t_global *global, t_sh_prompt *node);
-int		create_input_redir(t_global *global, t_sh_prompt *node);
-int		create_output_redir(t_global *global, t_sh_prompt *node);
-int		create_append_redir(t_global *global, t_sh_prompt *node);
-bool	is_builtin(t_sh_prompt *node);
-int		exec_builtin(t_global *global, t_sh_prompt *node);
+void		execute(t_global *global, t_sh_prompt *sh_promt);
+int			exec_cmd(t_global *global, t_sh_prompt *sh_promt);
+int			traverse_ast(t_global *global, t_sh_prompt *node);
+int			create_pipe(t_global *global, t_sh_prompt *node);
+int			create_input_redir(t_global *global, t_sh_prompt *node);
+int			create_output_redir(t_global *global, t_sh_prompt *node);
+int			create_append_redir(t_global *global, t_sh_prompt *node);
+bool		is_builtin(t_sh_prompt *node);
+int			exec_builtin(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
-void	exit_builtin(char **arg);
-int		echo_builtin(char **arg);
-int		pwd_builtin(void);
-int		cd_builtin(char **arg);
+void		exit_builtin(char **arg);
+int			echo_builtin(char **arg);
+int			pwd_builtin(void);
+int			cd_builtin(char **arg);
+int			env_builtin(void);
+int			export_builtin(char **arg);
+int			unset_builtin(char **arg);
 
 //////////////////////////////////__utils__/////////////////////////////////////
 // Garbage Colector
-void	*gc_malloc(size_t size, t_gc_context context);
-void	gc_free_all(void);
-void	gc_free_context(t_gc_context context);
-void	gc_free_one(void *ptr, t_gc_context context);
+void		*gc_malloc(size_t size, t_gc_context context);
+void		gc_free_all(void);
+void		gc_free_context(t_gc_context context);
+void		gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
-void	print_error(char *command, char *error_massage, int error_code);
-void	error_exit(char *command, char *error_massage, int error_code);
-void	clean_exit(int exit_code);
-void	syntax_error(char *token);
+void		print_error(char *command, char *error_massage, int error_code);
+void		error_exit(char *command, char *error_massage, int error_code);
+void		clean_exit(int exit_code);
+void		syntax_error(char *token);
 
 // ENV Handler
+t_list		**env_holder(void);
 void		init_env(char **env);
+char		**split_env(char *env, t_gc_context context);
+t_list		*find_env(const char *name);
+char		**ft_getenv_array(bool skip_emty_env, t_gc_context context);
 char		*ft_getenv(const char *name, t_gc_context context);
 void		ft_setenv(const char *name, const char *value, int overwrite);
 int			ft_unsetenv(const char *name);
+
+// Signal Handler
+void		signal_init(void);
+void		signal_ignore(void);
+void		signal_default(void);
 
 #endif
