@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   garbage_collector.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 10:31:20 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 11:02:40 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ void	*gc_malloc(size_t size, t_gc_context context)
 }
 
 // ToDo: dont loop thru all context if the ptr is alrady found
+// ToDo: fix 26 lines
 void	gc_free(void *ptr)
 {
 	t_list			**ptr_list;
