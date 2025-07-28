@@ -6,18 +6,32 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 12:55:52 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/28 16:08:18 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 16:54:04 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+// norminette reason, using t_idx where idx.i is beg_idx and idx.j is end_idx
 int	build_right(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 {
 	int	i;
 	int	count;
 
 	i = idx.j;
+	while (i >= idx.i)
+	{
+		if (arg[i].prio == priority && is_rdrct(arg[i].type))
+		{
+			prompt->type = arg[i].type;
+			prompt->arg = gc_malloc(2 * sizeof(char *), AST);
+			prompt->arg[0] = ft_strdup(arg[i + 1].content, AST);
+			prompt->arg[1] = NULL;
+			prompt->right = NULL;
+		}
+		// TODO: continue looping to find left?? 
+		i--;
+	}
 }
 
 // norminette reason, using t_idx where idx.i is beg_idx and idx.j is end_idx
@@ -25,8 +39,8 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 {
 	int	i;
 	int	count;
-	int tmp;
-	int search_result;
+	int	tmp;
+	int	search_result;
 
 	i = idx.j - 1;
 	while (i >= idx.i)
@@ -35,16 +49,13 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 		{
 			prompt->type = arg[i].type;
 			if (prompt->type == PIPE_TOKEN)
-			{
-				prompt->arg = gc_malloc(sizeof(char *), AST);
-				prompt->arg[0] = NULL;
-			}
+				prompt->arg = NULL;
 			else if (is_rdrct(prompt->type))
 			{
-				prompt->type = arg[i].type;
 				prompt->arg = gc_malloc(2 * sizeof(char *), AST);
-				prompt->arg[0] = arg[i + 1].content;
+				prompt->arg[0] = ft_strdup(arg[i + 1].content, AST);
 				prompt->arg[1] = NULL;
+				prompt->right = NULL;
 			}
 			else
 			{
@@ -59,14 +70,21 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 				return (ERROR_CASE);
 			else if (search_result == NOT_FOUND)
 				prompt->left = NULL;
-			idx.i = i + 1;
-			if (idx.i == tmp)
-				return (syntax_error(arg[tmp].content), ERROR_CASE);
-			if (is_rdrct(prompt->type))
-				idx.i++;
-			idx.j = tmp;
-			if (build_right(arg, prompt->right, priority + 1, idx))
-			// build right
+// only pipe has right build
+			if (prompt->type == PIPE_TOKEN)
+			{
+				idx.i = i + 1;
+				if (idx.i == tmp)
+					return ((syntax_error(arg[tmp].content), ERROR_CASE), ERROR_CASE);
+				idx.j = tmp;
+				prompt->right = gc_malloc(sizeof(t_sh_prompt), AST);
+				search_result = build_right(arg, prompt->right, priority + 1, idx);
+				if (search_result == ERROR_CASE)
+					return (ERROR_CASE);
+				else if (search_result == NOT_FOUND)
+					prompt->right = NULL;
+				// TODO: single pointer cannot be set to NULL
+			}
 			return (FOUND);
 		}
 		i--;
