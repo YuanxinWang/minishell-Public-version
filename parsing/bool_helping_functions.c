@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 14:39:18 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/26 19:54:51 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 13:09:33 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ bool	have_leftovers(char **line, int j)
 	return (!is_special_char((*line)[j - 1]));
 }
 
-bool	is_rdrct(char c)
+bool	is_rdrct(t_token_type t)
 {
-	return (c == REDIRECT_IN || c == REDIRECT_OUT
-		|| c == APPEND || c == HERE_DOC_TOKEN);
+	return (t == REDIRECT_IN || t == REDIRECT_OUT
+		|| t == APPEND || t == HERE_DOC_TOKEN);
 }

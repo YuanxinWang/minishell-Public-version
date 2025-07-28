@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 19:18:36 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/26 21:43:35 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 13:01:15 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,36 +106,36 @@ int	order_the_tree(t_token *arg, int end_idx, int count)
 		return (1);
 }
 
-// int	count_in_main(t_token *arg)
-// {
-// 	int		count;
+int	count_in_main(t_token *arg)
+{
+	int		count;
 
-// 	count = 0;
-// 	while (arg[count].content != NULL)
-// 		count++;
-// 	return (count);
-// }
+	count = 0;
+	while (arg[count].content != NULL)
+		count++;
+	return (count);
+}
 
-// int	main(void)
-// {
-// 	char	*input;
-// 	t_list	*result;
-// 	t_token	*token;
-// 	int		i;
+int	main(void)
+{
+	char	*input;
+	t_list	*result;
+	t_token	*token;
+	int		i;
 
-// 	input = take_user_input("Please input: ");
-// 	result = split_input(&input);
-// 	if (!result)
-// 		return (printf("Error splitting input\n"), 1);
-// 	token = token_argument(&result);
-// 	if (!order_the_tree(token, count_in_main(token), 0))
-// 		return (printf("Error ordering the tree\n"), 1);
-// 	i = 0;
-// 	while (token[i].content != NULL)
-// 	{
-// 		printf("Token %d: Type = %d, Prio = %d, Content = %s\n",
-// 			i, token[i].type, token[i].prio, token[i].content);
-// 		i++;
-// 	}
-// 	return (gc_free_all(), 0);
-// }
+	input = take_user_input("Please input: ");
+	result = split_input(&input);
+	if (!result)
+		return (printf("Error splitting input\n"), 1);
+	token = token_argument(&result);
+	if (!order_the_tree(token, count_in_main(token), 0))
+		return (printf("Error ordering the tree\n"), 1);
+	i = 0;
+	while (token[i].content != NULL)
+	{
+		printf("Token %d: Type = %d, Prio = %d, Content = %s\n",
+			i, token[i].type, token[i].prio, token[i].content);
+		i++;
+	}
+	return (gc_free_all(), 0);
+}

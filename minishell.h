@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/26 21:57:04 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 13:09:51 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,7 +120,7 @@ char	*take_user_input(char *promt);
 bool	ft_isspace(char c);
 bool	is_special_char(char c);
 bool	have_leftovers(char **line, int j);
-bool	is_rdrct(char c);
+bool	is_rdrct(t_token_type t);
 
 void	split_leftovers(char **line, int *i, int *j, t_list **head);
 int		case_split_by_blank(char **line, int *i, int *j, t_list **head);
