@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 13:09:51 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 20:08:55 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,12 +66,12 @@ typedef enum e_token_type
 
 typedef enum e_operator
 {
+	COMMAND,
+	PIPE,			// |
 	INPUT_REDIR,	// <
 	OUTPUT_REDIR,	// >
 	APPEND_REDIR,	// >>
-	HERE_DOC,		// <<
-	PIPE,			// |
-	COMMAND
+	HERE_DOC		// <<
 }	t_operator;
 
 typedef enum e_search_result
@@ -143,6 +143,11 @@ int		rect_to_right(t_token *arg, int beg_idx, int end_idx, int count_right);
 int		case_pipe(t_token *arg, int end_idx, int count);
 int		case_rdrct(t_token *arg, int end_idx, int count);
 int		order_the_tree(t_token *arg, int end_idx, int count);
+int		count_in_main(t_token *arg);
+int		build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx);
+int		build_right(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx);
+
+t_sh_prompt	*from_input_to_ast(char *prompt);
 
 ////////////////////////////////__execution__///////////////////////////////////
 void	execute(t_global *global, t_sh_prompt *sh_promt);

@@ -14,7 +14,9 @@ SRCS		=	error_handler.c \
 				take_input.c \
 				bool_helping_functions.c \
 				token.c \
-				mark_ast_order.c
+				mark_ast_order.c \
+				build_ast.c \
+				from_input_to_ast.c
 
 LIB			=	./libft/libft.a \
 
