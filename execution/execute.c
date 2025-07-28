@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:59:38 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/18 10:35:31 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/25 14:06:59 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ int	traverse_ast(t_global *global, t_sh_prompt *node)
 
 void	execute(t_global *global, t_sh_prompt *sh_promt)
 {
+	global->is_child = false;
 	global->exit_code = traverse_ast(global, sh_promt);
 	printf("Exit Code: %d\n", global->exit_code);
 }

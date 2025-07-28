@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 11:01:03 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/16 11:18:46 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/23 12:07:02 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,16 @@ static void	print_arg(char **arg)
 int	echo_builtin(char **arg)
 {
 	bool	n_flag;
+	int		i;
 
 	n_flag = false;
 	if (arg != NULL && arg[0] != NULL)
 	{
-		if (ft_strncmp("-n", arg[0], 3) == 0)
+		i = -1;
+		while (ft_strncmp("-n", arg[++i], 3) == 0)
 			n_flag = true;
 		if (n_flag)
-			print_arg(&arg[1]);
+			print_arg(&arg[i]);
 		else
 		{
 			print_arg(arg);

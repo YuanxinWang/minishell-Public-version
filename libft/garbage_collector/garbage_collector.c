@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/23 14:19:46 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 10:31:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,8 @@ void	*gc_malloc(size_t size, t_gc_context context)
 		free(ptr);
 		free(new);
 		gc_free_all();
-		ft_putstr_fd("gc_malloc has failed: ", STDERR_FILENO);
-		ft_putstr_fd(strerror(errno), STDERR_FILENO);
-		ft_putstr_fd("\n", STDERR_FILENO);
-		exit(1);
+		ft_putstr_fd("gc_malloc: out of memory\n", STDERR_FILENO);
+		exit(2);
 	}
 	ptr_list = gc_list();
 	ft_lstadd_front(&ptr_list[context], new);
@@ -66,7 +64,7 @@ void	gc_free(void *ptr)
 				else
 					lst_before->next = lst->next;
 				ft_lstdelone(lst, free);
-				break;
+				break ;
 			}
 			lst_before = lst;
 			lst = lst->next;

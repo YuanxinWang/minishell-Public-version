@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 17:38:49 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 10:45:33 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,5 +17,7 @@ int	main(int argc, char **argv, char **env)
 	(void)argc;
 	(void)argv;
 	(void)env;
-  	return (EXIT_SUCCESS);
+	signal_init();
+	init_env(env);
+	return (EXIT_SUCCESS);
 }

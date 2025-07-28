@@ -8,13 +8,31 @@ NAME		=	minishell
 
 VPATH		=	./parsing:./execution:./utils:./builtins
 
-SRCS		=	error_handler.c \
-        		split_input.c \
-				split_cases.c \
-				take_input.c \
-				bool_helping_functions.c \
-				token.c \
-				mark_ast_order.c
+SRCS		=	minishell.c							\
+				execute.c							\
+				exec_cmd.c							\
+				exec_pipe.c							\
+				exec_redir.c						\
+				exec_builtin.c						\
+				exit_builtin.c						\
+				echo_builtin.c						\
+				pwd_builtin.c						\
+				cd_builtin.c						\
+				env_builtin.c						\
+				export_builtin.c					\
+				unset_builtin.c						\
+				env_handler.c						\
+				env_utils.c							\
+				error_handler.c						\
+				signal_handler.c					\
+        split_input.c						\
+				split_helping_functions.c 			\
+				split_cases.c						\
+				take_input.c            \
+        mark_ast_order.c        \
+        bool_helping_functions.c \
+        token.c
+
 
 LIB			=	./libft/libft.a \
 
@@ -39,9 +57,6 @@ $(LIB):
 
 $(OBJ_DIR):
 		@mkdir $(OBJ_DIR)
-		@mkdir $(OBJ_DIR)/utils
-		@mkdir $(OBJ_DIR)/builtins
-		@mkdir $(OBJ_DIR)/execution
 
 $(OBJ_DIR)%.o: %.c
 		$(CC) $(CFLAGS) -c $< -o $@

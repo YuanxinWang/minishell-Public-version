@@ -6,108 +6,123 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 17:32:41 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 10:29:49 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static t_list	*g_env;
-
-// ToDo: free wenn ft_lstnew faild free ft_spilt() env.
-void	init_env(char **env)
+// evt. strdup for full copy of the env
+// ToDo: evt. neu schreiben mit link list und ohen 2D array
+char	**ft_getenv_array(bool skip_emty_env, t_gc_context context)
 {
-	t_list	*new_list;
+	t_list	*lst;
+	char	**env;
+	int		count;
 
-	while (*env != NULL)
+	lst = env_holder()[0];
+	count = 0;
+	while (lst != NULL)
 	{
-		new_list = ft_lstnew(ft_strdup(*env, INIT_ENV), INIT_ENV);
-		ft_lstadd_back(&g_env, new_list);
-		env++;
+		if (!skip_emty_env || split_env(lst->content, GETENV_ARRAY)[1] != NULL)
+			count++;
+		gc_free_context(GETENV_ARRAY);
+		lst = lst->next;
 	}
+	env = gc_malloc(sizeof(char *) * count + 1, context);
+	lst = env_holder()[0];
+	count = 0;
+	while (lst != NULL)
+	{
+		if (!skip_emty_env || split_env(lst->content, GETENV_ARRAY)[1] != NULL)
+			env[count++] = lst->content;
+		gc_free_context(GETENV_ARRAY);
+		lst = lst->next;
+	}
+	env[count] = NULL;
+	return (env);
 }
 
-void	free_env()
-{
-	gc_free_context(INIT_ENV);
-}
-
-// ft_getenv is returns a char * in the ENV context.
+/// @brief  The ft_getenv() function searches the environment list to find
+///	the environment variable name
+/// @return a pointer to the corresponding value string
 char	*ft_getenv(const char *name, t_gc_context context)
 {
 	t_list	*lst;
 	char	**env;
-	char	*return_env;
+	char	*envvalue;
 
-	lst = g_env;
-	while (lst != NULL)
-	{
-		env = ft_split(lst->content, '=', GETENV);
-		if (env != NULL && env[0] != NULL && ft_strncmp(name, env[0],
-				(ft_strlen(name) + 1)) == 0)
-		{
-			return_env = ft_strdup(env[1], context);
-			return (gc_free_context(GETENV), return_env);
-		}
-		lst = lst->next;
-	}
-	return (gc_free_context(GETENV), NULL);
+	lst = find_env(name);
+	if (lst == NULL)
+		return (NULL);
+	env = split_env(lst->content, GETENV);
+	if (env[1] == NULL)
+		return (gc_free_context(GETENV), NULL);
+	envvalue = ft_strdup(env[1], context);
+	return (gc_free_context(GETENV), envvalue);
 }
 
+// ToDo: set it at the alphabetical
+/* 
+The  ft_setenv()  function adds the variable name to the environment 
+with the value value, name does not already exist.
+If name does exist in the environment, then its value is changed to
+value if overwrite is 1; if overwrite is 0, 
+then the value of name is not changed.
+*/
 void	ft_setenv(const char *name, const char *value, int overwrite)
 {
 	t_list	*lst;
-	char	**env;
 	char	*new_env;
 
-	new_env = ft_strjoin(ft_strjoin(name, "=", SETENV), value, INIT_ENV);
-	lst = g_env;
-	while (lst != NULL)
+	if (value != NULL)
+		new_env = ft_strjoin(ft_strjoin(name, "=", SETENV), value, INIT_ENV);
+	else
+		new_env = ft_strdup(name, INIT_ENV);
+	lst = find_env(name);
+	if (lst != NULL)
 	{
-		env = ft_split(lst->content, '=', SETENV);
-		if (env != NULL && env[0] != NULL && ft_strncmp(name, env[0],
-				(ft_strlen(name) + 1)) == 0)
-		{
-			if (overwrite == false)
-				return ;
-			gc_free(lst->content);
-			lst->content = new_env;
-			gc_free_context(SETENV);
+		if (overwrite == false)
 			return ;
-		}
-		lst = lst->next;
+		gc_free(lst->content);
+		lst->content = new_env;
+		gc_free_context(SETENV);
+		return ;
 	}
-	ft_lstadd_back(&g_env, ft_lstnew(new_env, INIT_ENV));
+	ft_lstadd_back(env_holder(), ft_lstnew(new_env, INIT_ENV));
 	gc_free_context(SETENV);
 }
 
-// ToDo: Check if the use of a gc_collector is realy sensfull at this point...
-// maby it is better to have a normal libft and then a gc libft...
+/*
+ The  ft_unsetenv() function deletes the variable name from the environment.
+ If name does not exist in the environment, then the function succeeds, /
+ 	and the environment is unchanged.
+*/
+/// @return zero on success, or -1 on error 
 int	ft_unsetenv(const char *name)
 {
 	t_list	*lst;
 	t_list	*lst_before;
 	char	**env;
 
-
-	lst = g_env;
+	lst = env_holder()[0];
 	lst_before = NULL;
 	while (lst != NULL)
 	{
-		env = ft_split(lst->content, '=', SETENV);
+		env = split_env(lst->content, UNSETENV);
 		if (env != NULL && env[0] != NULL && ft_strncmp(name, env[0],
 				(ft_strlen(name) + 1)) == 0)
 		{
 			if (lst_before == NULL)
-				g_env = lst->next;
+				env_holder()[0] = lst->next;
 			else
 				lst_before->next = lst->next;
 			gc_free(lst->content);
 			gc_free(lst);
-			return (EXIT_SUCCESS);
+			return (gc_free_context(UNSETENV), EXIT_SUCCESS);
 		}
 		lst_before = lst;
 		lst = lst->next;
 	}
-	return (EXIT_FAILURE);
+	return (gc_free_context(UNSETENV), EXIT_FAILURE);
 }
