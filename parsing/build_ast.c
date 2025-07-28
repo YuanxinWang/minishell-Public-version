@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 12:55:52 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/28 14:44:34 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 16:08:18 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 			}
 			else if (is_rdrct(prompt->type))
 			{
+				prompt->type = arg[i].type;
 				prompt->arg = gc_malloc(2 * sizeof(char *), AST);
 				prompt->arg[0] = arg[i + 1].content;
 				prompt->arg[1] = NULL;
@@ -61,8 +62,10 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 			idx.i = i + 1;
 			if (idx.i == tmp)
 				return (syntax_error(arg[tmp].content), ERROR_CASE);
+			if (is_rdrct(prompt->type))
+				idx.i++;
 			idx.j = tmp;
-			if (build_right())
+			if (build_right(arg, prompt->right, priority + 1, idx))
 			// build right
 			return (FOUND);
 		}
