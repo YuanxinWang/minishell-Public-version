@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 13:47:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 18:48:00 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 22:39:07 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 static bool	skip(t_global *global, t_sh_prompt *node)
 {
-	if (global->skip_redir_in && node->type == REDIRECT_IN)
+	if (global->skip_redir_in && node->type == (t_operator)REDIRECT_IN)
 		return (true);
 	if (global->skip_redir_out 
-		&& (node->type == REDIRECT_OUT || node->type == APPEND))
+		&& (node->type == (t_operator)REDIRECT_OUT || node->type == (t_operator)APPEND))
 		return (true);
 	return (false);
 }
@@ -40,9 +40,9 @@ static int	create_redir(t_global *global, t_sh_prompt *node, int src_fd,
 	}
 	dup2(src_fd, dst_fd);
 	close(src_fd);
-	if (node->type == REDIRECT_OUT || node->type == APPEND)
+	if (node->type == (t_operator)REDIRECT_OUT || node->type == (t_operator)APPEND)
 		global->skip_redir_out = true;
-	if (node->type == REDIRECT_IN)
+	if (node->type == (t_operator)REDIRECT_IN)
 		global->skip_redir_in = true;
 	return_code = traverse_ast(global, node->left);
 	global->skip_redir_out = false;
