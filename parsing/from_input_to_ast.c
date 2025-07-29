@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   from_input_to_ast.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 19:31:38 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/29 11:19:25 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 14:07:40 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,11 @@ t_sh_prompt	*from_input_to_ast(char *prompt)
 	t_idx		idx;
 
 	input = take_user_input(prompt);
+	if (!input)
+	{
+		ft_putstr_fd("exit\n", STDOUT_FILENO);
+		clean_exit(0);
+	}
 	result = split_input(&input);
 	arg = token_argument(&result);
 	if (order_the_tree(arg, count_in_main(arg), 0) == ERROR_CASE)
@@ -31,90 +36,89 @@ t_sh_prompt	*from_input_to_ast(char *prompt)
 	if (build_ast(arg, ast, 0, idx) == ERROR_CASE)
 	{
 		gc_free_context(TOKEN);
-		gc_free_context(AST);
-		return (NULL);
+		return (gc_free_context(AST), NULL);
 	}
 	return (ast);
 }
 
-// Helper function to print indentation
-void	print_indent(int depth)
-{
-	int	i;
+// // Helper function to print indentation
+// void	print_indent(int depth)
+// {
+// 	int	i;
 
-	i = 0;
-	while (i < depth)
-	{
-		printf("  ");
-		i++;
-	}
-}
+// 	i = 0;
+// 	while (i < depth)
+// 	{
+// 		printf("  ");
+// 		i++;
+// 	}
+// }
 
-// Helper function to print the AST structure with full details
-void	print_ast(t_sh_prompt *node, int depth)
-{
-	int	i;
+// // Helper function to print the AST structure with full details
+// void	print_ast(t_sh_prompt *node, int depth)
+// {
+// 	int	i;
 
-	if (!node)
-	{
-		print_indent(depth);
-		printf("NULL\n");
-		return ;
-	}
-	print_indent(depth);
-	printf("NODE [depth=%d]:\n", depth);
-	print_indent(depth);
-	printf("├─ Type: ");
-	if (node->type == COMMAND)
-		printf("COMMAND\n");
-	else if (node->type == PIPE)
-		printf("PIPE\n");
-	else if (node->type == INPUT_REDIR)
-		printf("INPUT_REDIR (<)\n");
-	else if (node->type == OUTPUT_REDIR)
-		printf("OUTPUT_REDIR (>)\n");
-	else if (node->type == APPEND_REDIR)
-		printf("APPEND_REDIR (>>)\n");
-	else if (node->type == HERE_DOC)
-		printf("HERE_DOC (<<)\n");
-	else
-		printf("UNKNOWN (%d)\n", node->type);
-	print_indent(depth);
-	printf("├─ Args: ");
-	if (node->arg)
-	{
-		printf("[");
-		i = 0;
-		while (node->arg[i])
-		{
-			printf("\"%s\"", node->arg[i]);
-			if (node->arg[i + 1])
-				printf(", ");
-			i++;
-		}
-		printf("]\n");
-	}
-	else
-		printf("NULL\n");
-	print_indent(depth);
-	printf("├─ Left child:\n");
-	if (node->left)
-		print_ast(node->left, depth + 1);
-	else
-	{
-		print_indent(depth + 1);
-		printf("NULL\n");
-	}
-	print_indent(depth);
-	printf("└─ Right child:\n");
-	if (node->right)
-		print_ast(node->right, depth + 1);
-	else
-	{
-		print_indent(depth + 1);
-		printf("NULL\n");
-	}
-}
+// 	if (!node)
+// 	{
+// 		print_indent(depth);
+// 		printf("NULL\n");
+// 		return ;
+// 	}
+// 	print_indent(depth);
+// 	printf("NODE [depth=%d]:\n", depth);
+// 	print_indent(depth);
+// 	printf("├─ Type: ");
+// 	if (node->type == COMMAND)
+// 		printf("COMMAND\n");
+// 	else if (node->type == PIPE)
+// 		printf("PIPE\n");
+// 	else if (node->type == INPUT_REDIR)
+// 		printf("INPUT_REDIR (<)\n");
+// 	else if (node->type == OUTPUT_REDIR)
+// 		printf("OUTPUT_REDIR (>)\n");
+// 	else if (node->type == APPEND_REDIR)
+// 		printf("APPEND_REDIR (>>)\n");
+// 	else if (node->type == HERE_DOC)
+// 		printf("HERE_DOC (<<)\n");
+// 	else
+// 		printf("UNKNOWN (%d)\n", node->type);
+// 	print_indent(depth);
+// 	printf("├─ Args: ");
+// 	if (node->arg)
+// 	{
+// 		printf("[");
+// 		i = 0;
+// 		while (node->arg[i])
+// 		{
+// 			printf("\"%s\"", node->arg[i]);
+// 			if (node->arg[i + 1])
+// 				printf(", ");
+// 			i++;
+// 		}
+// 		printf("]\n");
+// 	}
+// 	else
+// 		printf("NULL\n");
+// 	print_indent(depth);
+// 	printf("├─ Left child:\n");
+// 	if (node->left)
+// 		print_ast(node->left, depth + 1);
+// 	else
+// 	{
+// 		print_indent(depth + 1);
+// 		printf("NULL\n");
+// 	}
+// 	print_indent(depth);
+// 	printf("└─ Right child:\n");
+// 	if (node->right)
+// 		print_ast(node->right, depth + 1);
+// 	else
+// 	{
+// 		print_indent(depth + 1);
+// 		printf("NULL\n");
+// 	}
+// }
 
 // int	main(void)
 // {

@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 13:30:50 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/23 13:33:45 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/29 14:06:27 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ char	*take_user_input(char *promt)
 			free(input);
 		input = readline(promt);
 		if (input == NULL)
-			error_exit("parsing", "readline failed", 1);
+			return (NULL);
 		if (input[0])
 		{
 			add_history(input);
