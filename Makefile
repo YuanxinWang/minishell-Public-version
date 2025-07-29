@@ -14,6 +14,7 @@ SRCS		=	minishell.c							\
 				exec_pipe.c							\
 				exec_redir.c						\
 				exec_builtin.c						\
+				exec_heredoc.c						\
 				exit_builtin.c						\
 				echo_builtin.c						\
 				pwd_builtin.c						\

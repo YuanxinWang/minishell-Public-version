@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:59:38 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 11:40:32 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 16:42:55 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	traverse_ast(t_global *global, t_sh_prompt *node)
 	if (node->type == APPEND_REDIR)
 		exit_code = create_append_redir(global, node);
 	if (node->type == HERE_DOC)
-		printf("<<\n");
+		exit_code = create_heredoc(global, node);
 	if (node->type == PIPE)
 		exit_code = create_pipe(global, node);
 	if (node->type == COMMAND)

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 10:26:58 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 15:58:52 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 15:19:03 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,18 @@ t_list	*find_env(const char *name)
 		lst = lst->next;
 	}
 	return (NULL);
+}
+
+void	update_pwd_env(void)
+{
+	char	*cwd;
+
+	cwd = getcwd(NULL, 0);
+	if (cwd == NULL)
+	{
+		error_exit("cd", strerror(errno), 1);
+	}
+	ft_setenv("OLDPWD", ft_getenv("PWD", CD_BUILTIN), true);
+	ft_setenv("PWD", cwd, true);
+	free(cwd);
 }

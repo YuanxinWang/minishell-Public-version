@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 10:23:33 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 12:27:47 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 16:19:19 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ typedef enum e_gc_context
 	AST,
 	EXEC,
 	EXEC_CMD,
+	CREATE_HEREDOC,
 	ERROR,
 	ENV,
 	INIT_ENV,
