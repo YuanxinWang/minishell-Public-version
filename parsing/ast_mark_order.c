@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   mark_ast_order.c                                   :+:      :+:    :+:   */
+/*   ast_mark_order.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 19:18:36 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/28 18:42:12 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/29 16:57:23 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,16 +104,6 @@ int	order_the_tree(t_token *arg, int end_idx, int count)
 		return (0);
 	else
 		return (1);
-}
-
-int	count_in_main(t_token *arg)
-{
-	int		count;
-
-	count = 0;
-	while (arg[count].content != NULL)
-		count++;
-	return (count);
 }
 
 // int	main(void)

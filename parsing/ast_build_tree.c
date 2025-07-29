@@ -1,167 +1,95 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   build_ast.c                                        :+:      :+:    :+:   */
+/*   ast_build_tree.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 12:55:52 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/29 11:20:45 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 17:50:44 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+int	build_left(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
+{
+	int	search_result;
+
+	prompt->left = gc_malloc(sizeof(t_sh_prompt), AST);
+	search_result = build_ast(arg, prompt->left, priority + 1, idx);
+	if (search_result == ERROR_CASE)
+		return (ERROR_CASE);
+	else if (search_result == NOT_FOUND)
+	{
+		gc_free(prompt->left);
+		prompt->left = NULL;
+	}
+	return (FOUND);
+}
+
 // norminette reason, using t_idx where idx.i is beg_idx and idx.j is end_idx
 int	build_right(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 {
 	int	i;
-	int	count;
-	int	search_result;
 
-	i = idx.j;
-	while (i >= idx.i)
+	i = idx.j + 1;
+	while (--i >= idx.i)
 	{
 		if (arg[i].prio == priority && is_rdrct(arg[i].type))
 		{
-			prompt->type = (t_operator)arg[i].type;
-			prompt->arg = gc_malloc(2 * sizeof(char *), AST);
-			prompt->arg[0] = ft_strdup(arg[i + 1].content, AST);
-			prompt->arg[1] = NULL;
-			prompt->right = NULL;
+			ast_hdl_rdrct(arg, &prompt, i);
 			idx.j = i;
-			prompt->left = gc_malloc(sizeof(t_sh_prompt), AST);
-			search_result = build_ast(arg, prompt->left, priority + 1, idx);
-			if (search_result == ERROR_CASE)
+			if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
 				return (ERROR_CASE);
-			else if (search_result == NOT_FOUND)
-			{
-				gc_free(prompt->left);
-				prompt->left = NULL;
-			}
 			return (FOUND);
 		}
-		i--;
 	}
-	i = idx.i;
-	count = 0;
-	while (arg[i].content != NULL)
-	{
-		if (arg[i].prio == -1)
-			count++;
-		if (arg[i].type == PIPE_TOKEN)
-			break ;
-		i++;
-	}
-	if (!count)
-		return (NOT_FOUND);
-	prompt->type = COMMAND;
-	prompt->arg = gc_malloc((count + 1) * sizeof(char *), AST);
-	i = 0;
-	while (i < count)
-	{
-		if (arg[idx.i].prio == -1)
-		{
-			prompt->arg[i] = ft_strdup(arg[idx.i].content, AST);
-			i++;
-		}
-		idx.i++;
-	}
-	prompt->arg[count] = NULL;
-	prompt->left = NULL;
-	prompt->right = NULL;
-	return (FOUND);
+	return (ast_hdl_command(arg, &prompt, idx));
 }
 
 // norminette reason, using t_idx where idx.i is beg_idx and idx.j is end_idx
 int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 {
 	int	i;
-	int	count;
 	int	tmp;
-	int	search_result;
 
-	i = idx.j - 1;
-	while (i >= idx.i)
+	i = idx.j;
+	while (--i >= idx.i)
 	{
 		if (arg[i].prio == priority)
 		{
-			prompt->type = (t_operator)arg[i].type;
-			if (prompt->type == PIPE)
-				prompt->arg = NULL;
-			else if (is_rdrct(arg[i].type))
-			{
-				prompt->arg = gc_malloc(2 * sizeof(char *), AST);
-				prompt->arg[0] = ft_strdup(arg[i + 1].content, AST);
-				prompt->arg[1] = NULL;
-				prompt->right = NULL;
-			}
-			else
-			{
-				i--;
+			if (!ast_hdl_sections(arg, prompt, i))
 				continue ;
-			}
 			tmp = idx.j;
 			idx.j = i;
-			prompt->left = gc_malloc(sizeof(t_sh_prompt), AST);
-			search_result = build_ast(arg, prompt->left, priority + 1, idx);
-			if (search_result == ERROR_CASE)
+			if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
 				return (ERROR_CASE);
-			else if (search_result == NOT_FOUND)
-			{
-				gc_free(prompt->left);
-				prompt->left = NULL;
-			}
-			// only pipe has right build
 			if (prompt->type == PIPE)
 			{
 				idx.i = i + 1;
-				if (idx.i == tmp)
-					return (syntax_error(arg[tmp].content), ERROR_CASE);
 				idx.j = tmp;
-				prompt->right = gc_malloc(sizeof(t_sh_prompt), AST);
-				search_result = build_right(arg, prompt->right, priority + 1,
-						idx);
-				if (search_result == ERROR_CASE)
+				if (!ast_hdl_pipe_right(arg, &prompt, priority, idx))
 					return (ERROR_CASE);
-				else if (search_result == NOT_FOUND)
-				{
-					gc_free(prompt->right);
-					prompt->right = NULL;
-				}
 			}
 			return (FOUND);
 		}
-		i--;
 	}
-	i = idx.i;
-	count = 0;
-	while (arg[i].content != NULL)
+	return (ast_hdl_command(arg, &prompt, idx));
+}
+
+int	syntax_pipe_left(t_sh_prompt *prompt)
+{
+	while (prompt->type == PIPE)
 	{
-		if (arg[i].prio == -1)
-			count++;
-		if (arg[i].type == PIPE_TOKEN)
-			break ;
-		i++;
-	}
-	if (!count)
-		return (NOT_FOUND);
-	prompt->type = COMMAND;
-	prompt->arg = gc_malloc((count + 1) * sizeof(char *), AST);
-	i = 0;
-	while (i < count)
-	{
-		if (arg[idx.i].prio == -1)
+		if (prompt->left == NULL)
 		{
-			prompt->arg[i] = ft_strdup(arg[idx.i].content, AST);
-			i++;
+			syntax_error("syntax error near unexpected token `|'");
+			return (ERROR_CASE);
 		}
-		idx.i++;
+		prompt = prompt->left;
 	}
-	prompt->arg[count] = NULL;
-	prompt->left = NULL;
-	prompt->right = NULL;
-	return (FOUND);
+	return (1);
 }
 
 // // Helper function to print indentation
@@ -280,7 +208,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 	}
 
 // 	// First, order the tree to set priorities
-// 	if (!order_the_tree(token, count_in_main(token), 0))
+// 	if (!order_the_tree(token, count_token(token), 0))
 // 	{
 // 		printf("❌ Error: Failed to order tree\n");
 // 		return ;
@@ -315,7 +243,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 	printf("\n🏗️  BUILDING AST...\n");
 // 	prompt = gc_malloc(sizeof(t_sh_prompt), AST);
 // 	idx.i = 0;
-// 	idx.j = count_in_main(token);
+// 	idx.j = count_token(token);
 
 // 	printf("Building with range [%d, %d)\n", idx.i, idx.j);
 // 	printf("🔍 DEBUG: About to call build_ast with priority 0\n");
@@ -357,9 +285,9 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 	test_with_input("echo hello >> log.txt", "Append redirection");
 // 	test_with_input("cat << EOF", "Here document");
 // 	test_with_input("ls -la | grep txt > result.txt",
-//		"Pipe with output redirection");
+// 		"Pipe with output redirection");
 // 	test_with_input("cat < input.txt | sort | uniq > output.txt",
-//		"Complex pipeline");
+// 		"Complex pipeline");
 // 	test_with_input("echo hello | cat > file.txt", "Pipe with redirection");
 // 	test_with_input("ls | wc -l | cat", "Triple pipe");
 // 	test_with_input("cat file1 file2 > output", "Multiple file arguments");

@@ -6,19 +6,17 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 19:31:38 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/29 14:07:40 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/29 18:13:42 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-t_sh_prompt	*from_input_to_ast(char *prompt)
+t_token	*from_input_to_token(char *prompt)
 {
-	char		*input;
-	t_list		*result;
-	t_token		*arg;
-	t_sh_prompt	*ast;
-	t_idx		idx;
+	char	*input;
+	t_list	*list_arg;
+	t_token	*token_arg;
 
 	input = take_user_input(prompt);
 	if (!input)
@@ -26,21 +24,47 @@ t_sh_prompt	*from_input_to_ast(char *prompt)
 		ft_putstr_fd("exit\n", STDOUT_FILENO);
 		clean_exit(0);
 	}
-	result = split_input(&input);
-	arg = token_argument(&result);
-	if (order_the_tree(arg, count_in_main(arg), 0) == ERROR_CASE)
+	list_arg = split_input(&input);
+	token_arg = token_argument(&list_arg);
+	return (token_arg);
+}
+
+t_sh_prompt	*from_input_to_ast(char *prompt)
+{
+	t_token		*arg;
+	t_sh_prompt	*ast;
+	t_idx		idx;
+
+	arg = from_input_to_token(prompt);
+	idx.j = count_token(arg);
+	if (order_the_tree(arg, idx.j, 0) == ERROR_CASE)
 		return (gc_free_context(TOKEN), NULL);
 	ast = gc_malloc(sizeof(t_sh_prompt), AST);
 	idx.i = 0;
-	idx.j = count_in_main(arg);
 	if (build_ast(arg, ast, 0, idx) == ERROR_CASE)
 	{
 		gc_free_context(TOKEN);
 		return (gc_free_context(AST), NULL);
 	}
+	if (syntax_pipe_left(ast) == ERROR_CASE)
+	{
+		gc_free_context(TOKEN);
+		gc_free_context(AST);
+		return (NULL);
+	}
+	gc_free_context(TOKEN);
 	return (ast);
 }
 
+int	count_token(t_token *arg)
+{
+	int		count;
+
+	count = 0;
+	while (arg[count].content != NULL)
+		count++;
+	return (count);
+}
 // // Helper function to print indentation
 // void	print_indent(int depth)
 // {
