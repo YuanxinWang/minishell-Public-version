@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 19:18:36 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/26 21:43:35 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/28 18:42:12 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,15 +106,15 @@ int	order_the_tree(t_token *arg, int end_idx, int count)
 		return (1);
 }
 
-// int	count_in_main(t_token *arg)
-// {
-// 	int		count;
+int	count_in_main(t_token *arg)
+{
+	int		count;
 
-// 	count = 0;
-// 	while (arg[count].content != NULL)
-// 		count++;
-// 	return (count);
-// }
+	count = 0;
+	while (arg[count].content != NULL)
+		count++;
+	return (count);
+}
 
 // int	main(void)
 // {
@@ -139,3 +139,5 @@ int	order_the_tree(t_token *arg, int end_idx, int count)
 // 	}
 // 	return (gc_free_all(), 0);
 // }
+
+// < server.log grep "ERROR" | sort | uniq > errors_sorted.txt
