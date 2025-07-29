@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 10:23:10 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 11:16:01 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 14:47:42 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,6 @@ int	exec_builtin(t_global *global, t_sh_prompt *node)
 	if (ft_strncmp(node->arg[0], "env", 4) == 0)
 		return (env_builtin());
 	if (ft_strncmp(node->arg[0], "exit", 5) == 0)
-		return (exit_builtin(&node->arg[1]), 0);
+		return (exit_builtin(&node->arg[1]));
 	return (0);
 }

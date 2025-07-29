@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 10:26:27 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/28 13:56:28 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,32 @@
 static void	sigint_handler(int signum)
 {
 	(void)signum;
+	rl_replace_line("", 0);
+    rl_on_new_line();
 	write(STDOUT_FILENO, "\n", 1);
+    rl_redisplay();
+}
+
+// ToDo: write commment + test if it behaves diferetn on linuxterminal control
+static void	set_tc_echoctl(bool init, bool disabel_echoctl)
+{
+	struct termios term;
+	static struct termios term_backup;
+
+	if (init)
+	{
+		tcgetattr(STDIN_FILENO, &term_backup);
+	}
+	if (disabel_echoctl == true)
+	{
+		tcgetattr(STDIN_FILENO, &term);
+		term.c_lflag &= ~ECHOCTL;
+		tcsetattr(STDIN_FILENO, TCSANOW, &term);
+	}
+	if (disabel_echoctl == false)
+	{
+		tcsetattr(STDIN_FILENO, TCSANOW, &term_backup);
+	}
 }
 
 // ToDo: set correct error handeling,
@@ -28,6 +53,7 @@ void	signal_init(void)
 	struct sigaction	sa_sigint;
 	struct sigaction	sa_sigquit;
 
+	set_tc_echoctl(true, true);
 	sa_sigint.sa_handler = sigint_handler;
 	sigemptyset(&sa_sigint.sa_mask);
 	if (sigaction(SIGINT, &sa_sigint, NULL) == -1)
@@ -66,6 +92,7 @@ void	signal_default(void)
 {
 	struct sigaction	sa;
 
+	set_tc_echoctl(false, false);
 	sa.sa_handler = SIG_DFL;
 	sigemptyset(&sa.sa_mask);
 	if (sigaction(SIGINT, &sa, NULL) == -1)

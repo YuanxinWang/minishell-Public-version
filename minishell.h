@@ -162,7 +162,7 @@ bool		is_builtin(t_sh_prompt *node);
 int			exec_builtin(t_global *global, t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
-void		exit_builtin(char **arg);
+int			exit_builtin(char **arg);
 int			echo_builtin(char **arg);
 int			pwd_builtin(void);
 int			cd_builtin(char **arg);
