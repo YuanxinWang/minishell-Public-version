@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 11:22:32 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 12:41:20 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -192,6 +192,7 @@ char		**ft_getenv_array(bool skip_emty_env, t_gc_context context);
 char		*ft_getenv(const char *name, t_gc_context context);
 void		ft_setenv(const char *name, const char *value, int overwrite);
 int			ft_unsetenv(const char *name);
+void		update_env_shell_level();
 
 // Signal Handler
 void		signal_init(void);

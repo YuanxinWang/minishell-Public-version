@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 10:29:49 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 12:55:00 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,4 +125,31 @@ int	ft_unsetenv(const char *name)
 		lst = lst->next;
 	}
 	return (gc_free_context(UNSETENV), EXIT_FAILURE);
+}
+
+void	update_env_shell_level()
+{
+	char	*shlvl_str;
+	int		shell_level;
+	int		i;
+
+	shlvl_str = ft_getenv("SHLVL", UPDATE_ENV_SHLVL);
+	i = 0;
+	while (shlvl_str != NULL && shlvl_str[i] != '\0' && ft_isdigit(shlvl_str[i]))
+		i++;
+	if (shlvl_str == NULL || shlvl_str[i] != '\0' || i == 0)
+	{
+		ft_setenv("SHLVL", "1", true);
+		return (gc_free_context(UPDATE_ENV_SHLVL));
+	}
+	shell_level = ft_atoi(shlvl_str);
+	if (shell_level >= 1000)
+	{
+		ft_setenv("SHLVL", "1", true);
+		return (gc_free_context(UPDATE_ENV_SHLVL));
+	}
+	shell_level++;
+	shlvl_str = ft_itoa(shell_level, UPDATE_ENV_SHLVL);
+	ft_setenv("SHLVL", shlvl_str, true);
+	gc_free_context(UPDATE_ENV_SHLVL);
 }

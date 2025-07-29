@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 11:21:48 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 12:39:18 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ int	main(int argc, char **argv, char **env)
 	(void)env;
 	signal_init();
 	init_env(env);
+	update_env_shell_level();
 	while (1)
 	{
 		sh_promt = from_input_to_ast("minishell>");
