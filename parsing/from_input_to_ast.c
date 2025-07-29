@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   from_input_to_ast.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 19:31:38 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/28 21:46:19 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/29 11:19:25 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,10 +61,8 @@ void	print_ast(t_sh_prompt *node, int depth)
 		printf("NULL\n");
 		return ;
 	}
-	
 	print_indent(depth);
 	printf("NODE [depth=%d]:\n", depth);
-	
 	print_indent(depth);
 	printf("├─ Type: ");
 	if (node->type == COMMAND)
@@ -81,7 +79,6 @@ void	print_ast(t_sh_prompt *node, int depth)
 		printf("HERE_DOC (<<)\n");
 	else
 		printf("UNKNOWN (%d)\n", node->type);
-	
 	print_indent(depth);
 	printf("├─ Args: ");
 	if (node->arg)
@@ -99,7 +96,6 @@ void	print_ast(t_sh_prompt *node, int depth)
 	}
 	else
 		printf("NULL\n");
-	
 	print_indent(depth);
 	printf("├─ Left child:\n");
 	if (node->left)
@@ -109,7 +105,6 @@ void	print_ast(t_sh_prompt *node, int depth)
 		print_indent(depth + 1);
 		printf("NULL\n");
 	}
-	
 	print_indent(depth);
 	printf("└─ Right child:\n");
 	if (node->right)
@@ -129,18 +124,18 @@ void	print_ast(t_sh_prompt *node, int depth)
 // 	printf("=====================================\n");
 // 	printf("Type commands to see the AST output\n");
 // 	printf("Type 'exit' to quit\n\n");
-	
+
 // 	while (1)
 // 	{
 // 		ast = from_input_to_ast("minishell> ");
-		
+
 // 		if (ast)
 // 		{
 // 			printf("\n✅ AST built successfully!\n");
 // 			printf("\n🌳 AST STRUCTURE:\n");
 // 			print_ast(ast, 0);
 // 			printf("\n");
-			
+
 // 			// Clean up
 // 			gc_free_context(AST);
 // 			gc_free_context(TOKEN);
@@ -150,7 +145,7 @@ void	print_ast(t_sh_prompt *node, int depth)
 // 			printf("❌ Failed to build AST (syntax error or empty input)\n\n");
 // 		}
 // 	}
-	
+
 // 	gc_free_all();
 // 	return (0);
 // }

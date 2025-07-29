@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   build_ast.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 12:55:52 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/28 21:44:38 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/29 11:20:45 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 				gc_free(prompt->left);
 				prompt->left = NULL;
 			}
-// only pipe has right build
+			// only pipe has right build
 			if (prompt->type == PIPE)
 			{
 				idx.i = i + 1;
@@ -120,7 +120,8 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 					return (syntax_error(arg[tmp].content), ERROR_CASE);
 				idx.j = tmp;
 				prompt->right = gc_malloc(sizeof(t_sh_prompt), AST);
-				search_result = build_right(arg, prompt->right, priority + 1, idx);
+				search_result = build_right(arg, prompt->right, priority + 1,
+						idx);
 				if (search_result == ERROR_CASE)
 					return (ERROR_CASE);
 				else if (search_result == NOT_FOUND)
@@ -187,10 +188,10 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 		printf("NULL\n");
 // 		return ;
 // 	}
-	
+
 // 	print_indent(depth);
 // 	printf("NODE [depth=%d]:\n", depth);
-	
+
 // 	print_indent(depth);
 // 	printf("├─ Type: ");
 // 	if (node->type == COMMAND)
@@ -207,7 +208,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 		printf("HERE_DOC (<<)\n");
 // 	else
 // 		printf("UNKNOWN (%d)\n", node->type);
-	
+
 // 	print_indent(depth);
 // 	printf("├─ Args: ");
 // 	if (node->arg)
@@ -225,7 +226,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 	}
 // 	else
 // 		printf("NULL\n");
-	
+
 // 	print_indent(depth);
 // 	printf("├─ Left child:\n");
 // 	if (node->left)
@@ -235,7 +236,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 		print_indent(depth + 1);
 // 		printf("NULL\n");
 // 	}
-	
+
 // 	print_indent(depth);
 // 	printf("└─ Right child:\n");
 // 	if (node->right)
@@ -262,7 +263,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 	printf("TEST: %s\n", description);
 // 	printf("INPUT: \"%s\"\n", test_input);
 // 	printf("%s\n", "=====================================");
-	
+
 // 	input = ft_strdup(test_input, PARSING);
 // 	result = split_input(&input);
 // 	if (!result)
@@ -270,14 +271,14 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 		printf("❌ Error: Failed to split input\n");
 // 		return ;
 // 	}
-	
+
 // 	token = token_argument(&result);
 // 	if (!token)
 // 	{
 // 		printf("❌ Error: Failed to tokenize input\n");
 // 		return ;
 // 	}
-	
+
 // 	// First, order the tree to set priorities
 // 	if (!order_the_tree(token, count_in_main(token), 0))
 // 	{
@@ -305,21 +306,21 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 			printf("HERE_DOC");
 // 		else
 // 			printf("UNKNOWN(%d)", token[i].type);
-		
+
 // 		printf(", Prio=%d, Content=\"%s\"\n", token[i].prio, token[i].content);
 // 		i++;
 // 	}
-	
+
 // 	// Build AST
 // 	printf("\n🏗️  BUILDING AST...\n");
 // 	prompt = gc_malloc(sizeof(t_sh_prompt), AST);
 // 	idx.i = 0;
 // 	idx.j = count_in_main(token);
-	
+
 // 	printf("Building with range [%d, %d)\n", idx.i, idx.j);
 // 	printf("🔍 DEBUG: About to call build_ast with priority 0\n");
 // 	fflush(stdout);  // Force output before potential crash
-	
+
 // 	build_result = build_ast(token, prompt, 0, idx);
 
 // 	gc_free_context(TOKEN);
@@ -332,13 +333,13 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 		printf("❌ ERROR_CASE - Syntax error occurred\n");
 // 	else
 // 		printf("❓ UNKNOWN (%d)\n", build_result);
-	
+
 // 	if (build_result == FOUND)
 // 	{
 // 		printf("\n🌳 COMPLETE AST STRUCTURE:\n");
 // 		print_ast(prompt, 0);
 // 	}
-	
+
 // 	printf("\n%s\n", "=====================================");
 // }
 
@@ -346,7 +347,7 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // {
 // 	printf("🧪 MINISHELL AST BUILDER TEST SUITE\n");
 // 	printf("===================================\n");
-	
+
 // 	// Test cases covering different scenarios
 // 	test_with_input("ls", "Single command");
 // 	test_with_input("ls -la", "Command with arguments");
@@ -355,12 +356,14 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 	test_with_input("cat < input.txt", "Input redirection");
 // 	test_with_input("echo hello >> log.txt", "Append redirection");
 // 	test_with_input("cat << EOF", "Here document");
-// 	test_with_input("ls -la | grep txt > result.txt", "Pipe with output redirection");
-// 	test_with_input("cat < input.txt | sort | uniq > output.txt", "Complex pipeline");
+// 	test_with_input("ls -la | grep txt > result.txt",
+//		"Pipe with output redirection");
+// 	test_with_input("cat < input.txt | sort | uniq > output.txt",
+//		"Complex pipeline");
 // 	test_with_input("echo hello | cat > file.txt", "Pipe with redirection");
 // 	test_with_input("ls | wc -l | cat", "Triple pipe");
 // 	test_with_input("cat file1 file2 > output", "Multiple file arguments");
-	
+
 // 	// Edge cases
 // 	test_with_input("", "Empty input");
 // 	test_with_input("|", "Invalid: pipe only");
@@ -368,22 +371,22 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 // 	test_with_input("| ls", "Invalid: pipe at start");
 // 	test_with_input("ls >", "Invalid: redirection without file");
 // 	test_with_input("> output", "Invalid: redirection without command");
-	
+
 // 	// Interactive mode
 // 	printf("\n🎮 INTERACTIVE MODE\n");
 // 	printf("==================\n");
 // 	printf("Enter commands to test (type 'exit' to quit):\n");
-	
+
 // 	char *input;
 // 	while (1)
 // 	{
 // 		input = take_user_input("minishell_test> ");
 // 		if (!input || ft_strncmp(input, "exit", 4) == 0)
-// 			break;
-			
+// 			break ;
+
 // 		test_with_input(input, "Interactive input");
 // 	}
-	
+
 // 	printf("\n🧹 CLEANING UP...\n");
 // 	gc_free_all();
 // 	printf("✅ TEST SUITE COMPLETE!\n");
