@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 13:23:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 10:39:44 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 14:46:40 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,11 @@ static bool	is_valid_name(char *name)
 {
 	int	i;
 
-	if (name[0] == '\0' || ft_isdigit(name[0] == true))
+	if (name[0] == '\0' || ft_isdigit(name[0])  == true)
 		return (false);
 	i = 0;
-	while (name[i] != '\0' && name[i] != '=' && ft_isalnum(name[i]))
+	while (name[i] != '\0' && name[i] != '=' &&
+			(ft_isalnum(name[i]) || name[i] == '_'))
 		i++;
 	if (name[i] != '\0' && name[i] != '=')
 		return (false);
@@ -79,7 +80,9 @@ int	export_builtin(char **arg)
 			continue ;
 		}
 		env = split_env(*arg, EXPORT_BUILTIN);
-		if (env[1] != NULL)
+		if (env[1] == NULL)
+			ft_setenv(env[0], env[1], false);
+		else
 			ft_setenv(env[0], env[1], true);
 		gc_free_context(EXPORT_BUILTIN);
 		arg++;

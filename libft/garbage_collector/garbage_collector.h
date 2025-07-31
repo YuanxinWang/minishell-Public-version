@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 10:23:33 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/25 15:54:09 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/31 19:03:02 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ typedef enum e_gc_context
 	AST,
 	EXEC,
 	EXEC_CMD,
+	CREATE_HEREDOC,
 	ERROR,
 	ENV,
 	INIT_ENV,
@@ -54,8 +55,14 @@ typedef enum e_gc_context
 	SETENV,
 	UNSETENV,
 	GET_PATH,
+	CD_BUILTIN,
 	EXPORT_BUILTIN,
+	UNSET_BUILTIN,
 	ENV_BUILTIN,
+	UPDATE_ENV_SHLVL,
+	EXPAND_QUOTE,
+	EXPAND_ENV,
+	EXTRACT_EXPANDABLE_SUBSTR,
 	GC_CONTEXT_COUNT
 }	t_gc_context;
 

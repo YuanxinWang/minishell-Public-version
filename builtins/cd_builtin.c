@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 14:25:57 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 11:50:22 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 15:19:31 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ int	cd_builtin(char **arg)
 			print_error("cd", strerror(errno), 1);
 			return (EXIT_FAILURE);
 		}
+		update_pwd_env();
 		return (EXIT_SUCCESS);
 	}
 	return (EXIT_FAILURE);

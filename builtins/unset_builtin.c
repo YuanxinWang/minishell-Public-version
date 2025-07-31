@@ -6,17 +6,45 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:02:11 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 10:39:25 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 12:23:39 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+static bool	is_valid_name(char *name)
+{
+	int	i;
+
+	if (name[0] == '\0' || ft_isdigit(name[0])  == true)
+		return (false);
+	i = 0;
+	while (name[i] != '\0' && (ft_isalnum(name[i]) || name[i] == '_'))
+		i++;
+	if (name[i] != '\0')
+		return (false);
+	return (true);
+}
+
+static void	print_unset_error(char *arg)
+{
+	char	*error_msg;
+
+	error_msg = ft_strjoin("`", arg, UNSET_BUILTIN);
+	error_msg = ft_strjoin(error_msg, "\': not a valid identifier",
+		UNSET_BUILTIN);
+	print_error("unset", error_msg, 1);
+	gc_free_context(UNSET_BUILTIN);
+}
+
 int	unset_builtin(char **arg)
 {
 	while (arg != NULL && *arg != NULL)
 	{
-		ft_unsetenv(*arg);
+		if (is_valid_name(*arg))
+			ft_unsetenv(*arg);
+		else
+			print_unset_error(*arg);
 		arg++;
 	}
 	return (EXIT_SUCCESS);

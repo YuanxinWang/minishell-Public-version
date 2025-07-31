@@ -5,8 +5,7 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/10 14:23:04 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 17:56:17 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/07/31 18:05:22 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,9 +103,10 @@ typedef struct s_shell_prompt
 
 typedef struct s_global
 {
-	char	**env;
 	int		exit_code;
 	bool	is_child;
+	bool	skip_redir_out;
+	bool	skip_redir_in;
 }						t_global;
 
 typedef struct s_idx
@@ -181,6 +181,8 @@ int			create_pipe(t_global *global, t_sh_prompt *node);
 int			create_input_redir(t_global *global, t_sh_prompt *node);
 int			create_output_redir(t_global *global, t_sh_prompt *node);
 int			create_append_redir(t_global *global, t_sh_prompt *node);
+int			create_heredoc(t_global *global, t_sh_prompt *node);
+int			create_redir(t_global *global, t_sh_prompt *node, int src_fd, int dst_fd);
 bool		is_builtin(t_sh_prompt *node);
 int			exec_builtin(t_global *global, t_sh_prompt *node);
 
@@ -215,10 +217,21 @@ char		**ft_getenv_array(bool skip_emty_env, t_gc_context context);
 char		*ft_getenv(const char *name, t_gc_context context);
 void		ft_setenv(const char *name, const char *value, int overwrite);
 int			ft_unsetenv(const char *name);
+void		update_env_shell_level(void);
+void		update_pwd_env(void);
 
 // Signal Handler
 void		signal_init(void);
 void		signal_ignore(void);
 void		signal_default(void);
+
+// Expand Handler
+void		expand_arg(t_global *global, char **arg, t_gc_context context);
+bool		expand_quote(t_global *global, char **str, t_gc_context context);
+void		expand_env(t_global *global, char **str, t_gc_context context);
+char		**split_by_qoute(char *input, bool *expand, t_gc_context context);
+bool		is_env(char *str);
+char 		*expand_env_to_value(t_global *global, char *split, t_gc_context context);
+
 
 #endif

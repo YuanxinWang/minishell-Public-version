@@ -14,6 +14,7 @@ SRCS		=	minishell.c							\
 				exec_pipe.c							\
 				exec_redir.c						\
 				exec_builtin.c						\
+				exec_heredoc.c						\
 				exit_builtin.c						\
 				echo_builtin.c						\
 				pwd_builtin.c						\
@@ -23,6 +24,9 @@ SRCS		=	minishell.c							\
 				unset_builtin.c						\
 				env_handler.c						\
 				env_utils.c							\
+				expand_handler.c					\
+				expand_quote_utils.c				\
+				expand_env_utils.c					\
 				error_handler.c						\
 				signal_handler.c					\
         		split_input.c						\
@@ -33,9 +37,10 @@ SRCS		=	minishell.c							\
 				ast_build_sections.c				\
         		bool_helping_functions.c 			\
         		token.c								\
+            	build_ast.c							\
 				from_input_to_ast.c
 
-LIB			=	./libft/libft.a \
+LIB			=	./libft/libft.a
 
 LIB_DIR		=	./libft
 

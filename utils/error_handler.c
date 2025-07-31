@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 10:03:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 15:29:19 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 11:41:15 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,11 @@ void	print_error(char *command, char *error_massage, int error_code)
 	ft_putstr_fd(command, 2);
 	ft_putstr_fd(": ", 2);
 	ft_putstr_fd(error_massage, 2);
-	ft_putstr_fd(" || Error Code: ", 2);
-	ft_putstr_fd(ft_itoa(error_code, ERROR), 2);
+	(void)error_code;
+	//ft_putstr_fd(" || Error Code: ", 2);
+	//ft_putstr_fd(ft_itoa(error_code, ERROR), 2);
 	ft_putstr_fd("\n", 2);
-	gc_free_context(ERROR);
+	//gc_free_context(ERROR);
 }
 
 // print a error massage, free_all and exit

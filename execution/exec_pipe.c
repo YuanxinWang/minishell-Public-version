@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 10:53:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 15:34:57 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/29 16:48:26 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ static pid_t	fork_right_node(t_global *global, t_sh_prompt *node, int *p_fd)
 	return (pid);
 }
 
+// ToDo: check whot to do if a pipe fials (exit or return)?
 int	create_pipe(t_global *global, t_sh_prompt *node)
 {
 	int		p_fd[2];

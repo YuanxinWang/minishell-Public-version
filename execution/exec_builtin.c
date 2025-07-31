@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 10:23:10 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 14:47:42 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/30 17:34:37 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ bool	is_builtin(t_sh_prompt *node)
 // ToDo: Default return Value
 int	exec_builtin(t_global *global, t_sh_prompt *node)
 {
+	expand_arg(global, node->arg, AST);
 	(void)global;
 	if (ft_strncmp(node->arg[0], "echo", 5) == 0)
 		return (echo_builtin(&node->arg[1]));
