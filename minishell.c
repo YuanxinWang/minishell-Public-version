@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 15:19:17 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/31 19:04:45 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,10 @@ int	main(int argc, char **argv, char **env)
 
 	(void)argc;
 	(void)argv;
-	(void)env;
+	global.exit_code = 0;
+	global.is_child = false;
+	global.skip_redir_in = false;
+	global.skip_redir_out = false;
 	signal_init();
 	init_env(env);
 	update_env_shell_level();

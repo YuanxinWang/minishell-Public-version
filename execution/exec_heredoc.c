@@ -6,37 +6,18 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:08:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 17:42:52 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/30 10:24:33 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static int	create_redir(t_global *global, t_sh_prompt *node, int src_fd,
-	int dst_fd)
+static bool	is_delimiter(char *delimiter, char *line)
 {
-int	backup_fd;
-int	return_code;
-
-backup_fd = dup(dst_fd);
-if (backup_fd == -1)
-{
-	return (print_error(node->left->arg[0], strerror(errno), 1), 1);
+	if (ft_strncmp(delimiter, line, ft_strlen(delimiter) + 1) == 0)
+		return (true);
+	return (false);
 }
-dup2(src_fd, dst_fd);
-close(src_fd);
-return_code = traverse_ast(global, node->left);
-dup2(backup_fd, dst_fd);
-close(backup_fd);
-return (return_code);
-}
-
-static bool	is_delimiter(char *delimiter)
-{
-	(void)delimiter;
-	return true;
-}
-
 
 // ToDo: readline error handeling
 static char	*take_heredoc_input(char *delimiter)
@@ -52,7 +33,7 @@ static char	*take_heredoc_input(char *delimiter)
 		line = readline(">");
 		if (line == NULL)
 			return (gc_free_context(CREATE_HEREDOC), NULL);
-		if (is_delimiter(delimiter) == true)
+		if (is_delimiter(delimiter, line) == true)
 			return(free(line), heredoc_input);
 		tmp = ft_strjoin(line, "\n", CREATE_HEREDOC);
 		free(line);
@@ -63,10 +44,9 @@ static char	*take_heredoc_input(char *delimiter)
 		gc_free(tmp);
 		gc_free(tmp2);
 	}
-	return (heredoc_input);
 }
 
-static pid_t	write_heredoc_input_to_pipe(char	*user_input, int *p_fd)
+static pid_t	write_heredoc_input_to_pipe(char *user_input, int *p_fd)
 {
 	pid_t	pid;
 
@@ -84,6 +64,7 @@ static pid_t	write_heredoc_input_to_pipe(char	*user_input, int *p_fd)
 }
 
 // ToDo: check whot to do if a pipe fials (exit or return)?
+// ToDo: Add expend to heardoc
 int	create_heredoc(t_global *global, t_sh_prompt *node)
 {
 	char	*heredoc_input;

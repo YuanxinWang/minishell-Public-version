@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 13:47:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 22:39:07 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/30 10:23:07 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,7 @@ static bool	skip(t_global *global, t_sh_prompt *node)
 	return (false);
 }
 
-static int	create_redir(t_global *global, t_sh_prompt *node, int src_fd,
-		int dst_fd)
+int	create_redir(t_global *global, t_sh_prompt *node, int src_fd, int dst_fd)
 {
 	int	backup_fd;
 	int	return_code;

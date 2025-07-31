@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 12:55:00 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/07/30 23:48:51 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ char	**ft_getenv_array(bool skip_emty_env, t_gc_context context)
 		gc_free_context(GETENV_ARRAY);
 		lst = lst->next;
 	}
-	env = gc_malloc(sizeof(char *) * count + 1, context);
+	env = gc_malloc((sizeof(char *) * (count + 1)), context);
 	lst = env_holder()[0];
 	count = 0;
 	while (lst != NULL)
