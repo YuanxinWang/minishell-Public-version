@@ -32,7 +32,9 @@ SRCS		=	minishell.c							\
         		split_input.c						\
 				split_cases.c						\
 				take_input.c            			\
-        		mark_ast_order.c       				\
+        		ast_mark_order.c       				\
+				ast_build_tree.c					\
+				ast_build_sections.c				\
         		bool_helping_functions.c 			\
         		token.c								\
             	build_ast.c							\
