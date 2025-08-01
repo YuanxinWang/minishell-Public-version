@@ -3,9 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Updated: 2025/07/31 18:05:22 by mausperg         ###   ########.fr       */
+/*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
+/*   Updated: 2025/08/01 17:57:50 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -181,7 +182,7 @@ int			create_pipe(t_global *global, t_sh_prompt *node);
 int			create_input_redir(t_global *global, t_sh_prompt *node);
 int			create_output_redir(t_global *global, t_sh_prompt *node);
 int			create_append_redir(t_global *global, t_sh_prompt *node);
-int			create_heredoc(t_global *global, t_sh_prompt *node);
+int			create_heredoc(t_global *global, t_sh_prompt *node, bool expand);
 int			create_redir(t_global *global, t_sh_prompt *node, int src_fd, int dst_fd);
 bool		is_builtin(t_sh_prompt *node);
 int			exec_builtin(t_global *global, t_sh_prompt *node);
@@ -226,12 +227,15 @@ void		signal_ignore(void);
 void		signal_default(void);
 
 // Expand Handler
-void		expand_arg(t_global *global, char **arg, t_gc_context context);
-bool		expand_quote(t_global *global, char **str, t_gc_context context);
-void		expand_env(t_global *global, char **str, t_gc_context context);
+void		expand_arg(t_global *global, char ***arg, bool *is_quoted, t_gc_context context);
+char		*expand_env(t_global *global, char **str, t_gc_context context);
 char		**split_by_qoute(char *input, bool *expand, t_gc_context context);
 bool		is_env(char *str);
 char 		*expand_env_to_value(t_global *global, char *split, t_gc_context context);
 
+// Utils
+void		ft_array_copy(void **dst, void **src, t_gc_context context);
+char		**split_by_whitspaces(char const *s, t_gc_context context);
+void		**ft_array_join(void **ptr1, void **ptr2, t_gc_context context);
 
 #endif

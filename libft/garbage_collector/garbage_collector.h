@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 10:23:33 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/31 19:03:02 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/01 17:58:16 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ typedef enum e_gc_context
 	EXPAND_QUOTE,
 	EXPAND_ENV,
 	EXTRACT_EXPANDABLE_SUBSTR,
+	EXPAND_ARG,
 	GC_CONTEXT_COUNT
 }	t_gc_context;
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   echo_builtin.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 11:01:03 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 15:01:22 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/01 18:45:01 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	echo_builtin(char **arg)
 	int		j;
 
 	n_flag = false;
-	if (arg != NULL && arg[0] != NULL)
+	if (arg != NULL)
 	{
 		i = -1;
 		while (arg[++i] != NULL &&  ft_strncmp("-n", arg[i], 2) == 0)
