@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 10:53:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:45:32 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 16:00:45 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	create_pipe(t_sh_prompt *node)
 	int		status;
 
 	if (pipe(p_fd) == -1)
-		print_error("pipe", strerror(errno), 1);
+		print_error("pipe", strerror(errno));
 	signal_ignore();
 	pid_left = fork_left_node(node, p_fd);
 	pid_right = fork_right_node(node, p_fd);

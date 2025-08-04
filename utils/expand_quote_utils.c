@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 12:48:44 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 11:06:02 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 16:52:11 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ static int	loop_to_next_qoute(char *str, bool *is_split, char qoute)
 	return (i);
 }
 
-// Splits the input string at the next quote.
-// If 'char **output' is not NULL, it copies the substring into 'output'.
-// char **output has to be properly allocated
+/*	Splits the input string at the next quote.
+	If 'char **output' is not NULL, it copies the substring into 'output'.
+	char **output has to be properly allocated */
 static int	split_by_qoute_helper(char **output, char *input, int *split_count,
 		t_gc_context context)
 {
@@ -53,18 +53,17 @@ static int	split_by_qoute_helper(char **output, char *input, int *split_count,
 	return (strlen);
 }
 
-// Splits the input string at "" and '' quotes.
-// Only the same type of quote can close a quote substring.
-// Quotes without content, like "", will be ignored.
-// If there are no "" in the input string, the function will simply return
-// the input string as a char**.
+/*	Splits the input string at "" and '' quotes.
+	Only the same type of quote can close a quote substring.
+	Quotes without content, like "", will be ignored.
+	If there are no "" in the input string, the function will simply return
+	the input string as a char**. */
 char	**split_by_qoute(char *input, bool *is_quoted, t_gc_context context)
 {
 	int		i;
 	int		split_count;
 	char	**output;
 
-	*is_quoted = false;
 	i = 0;
 	split_count = 0;
 	while (input[i] != '\0')

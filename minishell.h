@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 11:12:04 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 17:18:23 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,8 +106,6 @@ typedef struct s_global
 {
 	int		exit_code;
 	bool	is_child;
-	bool	skip_redir_out;
-	bool	skip_redir_in;
 }						t_global;
 
 typedef struct s_idx
@@ -128,6 +126,7 @@ bool		ft_isspace(char c);
 bool		is_special_char(char c);
 bool		have_leftovers(char** line, int j);
 bool		is_rdrct(t_token_type t);
+
 // handle different specific split cases during the splitting process
 void		split_leftovers(char **line, int *i, int *j, t_list **head);
 int			case_split_by_blank(char **line, int *i, int *j, t_list **head);
@@ -207,7 +206,7 @@ void		gc_free_context(t_gc_context context);
 void		gc_free_one(void *ptr, t_gc_context context);
 
 // Error Handler
-void		print_error(char *command, char *error_massage, int error_code);
+void		print_error(char *command, char *error_massage);
 void		error_exit(char *command, char *error_massage, int error_code);
 void		clean_exit(int exit_code);
 void		syntax_error(char *token);
@@ -231,7 +230,7 @@ void		signal_default(void);
 
 // Expand Handler
 void		expand_arg(char ***arg, bool *is_quoted, t_gc_context context);
-char		*expand_env(char **str, t_gc_context context);
+char		*expand_env(char *str, t_gc_context context);
 char		**split_by_qoute(char *input, bool *expand, t_gc_context context);
 bool		is_env(char *str);
 char 		*expand_env_to_value(char *split, t_gc_context context);

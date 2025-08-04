@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 13:23:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:16:22 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 16:00:32 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static void	print_export_error(char *arg)
 	error_msg = ft_strjoin("`", arg, EXPORT_BUILTIN);
 	error_msg = ft_strjoin(error_msg, "\': not a valid identifier",
 			EXPORT_BUILTIN);
-	print_error("export", error_msg, 1);
+	print_error("export", error_msg);
 	gc_free_context(EXPORT_BUILTIN);
 }
 

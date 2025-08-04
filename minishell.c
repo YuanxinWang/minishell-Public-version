@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:50:32 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 13:31:21 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@ static void	init_global(void)
 {
 	global_holder()->exit_code = 0;
 	global_holder()->is_child = false;
-	global_holder()->skip_redir_in = false;
-	global_holder()->skip_redir_out = false;
 }
 
 int	main(int argc, char **argv, char **env)
