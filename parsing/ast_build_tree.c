@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 12:55:52 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/04 18:20:20 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/04 18:45:31 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,7 +142,7 @@ int	syntax_pipe_left(t_sh_prompt *prompt)
 	{
 		if (prompt->left == NULL)
 		{
-			syntax_error("syntax error near unexpected token `|'");
+			syntax_error("|");
 			return (ERROR_CASE);
 		}
 		prompt = prompt->left;
