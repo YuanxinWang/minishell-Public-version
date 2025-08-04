@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 19:31:38 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/04 13:03:46 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/04 13:51:29 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ t_sh_prompt	*from_input_to_ast(char *prompt)
 	if (!arg)
 		return (NULL);
 	idx.j = count_token(arg);
-	if (order_the_tree(arg, idx.j, 0) == ERROR_CASE)
+	if (order_the_tree(arg, 0, idx.j, 0) == ERROR_CASE)
 		return (gc_free_context(TOKEN), NULL);
 	ast = gc_malloc(sizeof(t_sh_prompt), AST);
 	idx.i = 0;

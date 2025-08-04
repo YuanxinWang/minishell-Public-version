@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 13:00:11 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/04 14:26:42 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,11 +150,9 @@ t_token		*token_argument(t_list **arg);
 
 // recognize the tokens priorities, according to the ast tree structure
 int			handle_rdrct(t_token *arg, int i, int end_idx, int *count);
-int			rect_to_right(t_token *arg, int beg_idx, int end_idx,
-				int count_right);
-int			case_pipe(t_token *arg, int end_idx, int count);
-int			case_rdrct(t_token *arg, int end_idx, int count);
-int			order_the_tree(t_token *arg, int end_idx, int count);
+int			case_pipe(t_token *arg, int beg_idx, int end_idx, int count);
+int			case_rdrct(t_token *arg, int beg_idx, int end_idx, int count);
+int			order_the_tree(t_token *arg, int beg_idx, int end_idx, int count);
 
 // handle different ast types during the building process
 int			ast_hdl_pipe_right(t_token *arg, t_sh_prompt **prompt,

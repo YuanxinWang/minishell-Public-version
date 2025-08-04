@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 19:42:15 by yuanxin           #+#    #+#             */
-/*   Updated: 2025/08/04 13:01:24 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/04 13:19:29 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,10 @@ int	check_quote(char *s)
 				quote.flag++;
 			}
 		}
+		i++;
 	}
 	if (quote.flag % 2)
-		return (print_error("minishell", "Unclosed quote", 258), 0);
+		return (print_error("syntax error", "unclosed quote", 258), 0);
 	return (1);
 }
 
@@ -71,8 +72,11 @@ int	check_quote(char *s)
 int	str_to_struct(t_token *token_arg, t_list *arg)
 {
 	token_arg->type = judge_type((char *)(arg->content));
-	if (!check_quote((char *)(arg->content)))
-		return (0);
+	if (token_arg->type == WORD)
+	{
+		if (!check_quote((char *)(arg->content)))
+			return (0);
+	}
 	token_arg->content = ft_strdup((char *)arg->content, TOKEN);
 	return (1);
 }
@@ -133,6 +137,8 @@ t_token	*token_argument(t_list **arg)
 // 		return (1);
 // 	}
 // 	token = token_argument(&result);
+// 	if (!token)
+// 		return (printf("Error converting to tokens\n"), 1);
 // 	i = 0;
 // 	while (token[i].content != NULL)
 // 	{
