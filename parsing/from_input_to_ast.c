@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 19:31:38 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/29 18:13:42 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/04 13:03:46 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ t_token	*from_input_to_token(char *prompt)
 	}
 	list_arg = split_input(&input);
 	token_arg = token_argument(&list_arg);
+	if (!token_arg)
+		return (NULL);
 	return (token_arg);
 }
 
@@ -36,6 +38,8 @@ t_sh_prompt	*from_input_to_ast(char *prompt)
 	t_idx		idx;
 
 	arg = from_input_to_token(prompt);
+	if (!arg)
+		return (NULL);
 	idx.j = count_token(arg);
 	if (order_the_tree(arg, idx.j, 0) == ERROR_CASE)
 		return (gc_free_context(TOKEN), NULL);

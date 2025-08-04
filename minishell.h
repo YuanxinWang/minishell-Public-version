@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 11:12:04 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 13:00:11 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,7 @@ char		*take_user_input(char *promt);
 // helper functions
 bool		ft_isspace(char c);
 bool		is_special_char(char c);
-bool		have_leftovers(char** line, int j);
+bool		have_leftovers(char **line, int j);
 bool		is_rdrct(t_token_type t);
 // handle different specific split cases during the splitting process
 void		split_leftovers(char **line, int *i, int *j, t_list **head);
@@ -145,7 +145,7 @@ t_list		*split_input(char **line);
 
 // transform the list of strings into a array of tokens
 int			judge_type(char *s);
-void		str_to_struct(t_token *token_arg, t_list *arg);
+int			str_to_struct(t_token *token_arg, t_list *arg);
 t_token		*token_argument(t_list **arg);
 
 // recognize the tokens priorities, according to the ast tree structure
