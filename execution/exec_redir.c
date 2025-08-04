@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_redir.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 13:47:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:44:32 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 11:43:11 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 static bool	skip(t_sh_prompt *node)
 {
-	if (global_holder()->skip_redir_in && node->type == REDIRECT_IN)
+	if (global_holder()->skip_redir_in && node->type == INPUT_REDIR)
 		return (true);
-	if (global_holder()->skip_redir_out && (node->type == REDIRECT_OUT
-			|| node->type == APPEND))
+	if (global_holder()->skip_redir_out && (node->type == OUTPUT_REDIR
+			|| node->type == APPEND_REDIR))
 		return (true);
 	return (false);
 }
@@ -39,9 +39,9 @@ int	create_redir(t_sh_prompt *node, int src_fd, int dst_fd)
 	}
 	dup2(src_fd, dst_fd);
 	close(src_fd);
-	if (node->type == REDIRECT_OUT || node->type == APPEND)
+	if (node->type == OUTPUT_REDIR || node->type == APPEND_REDIR)
 		global_holder()->skip_redir_out = true;
-	if (node->type == REDIRECT_IN)
+	if (node->type == INPUT_REDIR)
 		global_holder()->skip_redir_in = true;
 	return_code = traverse_ast(node->left);
 	global_holder()->skip_redir_out = false;
