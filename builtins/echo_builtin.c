@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 11:01:03 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/01 18:45:01 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 10:15:34 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,25 +33,23 @@ int	echo_builtin(char **arg)
 	int		j;
 
 	n_flag = false;
-	if (arg != NULL)
+	if (arg == NULL)
+		return (EXIT_FAILURE);
+	i = -1;
+	while (arg[++i] != NULL && ft_strncmp("-n", arg[i], 2) == 0)
 	{
-		i = -1;
-		while (arg[++i] != NULL &&  ft_strncmp("-n", arg[i], 2) == 0)
-		{
-			j = 1;
-			while (arg[i][j] == 'n')
-				j++;
-			if (arg[i][j] == '\0')
-				n_flag = true;
-		}
-		if (n_flag)
-			print_arg(&arg[i]);
-		else
-		{
-			print_arg(arg);
-			ft_putstr_fd("\n", STDOUT_FILENO);
-		}
-		return (EXIT_SUCCESS);
+		j = 1;
+		while (arg[i][j] == 'n')
+			j++;
+		if (arg[i][j] == '\0')
+			n_flag = true;
 	}
-	return (EXIT_FAILURE);
+	if (n_flag)
+		print_arg(&arg[i]);
+	else
+	{
+		print_arg(arg);
+		ft_putstr_fd("\n", STDOUT_FILENO);
+	}
+	return (EXIT_SUCCESS);
 }

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 11:01:31 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/01 17:47:26 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 10:56:23 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ static size_t	ft_whitspaces_count_split(char const *s)
 	return (count_split);
 }
 
-static void	ft_whitspaces_get_substr(char **str, char const *s, t_gc_context context)
+static void	ft_whitspaces_get_substr(char **str, char const *s,
+		t_gc_context context)
 {
 	size_t	i;
 	size_t	j;
@@ -77,9 +78,9 @@ char	**split_by_whitspaces(char const *s, t_gc_context context)
 	return (str);
 }
 
-void	ft_array_copy(void **dst, void **src, t_gc_context context)
+void	ft_array_copy(char **dst, char **src, t_gc_context context)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (src != NULL && src[i] != NULL)
@@ -90,11 +91,11 @@ void	ft_array_copy(void **dst, void **src, t_gc_context context)
 	dst[i] = NULL;
 }
 
-void **ft_array_join(void **ptr1, void **ptr2, t_gc_context context)
+char	**ft_array_join(char **ptr1, char **ptr2, t_gc_context context)
 {
-	int i;
-	int j;
-	void **tmp;
+	int		i;
+	int		j;
+	char	**tmp;
 
 	i = 0;
 	while (ptr1 != NULL && ptr1[i] != NULL)
@@ -102,7 +103,7 @@ void **ft_array_join(void **ptr1, void **ptr2, t_gc_context context)
 	j = 0;
 	while (ptr2 != NULL && ptr2[j] != NULL)
 		j++;
-	tmp = gc_malloc(sizeof(void *) * (i + j + 1), context);
+	tmp = gc_malloc(sizeof(char *) * (i + j + 1), context);
 	ft_array_copy(tmp, ptr1, context);
 	ft_array_copy(&tmp[i], ptr2, context);
 	return (tmp);

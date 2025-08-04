@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 13:23:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/01 18:46:51 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 10:16:22 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,8 @@ static bool	is_valid_name(char *name)
 	if (name[0] == '\0' || name[0] == '=' || ft_isdigit(name[0]) == true)
 		return (false);
 	i = 0;
-	while (name[i] != '\0' && name[i] != '=' &&
-			(ft_isalnum(name[i]) || name[i] == '_'))
+	while (name[i] != '\0' && name[i] != '='
+		&& (ft_isalnum(name[i]) || name[i] == '_'))
 		i++;
 	if (name[i] != '\0' && name[i] != '=')
 		return (false);

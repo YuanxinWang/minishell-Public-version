@@ -6,15 +6,15 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 12:48:44 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/31 18:03:04 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 11:06:02 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static int loop_to_next_qoute(char *str, bool *is_split, char qoute)
+static int	loop_to_next_qoute(char *str, bool *is_split, char qoute)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (str[i] != '"' && str[i] != '\'')
@@ -38,15 +38,13 @@ static int loop_to_next_qoute(char *str, bool *is_split, char qoute)
 // Splits the input string at the next quote.
 // If 'char **output' is not NULL, it copies the substring into 'output'.
 // char **output has to be properly allocated
-static int split_by_qoute_helper(char **output, char *input, int *split_count,
-								 bool *is_quoted, t_gc_context context)
+static int	split_by_qoute_helper(char **output, char *input, int *split_count,
+		t_gc_context context)
 {
-	bool is_split;
-	int strlen;
+	bool	is_split;
+	int		strlen;
 
 	is_split = false;
-	if (*input == '\'' || *input == '"')
-		*is_quoted = true;
 	strlen = loop_to_next_qoute(input, &is_split, *input);
 	if (output != NULL && is_split)
 		output[*split_count] = ft_substr(input, 0, strlen, context);
@@ -60,22 +58,26 @@ static int split_by_qoute_helper(char **output, char *input, int *split_count,
 // Quotes without content, like "", will be ignored.
 // If there are no "" in the input string, the function will simply return
 // the input string as a char**.
-char **split_by_qoute(char *input, bool *is_quoted, t_gc_context context)
+char	**split_by_qoute(char *input, bool *is_quoted, t_gc_context context)
 {
-	int i;
-	int split_count;
-	char **output;
+	int		i;
+	int		split_count;
+	char	**output;
 
 	*is_quoted = false;
 	i = 0;
 	split_count = 0;
 	while (input[i] != '\0')
-		i += split_by_qoute_helper(NULL, &input[i], &split_count, is_quoted, context);
+	{
+		if (input[i] == '\'' || input[i] == '"')
+			*is_quoted = true;
+		i += split_by_qoute_helper(NULL, &input[i], &split_count, context);
+	}
 	output = gc_malloc(((split_count + 1) * sizeof(char *)), context);
 	i = 0;
 	split_count = 0;
 	while (input[i] != '\0')
-		i += split_by_qoute_helper(output, &input[i], &split_count, is_quoted, context);
+		i += split_by_qoute_helper(output, &input[i], &split_count, context);
 	output[split_count] = NULL;
 	return (output);
 }
