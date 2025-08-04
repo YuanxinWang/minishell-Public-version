@@ -37,7 +37,7 @@ SRCS		=	minishell.c							\
 				ast_build_sections.c				\
         		bool_helping_functions.c 			\
         		token.c								\
-            	build_ast.c							\
+				utils.c								\
 				from_input_to_ast.c
 
 LIB			=	./libft/libft.a

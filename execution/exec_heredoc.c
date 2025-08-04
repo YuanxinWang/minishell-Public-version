@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:08:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/30 10:24:33 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 10:44:47 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static char	*take_heredoc_input(char *delimiter)
 		if (line == NULL)
 			return (gc_free_context(CREATE_HEREDOC), NULL);
 		if (is_delimiter(delimiter, line) == true)
-			return(free(line), heredoc_input);
+			return (free(line), heredoc_input);
 		tmp = ft_strjoin(line, "\n", CREATE_HEREDOC);
 		free(line);
 		tmp2 = heredoc_input;
@@ -65,14 +65,15 @@ static pid_t	write_heredoc_input_to_pipe(char *user_input, int *p_fd)
 
 // ToDo: check whot to do if a pipe fials (exit or return)?
 // ToDo: Add expend to heardoc
-int	create_heredoc(t_global *global, t_sh_prompt *node)
+int	create_heredoc(t_sh_prompt *node, bool expand)
 {
 	char	*heredoc_input;
 	int		return_code;
 	pid_t	pid;
 	int		p_fd[2];
 
-	heredoc_input = take_heredoc_input(node->arg[0]);	
+	(void)expand;
+	heredoc_input = take_heredoc_input(node->arg[0]);
 	if (heredoc_input == NULL)
 		return (EXIT_FAILURE);
 	if (pipe(p_fd) == -1)
@@ -80,7 +81,7 @@ int	create_heredoc(t_global *global, t_sh_prompt *node)
 	pid = write_heredoc_input_to_pipe(heredoc_input, p_fd);
 	gc_free_context(CREATE_HEREDOC);
 	close(p_fd[1]);
-	return_code = create_redir(global, node, p_fd[0], STDIN_FILENO);
+	return_code = create_redir(node, p_fd[0], STDIN_FILENO);
 	waitpid(pid, NULL, 0);
 	return (return_code);
 }

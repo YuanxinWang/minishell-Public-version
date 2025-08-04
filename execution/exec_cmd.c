@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/31 19:03:52 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 10:43:03 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,16 +55,12 @@ static void	exec_command_in_child(t_sh_prompt *sh_promt)
 	}
 }
 
-// ToDo: Remove expand_arg()
-// ToDo: remove (void)global;
 // execute a singel command linke {"ls", "-la"}
-int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
+int	exec_cmd(t_sh_prompt *sh_promt)
 {
 	pid_t	pid;
 	int		status;
 
-	(void)global;
-	expand_arg(global, sh_promt->arg, AST);
 	signal_ignore();
 	pid = fork();
 	if (pid < 0)
@@ -74,7 +70,7 @@ int	exec_cmd(t_global *global, t_sh_prompt *sh_promt)
 		exec_command_in_child(sh_promt);
 	}
 	waitpid(pid, &status, 0);
-	if (global->is_child == false)
-		signal_init();
+	if (global_holder()->is_child == false)
+		init_signal();
 	return (WEXITSTATUS(status));
 }

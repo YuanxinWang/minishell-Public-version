@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 18:55:32 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 10:40:07 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	sigint_handler(int signum)
 // ToDo: set correct error handeling,
 //	check if it is even needet to handel erros hir?
 // ToDo: maby it is better to yust use on signal hander for both signals.
-void	signal_init(void)
+void	init_signal(void)
 {
 	struct sigaction	sa_sigint;
 	struct sigaction	sa_sigquit;

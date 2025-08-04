@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/30 23:48:51 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 10:20:37 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,11 @@ char	*ft_getenv(const char *name, t_gc_context context)
 }
 
 // ToDo: set it at the alphabetical
-/* 
-The  ft_setenv()  function adds the variable name to the environment 
+/*
+The	ft_setenv(void)  function adds the variable name to the environment
 with the value value, name does not already exist.
 If name does exist in the environment, then its value is changed to
-value if overwrite is 1; if overwrite is 0, 
+value if overwrite is 1; if overwrite is 0,
 then the value of name is not changed.
 */
 void	ft_setenv(const char *name, const char *value, int overwrite)
@@ -96,9 +96,9 @@ void	ft_setenv(const char *name, const char *value, int overwrite)
 /*
  The  ft_unsetenv() function deletes the variable name from the environment.
  If name does not exist in the environment, then the function succeeds, /
- 	and the environment is unchanged.
+	and the environment is unchanged.
 */
-/// @return zero on success, or -1 on error 
+/// @return zero on success, or -1 on error
 int	ft_unsetenv(const char *name)
 {
 	t_list	*lst;
@@ -127,7 +127,7 @@ int	ft_unsetenv(const char *name)
 	return (gc_free_context(UNSETENV), EXIT_FAILURE);
 }
 
-void	update_env_shell_level()
+void	update_env_shell_level(void)
 {
 	char	*shlvl_str;
 	int		shell_level;
@@ -135,7 +135,8 @@ void	update_env_shell_level()
 
 	shlvl_str = ft_getenv("SHLVL", UPDATE_ENV_SHLVL);
 	i = 0;
-	while (shlvl_str != NULL && shlvl_str[i] != '\0' && ft_isdigit(shlvl_str[i]))
+	while (shlvl_str != NULL && shlvl_str[i] != '\0'
+		&& ft_isdigit(shlvl_str[i]))
 		i++;
 	if (shlvl_str == NULL || shlvl_str[i] != '\0' || i == 0)
 	{

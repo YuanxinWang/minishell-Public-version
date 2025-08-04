@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 11:02:40 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 11:07:21 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,23 +45,21 @@ void	*gc_malloc(size_t size, t_gc_context context)
 // ToDo: fix 26 lines
 void	gc_free(void *ptr)
 {
-	t_list			**ptr_list;
 	t_list			*lst;
 	t_list			*lst_before;
 	t_gc_context	context;
 
-	ptr_list = gc_list();
 	context = -1;
 	while (++context < GC_CONTEXT_COUNT)
 	{
-		lst = ptr_list[context];
+		lst = gc_list()[context];
 		lst_before = NULL;
 		while (lst != NULL)
 		{
 			if (lst->content == ptr)
 			{
 				if (lst_before == NULL)
-					ptr_list[context] = lst->next;
+					gc_list()[context] = lst->next;
 				else
 					lst_before->next = lst->next;
 				ft_lstdelone(lst, free);

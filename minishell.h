@@ -3,9 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Updated: 2025/07/31 18:05:22 by mausperg         ###   ########.fr       */
+/*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
+/*   Updated: 2025/08/04 11:12:04 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +116,9 @@ typedef struct s_idx
 	int	j;
 }	t_idx;
 
+///////////////////////////////////__main__/////////////////////////////////////
+t_global	*global_holder(void);
+
 /////////////////////////////////__parsing__////////////////////////////////////
 // take user input
 char		*take_user_input(char *promt);
@@ -122,7 +126,7 @@ char		*take_user_input(char *promt);
 // helper functions
 bool		ft_isspace(char c);
 bool		is_special_char(char c);
-bool		have_leftovers(char **line, int j);
+bool		have_leftovers(char** line, int j);
 bool		is_rdrct(t_token_type t);
 // handle different specific split cases during the splitting process
 void		split_leftovers(char **line, int *i, int *j, t_list **head);
@@ -174,17 +178,17 @@ t_sh_prompt	*from_input_to_ast(char *prompt);
 int			count_token(t_token *arg);
 
 ////////////////////////////////__execution__///////////////////////////////////
-void		execute(t_global *global, t_sh_prompt *sh_promt);
-int			exec_cmd(t_global *global, t_sh_prompt *sh_promt);
-int			traverse_ast(t_global *global, t_sh_prompt *node);
-int			create_pipe(t_global *global, t_sh_prompt *node);
-int			create_input_redir(t_global *global, t_sh_prompt *node);
-int			create_output_redir(t_global *global, t_sh_prompt *node);
-int			create_append_redir(t_global *global, t_sh_prompt *node);
-int			create_heredoc(t_global *global, t_sh_prompt *node);
-int			create_redir(t_global *global, t_sh_prompt *node, int src_fd, int dst_fd);
+void		execute(t_sh_prompt *sh_promt);
+int			exec_cmd(t_sh_prompt *sh_promt);
+int			traverse_ast(t_sh_prompt *node);
+int			create_pipe(t_sh_prompt *node);
+int			create_input_redir(t_sh_prompt *node);
+int			create_output_redir(t_sh_prompt *node);
+int			create_append_redir(t_sh_prompt *node);
+int			create_heredoc(t_sh_prompt *node, bool expand);
+int			create_redir(t_sh_prompt *node, int src_fd, int dst_fd);
 bool		is_builtin(t_sh_prompt *node);
-int			exec_builtin(t_global *global, t_sh_prompt *node);
+int			exec_builtin(t_sh_prompt *node);
 
 /////////////////////////////////__builtins__///////////////////////////////////
 int			exit_builtin(char **arg);
@@ -221,17 +225,20 @@ void		update_env_shell_level(void);
 void		update_pwd_env(void);
 
 // Signal Handler
-void		signal_init(void);
+void		init_signal(void);
 void		signal_ignore(void);
 void		signal_default(void);
 
 // Expand Handler
-void		expand_arg(t_global *global, char **arg, t_gc_context context);
-bool		expand_quote(t_global *global, char **str, t_gc_context context);
-void		expand_env(t_global *global, char **str, t_gc_context context);
+void		expand_arg(char ***arg, bool *is_quoted, t_gc_context context);
+char		*expand_env(char **str, t_gc_context context);
 char		**split_by_qoute(char *input, bool *expand, t_gc_context context);
 bool		is_env(char *str);
-char 		*expand_env_to_value(t_global *global, char *split, t_gc_context context);
+char 		*expand_env_to_value(char *split, t_gc_context context);
 
+// Utils
+void		ft_array_copy(char **dst, char **src, t_gc_context context);
+char		**split_by_whitspaces(char const *s, t_gc_context context);
+char		**ft_array_join(char **ptr1, char **ptr2, t_gc_context context);
 
 #endif
