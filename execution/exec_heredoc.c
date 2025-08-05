@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:08:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:44:47 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 17:10:27 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,20 +64,20 @@ static pid_t	write_heredoc_input_to_pipe(char *user_input, int *p_fd)
 }
 
 // ToDo: check whot to do if a pipe fials (exit or return)?
-// ToDo: Add expend to heardoc
-int	create_heredoc(t_sh_prompt *node, bool expand)
+int	create_heredoc(t_sh_prompt *node, bool is_quoted)
 {
 	char	*heredoc_input;
 	int		return_code;
 	pid_t	pid;
 	int		p_fd[2];
 
-	(void)expand;
 	heredoc_input = take_heredoc_input(node->arg[0]);
 	if (heredoc_input == NULL)
 		return (EXIT_FAILURE);
+	if (!is_quoted)
+		heredoc_input = expand_env(heredoc_input, CREATE_HEREDOC);
 	if (pipe(p_fd) == -1)
-		print_error("pipe", strerror(errno), 1);
+		print_error("pipe", strerror(errno));
 	pid = write_heredoc_input_to_pipe(heredoc_input, p_fd);
 	gc_free_context(CREATE_HEREDOC);
 	close(p_fd[1]);

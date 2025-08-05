@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:43:03 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 15:42:56 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,8 @@ char	*get_path(char *cmd, t_gc_context context)
 
 static void	exec_command_in_child(t_sh_prompt *sh_promt)
 {
-	char	*cmd_path;
+	char		*cmd_path;
+	struct stat	path_stat;
 
 	cmd_path = sh_promt->arg[0];
 	signal_default();
@@ -47,6 +48,10 @@ static void	exec_command_in_child(t_sh_prompt *sh_promt)
 		cmd_path = get_path(sh_promt->arg[0], EXEC_CMD);
 	if (cmd_path == NULL)
 		error_exit(sh_promt->arg[0], "command not found", 127);
+	if (stat(cmd_path, &path_stat) != 0)
+		error_exit(sh_promt->arg[0], strerror(errno), 127);
+	if (S_ISDIR(path_stat.st_mode))
+		error_exit(sh_promt->arg[0], "is a directory", 126);
 	if (execve(cmd_path, sh_promt->arg, ft_getenv_array(true, EXEC_CMD)) == -1)
 	{
 		if (errno == EACCES)

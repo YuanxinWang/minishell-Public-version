@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 10:26:58 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/29 15:19:03 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 16:13:42 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,9 +79,10 @@ void	update_pwd_env(void)
 	cwd = getcwd(NULL, 0);
 	if (cwd == NULL)
 	{
-		error_exit("cd", strerror(errno), 1);
+		error_exit("malloc", strerror(errno), 1);
 	}
-	ft_setenv("OLDPWD", ft_getenv("PWD", CD_BUILTIN), true);
+	ft_setenv("OLDPWD", ft_getenv("PWD", UPDATE_PWD_ENV), true);
 	ft_setenv("PWD", cwd, true);
+	gc_free_context(UPDATE_PWD_ENV);
 	free(cwd);
 }

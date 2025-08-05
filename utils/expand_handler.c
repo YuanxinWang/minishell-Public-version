@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:25:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 11:01:50 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 15:09:52 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,15 +45,7 @@ static char	**join_first_arg(char **arg, char **str, t_gc_context context)
 	int		i;
 
 	if (str == NULL || str[0] == NULL)
-		return (arg);
-	if (arg == NULL || arg[0] == NULL)
-	{
-		arg = gc_malloc(sizeof(char *) * 2, context);
-		arg[0] = str[0];
-		arg[1] = NULL;
-		ft_array_copy(str, &str[1], context);
-		return (arg);
-	}
+		return (str);
 	i = 0;
 	while (arg[i] != NULL)
 		i++;
@@ -64,52 +56,58 @@ static char	**join_first_arg(char **arg, char **str, t_gc_context context)
 	return (str);
 }
 
-static char	**expand_qoute(char **arg, char **split_qoute, bool add,
+/*  Expand a single string into environment variable values
+	Exampel: "$?$USER#HalloTEST" -> 0mausperg#HalloTEST */
+char	*expand_env(char *str, t_gc_context context)
+{
+	int		i;
+	char	*tmp;
+	char	*return_value;
+
+	return_value = NULL;
+	i = 0;
+	while (str[i] != '\0')
+	{
+		i += extract_expandable_substr(&tmp, &str[i], EXPAND_ENV);
+		if (return_value == NULL)
+			return_value = "";
+		return_value = ft_strjoin(return_value, tmp, EXPAND_ENV);
+	}
+	if (str[0] == '~' && str[1] == '\0')
+		return_value = ft_getenv("HOME", EXPAND_ENV);
+	return_value = ft_strdup(return_value, context);
+	return (gc_free_context(EXPAND_ENV), return_value);
+}
+
+/*	Depending on the quote status,
+	expand the value (or not) and (not) split it again by white spaces,
+	then convert it into the arg array. */
+static char	**expand_qoute(char **arg, char *split_qoute, bool add,
 		t_gc_context context)
 {
 	char	**substr;
 	char	*tmp;
 
-	tmp = split_qoute[0];
-	if (split_qoute[0][0] != '\'')
+	tmp = split_qoute;
+	if (split_qoute[0] != '\'')
 		tmp = expand_env(split_qoute, EXPAND_QUOTE);
-	if (split_qoute[0][0] != '\'' && split_qoute[0][0] != '"')
-	{
+	if (split_qoute[0] != '\'' && split_qoute[0] != '"')
 		substr = split_by_whitspaces(tmp, context);
-	}
-	else if (split_qoute[0][0] == '\'' || split_qoute[0][0] == '"')
+	else if (split_qoute[0] == '\'' || split_qoute[0] == '"')
 	{
 		substr = gc_malloc(sizeof(char *) * 2, context);
 		substr[0] = ft_substr(tmp, 1, (ft_strlen(tmp) - 2), context);
 		substr[1] = NULL;
 	}
 	if (add)
-	{
 		substr = join_first_arg(arg, substr, context);
-	}
 	gc_free_context(EXPAND_QUOTE);
 	return (substr);
 }
 
-char	*expand_env(char **str, t_gc_context context)
-{
-	int		i;
-	char	*value;
-	char	*return_value;
-
-	return_value = NULL;
-	i = 0;
-	while (str[0][i] != '\0')
-	{
-		i += extract_expandable_substr(&value, &str[0][i], EXPAND_ENV);
-		if (return_value == NULL)
-			return_value = "";
-		return_value = ft_strjoin(return_value, value, EXPAND_ENV);
-	}
-	return_value = ft_strdup(return_value, context);
-	return (gc_free_context(EXPAND_ENV), return_value);
-}
-
+/*	Expand an argument array like in bash,
+	and save the resulting array at the given pointer address.
+	Set the boolean is_quoted to true if a quote was found. */
 void	expand_arg(char ***arg, bool *is_quoted, t_gc_context context)
 {
 	char	**tmp;
@@ -127,7 +125,7 @@ void	expand_arg(char ***arg, bool *is_quoted, t_gc_context context)
 		idx.j = -1;
 		while (split_qoute[++idx.j] != NULL)
 		{
-			substr = expand_qoute(new_arg, &split_qoute[idx.j], (idx.j > 0),
+			substr = expand_qoute(new_arg, split_qoute[idx.j], (idx.j > 0),
 					EXPAND_ARG);
 			tmp = new_arg;
 			new_arg = ft_array_join(new_arg, substr, context);

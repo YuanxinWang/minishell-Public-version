@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 12:14:28 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/21 11:51:40 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 16:00:35 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	pwd_builtin(void)
 	cwd = getcwd(NULL, 0);
 	if (cwd == NULL)
 	{
-		print_error("pwd", strerror(errno), 1);
+		print_error("pwd", strerror(errno));
 	}
 	ft_putendl_fd(cwd, STDOUT_FILENO);
 	free(cwd);
