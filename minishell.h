@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 14:26:42 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/05 16:08:18 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,10 @@
 // pid_t
 # include <errno.h>
 // errono
+
+# ifndef SYNTAX_ERROR
+#  define SYNTAX_ERROR 2
+# endif
 
 typedef enum e_token_type
 {
@@ -135,7 +139,7 @@ int			case_split_by_pipe(char **line, int *i, int *j, t_list **head);
 int			case_splits(char **line, int *i, int *j, t_list **head);
 
 // spilt input from user input into a list of strings
-void		track_quote_status(int *quote_flag, char *quote_type,
+int			track_quote_status(int *quote_flag, char *quote_type,
 				char c, int *j);
 void		add_to_inputlist(t_list **head, char **line, int start, int len);
 void		loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
