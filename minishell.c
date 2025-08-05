@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 13:31:21 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 17:09:30 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ int	main(int argc, char **argv, char **env)
 	while (1)
 	{
 		sh_promt = from_input_to_ast("minishell>");
-		execute(sh_promt);
+		if (sh_promt != NULL)
+			execute(sh_promt);
 		gc_free_context(AST);
 	}
 	return (EXIT_SUCCESS);
