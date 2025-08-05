@@ -6,14 +6,12 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 14:25:57 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 17:12:44 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 10:58:10 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-// very simple CD function, needs to be improved (--, cd without arguments, ...)
-// ToDo: fix correct execute for builtins fix error handling
 int	cd_builtin(char **arg)
 {
 	char	*dir;
