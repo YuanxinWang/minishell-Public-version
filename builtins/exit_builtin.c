@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 10:57:44 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 11:26:13 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ int	exit_builtin(char **arg)
 	if (arg == NULL || arg[0] == NULL)
 	{
 		ft_putendl_fd("exit", STDOUT_FILENO);
-		clean_exit(EXIT_SUCCESS);
+		clean_exit(global_holder()->exit_code);
 	}
 	if (is_str_numeric(arg[0]) && !is_above_int_limit(arg[0]))
 	{
