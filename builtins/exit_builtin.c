@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 16:00:29 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 10:57:44 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,6 @@ static bool	is_above_int_limit(char *int_str)
 	return (false);
 }
 
-// give its struct which tells how the process comand heis dier was called
-// in place of exit() should still be freed ferschiedene things
 int	exit_builtin(char **arg)
 {
 	if (arg == NULL || arg[0] == NULL)
@@ -64,36 +62,14 @@ int	exit_builtin(char **arg)
 		ft_putendl_fd("exit", STDOUT_FILENO);
 		clean_exit(EXIT_SUCCESS);
 	}
-	if (arg[1] != NULL)
-		return (print_error("exit", "too many arguments"), 1);
 	if (is_str_numeric(arg[0]) && !is_above_int_limit(arg[0]))
 	{
+		if (arg[1] != NULL)
+			return (print_error("exit", "too many arguments"), 1);
 		ft_putendl_fd("exit", STDOUT_FILENO);
 		clean_exit(ft_atoi(arg[0]));
 	}
-	return (print_error("exit", "numeric argument required"), 2);
+	print_error("exit", "numeric argument required");
+	clean_exit(255);
+	return (255);
 }
-
-// int main()
-// {
-// 	char **arg;
-
-// arg = gc_malloc(sizeof(char *) * 2, ENV);
-// 	arg[0] = "34";
-// 	arg[1] = NULL;
-// 	exit_builtin(arg);
-// 	gc_free_all();
-// }
-
-// int main(int *argc, char **argv, char **env)
-// {
-// 	char *input;
-// 	while (true)
-// 	{
-// 		input = readline("shell >");
-// 		if (ft_strncmp("exit", input, 4) == 0)
-// 		{
-// 			exit_builtin(NULL);
-// 		}
-// 	}
-// }
