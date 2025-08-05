@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 16:08:18 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/05 17:37:41 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,7 @@ typedef struct s_idx
 {
 	int	i;
 	int	j;
+	int	k;
 }	t_idx;
 
 ///////////////////////////////////__main__/////////////////////////////////////
@@ -169,6 +170,8 @@ int			ast_hdl_sections(t_token *arg, t_sh_prompt *prompt, int i);
 int			build_left(t_token *arg, t_sh_prompt *prompt,
 				int priority, t_idx idx);
 int			build_right(t_token *arg, t_sh_prompt *prompt,
+				int priority, t_idx idx);
+int			build_special_char(t_token *arg, t_sh_prompt *prompt,
 				int priority, t_idx idx);
 int			build_ast(t_token *arg, t_sh_prompt *prompt,
 				int priority, t_idx idx);
