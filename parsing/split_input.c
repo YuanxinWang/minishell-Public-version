@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:10:22 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/25 17:02:37 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/05 16:49:40 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 	if quote_flag % 2 != 0, meaning still in the quote session. Only the
 	same type of quote can close it.
 */
-void	track_quote_status(int *quote_flag, char *quote_type, char c, int *j)
+int	track_quote_status(int *quote_flag, char *quote_type, char c, int *j)
 {
 	if (c == '"' || c == 39)
 	{
@@ -36,13 +36,16 @@ void	track_quote_status(int *quote_flag, char *quote_type, char c, int *j)
 			*quote_type = c;
 			(*quote_flag)++;
 			(*j)++;
+			return (1);
 		}
 		else if (*quote_type == c)
 		{
 			(*quote_flag)++;
 			(*j)++;
+			return (1);
 		}
 	}
+	return (0);
 }
 
 void	add_to_inputlist(t_list **head, char **line, int start, int len)
@@ -60,17 +63,25 @@ void	loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
 {
 	int	tmp;
 
-	while ((*line)[++(idx->j)])
+	while ((*line)[(idx->j)])
 	{
-		track_quote_status(&(quote->flag), &(quote->type),
-			(*line)[idx->j], &(idx->j));
-		if (!(*line)[idx->j])
-			break ;
+		if (track_quote_status(&(quote->flag), &(quote->type),
+				(*line)[idx->j], &(idx->j)))
+		{
+			if (!(*line)[idx->j])
+				break ;
+			if (quote->flag % 2)
+				continue ;
+		}
 		if (quote->flag % 2)
+		{
+			(idx->j)++;
 			continue ;
+		}
 		tmp = case_splits(line, &(idx->i), &(idx->j), head);
 		if (tmp == 1)
 			break ;
+		(idx->j)++;
 	}
 }
 
@@ -93,7 +104,7 @@ t_list	*split_input(char **line)
 	{
 		if (ft_isspace((*line)[idx.i]))
 			continue ;
-		idx.j = idx.i - 1;
+		idx.j = idx.i;
 		loop_to_break_points(line, &idx, &quote, &head);
 		if (!(*line)[idx.j])
 		{
