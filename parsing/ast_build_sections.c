@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:58:16 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/29 17:30:20 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/04 18:33:45 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,9 @@ int	count_command_arg(t_token *arg, t_idx idx)
 	int	i;
 	int	count;
 
-	i = idx.i - 1;
+	i = idx.j;
 	count = 0;
-	while (arg[++i].content != NULL)
+	while (--i >= 0)
 	{
 		if (arg[i].prio == -1)
 			count++;
@@ -55,6 +55,23 @@ int	count_command_arg(t_token *arg, t_idx idx)
 	}
 	return (count);
 }
+
+// int	count_command_arg(t_token *arg, t_idx idx)
+// {
+// 	int	i;
+// 	int	count;
+
+// 	i = idx.i - 1;
+// 	count = 0;
+// 	while (arg[++i].content != NULL)
+// 	{
+// 		if (arg[i].prio == -1)
+// 			count++;
+// 		if (arg[i].type == PIPE_TOKEN)
+// 			break ;
+// 	}
+// 	return (count);
+// }
 
 int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
 {
@@ -66,8 +83,22 @@ int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
 		return (NOT_FOUND);
 	(*prompt)->type = COMMAND;
 	(*prompt)->arg = gc_malloc((count + 1) * sizeof(char *), AST);
+	while (idx.i > 0)
+	{
+		if (arg[idx.i].type == PIPE_TOKEN)
+		{
+			if (idx.i == idx.j)
+			{
+				idx.i--;
+				continue ;
+			}
+			idx.i++;
+			break ;
+		}
+		idx.i--;
+	}
 	i = 0;
-	while (i < count)
+	while (idx.i < idx.j && i < count)
 	{
 		if (arg[idx.i].prio == -1)
 		{
@@ -81,6 +112,32 @@ int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
 	(*prompt)->right = NULL;
 	return (FOUND);
 }
+
+// int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
+// {
+// 	int	i;
+// 	int	count;
+
+// 	count = count_command_arg(arg, idx);
+// 	if (!count)
+// 		return (NOT_FOUND);
+// 	(*prompt)->type = COMMAND;
+// 	(*prompt)->arg = gc_malloc((count + 1) * sizeof(char *), AST);
+// 	i = 0;
+// 	while (i < count)
+// 	{
+// 		if (arg[idx.i].prio == -1)
+// 		{
+// 			(*prompt)->arg[i] = ft_strdup(arg[idx.i].content, AST);
+// 			i++;
+// 		}
+// 		idx.i++;
+// 	}
+// 	(*prompt)->arg[count] = NULL;
+// 	(*prompt)->left = NULL;
+// 	(*prompt)->right = NULL;
+// 	return (FOUND);
+// }
 
 int	ast_hdl_sections(t_token *arg, t_sh_prompt *prompt, int i)
 {

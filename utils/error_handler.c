@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_handler.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 10:03:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 16:00:09 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/04 18:46:11 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	clean_exit(int exit_code)
 // print a erorr massage, free certain context -> ready to re-promt
 void	syntax_error(char *token)
 {
-	ft_putstr_fd("minishell: syntax error near unexpected token `", 2);
+	ft_putstr_fd("minishell: syntax error near unexpected token '", 2);
 	if (!token)
 		ft_putstr_fd("newline", 2);
 	else

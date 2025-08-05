@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 19:18:36 by yuawang           #+#    #+#             */
-/*   Updated: 2025/07/29 16:57:23 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/04 14:28:56 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,42 +22,20 @@ int	handle_rdrct(t_token *arg, int i, int end_idx, int *count)
 	return (1);
 }
 
-int	rect_to_right(t_token *arg, int beg_idx, int end_idx, int count_right)
+int	case_pipe(t_token *arg, int beg_idx, int end_idx, int count)
 {
 	int	i;
 
 	i = end_idx - 1;
-	while (i > beg_idx)
-	{
-		if (is_rdrct(arg[i].type))
-		{
-			if (!handle_rdrct(arg, i, end_idx, &count_right))
-				return (0);
-			if (!rect_to_right(arg, beg_idx, i, count_right))
-				return (0);
-			return (1);
-		}
-		else
-			arg[i].prio = -1;
-		i--;
-	}
-	return (1);
-}
-
-int	case_pipe(t_token *arg, int end_idx, int count)
-{
-	int	i;
-
-	i = end_idx - 1;
-	while (i >= 0)
+	while (i >= beg_idx)
 	{
 		if (arg[i].type == PIPE_TOKEN)
 		{
 			arg[i].prio = count;
 			count++;
-			if (!order_the_tree(arg, i, count))
+			if (!order_the_tree(arg, 0, i, count))
 				return (ERROR_CASE);
-			if (!rect_to_right(arg, i, end_idx, count))
+			if (!case_rdrct(arg, i + 1, end_idx, count))
 				return (ERROR_CASE);
 			return (FOUND);
 		}
@@ -66,40 +44,40 @@ int	case_pipe(t_token *arg, int end_idx, int count)
 	return (NOT_FOUND);
 }
 
-int	case_rdrct(t_token *arg, int end_idx, int count)
+int	case_rdrct(t_token *arg, int beg_idx, int end_idx, int count)
 {
 	int	i;
 
-	i = end_idx - 1;
-	while (i >= 0)
+	i = beg_idx;
+	while (i < end_idx)
 	{
 		if (is_rdrct(arg[i].type))
 		{
 			if (!handle_rdrct(arg, i, end_idx, &count))
 				return (ERROR_CASE);
-			if (!order_the_tree(arg, i, count))
+			if (!order_the_tree(arg, i + 2, end_idx, count))
 				return (ERROR_CASE);
 			return (FOUND);
 		}
 		else
 			arg[i].prio = -1;
-		i--;
+		i++;
 	}
 	return (NOT_FOUND);
 }
 
 // find the top of current chain session, return the idx
 // loop - from the returned idx until the end/beginning of the chain session
-int	order_the_tree(t_token *arg, int end_idx, int count)
+int	order_the_tree(t_token *arg, int beg_idx, int end_idx, int count)
 {
 	int	search_result;
 
-	search_result = case_pipe(arg, end_idx, count);
+	search_result = case_pipe(arg, beg_idx, end_idx, count);
 	if (search_result == ERROR_CASE)
 		return (0);
 	else if (search_result == FOUND)
 		return (1);
-	search_result = case_rdrct(arg, end_idx, count);
+	search_result = case_rdrct(arg, beg_idx, end_idx, count);
 	if (search_result == ERROR_CASE)
 		return (0);
 	else
@@ -118,7 +96,9 @@ int	order_the_tree(t_token *arg, int end_idx, int count)
 // 	if (!result)
 // 		return (printf("Error splitting input\n"), 1);
 // 	token = token_argument(&result);
-// 	if (!order_the_tree(token, count_in_main(token), 0))
+// 	if (!token)
+// 		return (printf("Error converting to tokens\n"), 1);
+// 	if (!order_the_tree(token, 0, count_token(token), 0))
 // 		return (printf("Error ordering the tree\n"), 1);
 // 	i = 0;
 // 	while (token[i].content != NULL)
