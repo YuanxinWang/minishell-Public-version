@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 12:55:52 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/04 18:45:31 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/05 17:37:58 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,91 +50,44 @@ int	build_right(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 	return (ast_hdl_command(arg, &prompt, idx));
 }
 
-// int	build_right(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
-// {
-// 	int	i;
+int	build_special_char(t_token *arg, t_sh_prompt *prompt,
+		int priority, t_idx idx)
+{
+	int	tmp;
 
-// 	i = idx.j + 1;
-// 	while (--i >= idx.i)
-// 	{
-// 		if (arg[i].prio == priority && is_rdrct(arg[i].type))
-// 		{
-// 			ast_hdl_rdrct(arg, &prompt, i);
-// 			idx.j = i;
-// 			if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
-// 				return (ERROR_CASE);
-// 			return (FOUND);
-// 		}
-// 	}
-// 	return (ast_hdl_command(arg, &prompt, idx));
-// }
+	if (prompt->type == PIPE)
+	{
+		tmp = idx.j;
+		idx.j = idx.k;
+		if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
+			return (ERROR_CASE);
+		idx.i = idx.k + 1;
+		idx.j = tmp;
+		if (!ast_hdl_pipe_right(arg, &prompt, priority, idx))
+			return (ERROR_CASE);
+	}
+	else
+	{
+		idx.i = idx.k + 2;
+		if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
+			return (ERROR_CASE);
+	}
+	return (FOUND);
+}
 
 // norminette reason, using t_idx where idx.i is beg_idx and idx.j is end_idx
+// idx.z will be used to pass the loop counter i
 // only pipe has right child
 int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 {
-	int	i;
-	int	tmp;
-
-	i = idx.i;
-	while (i < idx.j)
+	idx.k = idx.i - 1;
+	while (++(idx.k) < idx.j)
 	{
-		if (arg[i].prio == priority)
-		{
-			if (!ast_hdl_sections(arg, prompt, i))
-				continue ;
-			if (prompt->type == PIPE)
-			{
-				tmp = idx.j;
-				idx.j = i;
-				if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
-					return (ERROR_CASE);
-				idx.i = i + 1;
-				idx.j = tmp;
-				if (!ast_hdl_pipe_right(arg, &prompt, priority, idx))
-					return (ERROR_CASE);
-			}
-			else
-			{
-				idx.i = i + 2;
-				if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
-					return (ERROR_CASE);
-			}
-			return (FOUND);
-		}
-		i++;
+		if (arg[idx.k].prio == priority && ast_hdl_sections(arg, prompt, idx.k))
+			return (build_special_char(arg, prompt, priority, idx));
 	}
 	return (ast_hdl_command(arg, &prompt, idx));
 }
-
-// int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
-// {
-// 	int	i;
-// 	int	tmp;
-
-// 	i = idx.j;
-// 	while (--i >= idx.i)
-// 	{
-// 		if (arg[i].prio == priority)
-// 		{
-// 			if (!ast_hdl_sections(arg, prompt, i))
-// 				continue ;
-// 			tmp = idx.j;
-// 			idx.j = i;
-// 			if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
-// 				return (ERROR_CASE);
-// 			if (prompt->type == PIPE)
-// 			{
-// 				idx.i = i + 1;
-// 				idx.j = tmp;
-// 				if (!ast_hdl_pipe_right(arg, &prompt, priority, idx))
-// 					return (ERROR_CASE);
-// 			}
-// 			return (FOUND);
-// 		}
-// 	}
-// 	return (ast_hdl_command(arg, &prompt, idx));
-// }
 
 int	syntax_pipe_left(t_sh_prompt *prompt)
 {

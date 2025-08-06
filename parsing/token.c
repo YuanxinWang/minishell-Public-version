@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 19:42:15 by yuanxin           #+#    #+#             */
-/*   Updated: 2025/08/05 14:21:15 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 16:50:32 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,12 @@ int	check_quote(char *s)
 				quote.flag++;
 			}
 			else if (quote.type == s[i])
-			{
 				quote.flag++;
-			}
 		}
 		i++;
 	}
 	if (quote.flag % 2)
-		return (print_error("syntax error", "unclosed quote"), 0);
+		return (syntax_error(NULL), 0);
 	return (1);
 }
 

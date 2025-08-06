@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:58:16 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/04 18:33:45 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/05 15:08:51 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,23 +56,23 @@ int	count_command_arg(t_token *arg, t_idx idx)
 	return (count);
 }
 
-// int	count_command_arg(t_token *arg, t_idx idx)
-// {
-// 	int	i;
-// 	int	count;
-
-// 	i = idx.i - 1;
-// 	count = 0;
-// 	while (arg[++i].content != NULL)
-// 	{
-// 		if (arg[i].prio == -1)
-// 			count++;
-// 		if (arg[i].type == PIPE_TOKEN)
-// 			break ;
-// 	}
-// 	return (count);
-// }
-
+// for norminette reason the first while loop is simplified and therefore
+// harder to read. The original logic is commented out below
+// special detect for the case where the section ends with a pipe (i == j)
+/*
+	while (idx.i > 0)
+	{
+		if (arg[idx.i].type == PIPE_TOKEN)
+		{
+			if (idx.i != idx.j)
+			{
+				idx.i++;
+				break ;
+			}
+		}
+		idx.i--;
+	}
+*/
 int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
 {
 	int	i;
@@ -83,28 +83,15 @@ int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
 		return (NOT_FOUND);
 	(*prompt)->type = COMMAND;
 	(*prompt)->arg = gc_malloc((count + 1) * sizeof(char *), AST);
-	while (idx.i > 0)
-	{
-		if (arg[idx.i].type == PIPE_TOKEN)
-		{
-			if (idx.i == idx.j)
-			{
-				idx.i--;
-				continue ;
-			}
-			idx.i++;
-			break ;
-		}
+	while (idx.i > 0 && (arg[idx.i].type != PIPE_TOKEN || idx.i == idx.j))
 		idx.i--;
-	}
+	if (idx.i > 0)
+		idx.i++;
 	i = 0;
-	while (idx.i < idx.j && i < count)
+	while ((idx.i < idx.j) && (i < count))
 	{
 		if (arg[idx.i].prio == -1)
-		{
-			(*prompt)->arg[i] = ft_strdup(arg[idx.i].content, AST);
-			i++;
-		}
+			(*prompt)->arg[i++] = ft_strdup(arg[idx.i].content, AST);
 		idx.i++;
 	}
 	(*prompt)->arg[count] = NULL;
@@ -113,40 +100,16 @@ int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
 	return (FOUND);
 }
 
-// int	ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx)
-// {
-// 	int	i;
-// 	int	count;
-
-// 	count = count_command_arg(arg, idx);
-// 	if (!count)
-// 		return (NOT_FOUND);
-// 	(*prompt)->type = COMMAND;
-// 	(*prompt)->arg = gc_malloc((count + 1) * sizeof(char *), AST);
-// 	i = 0;
-// 	while (i < count)
-// 	{
-// 		if (arg[idx.i].prio == -1)
-// 		{
-// 			(*prompt)->arg[i] = ft_strdup(arg[idx.i].content, AST);
-// 			i++;
-// 		}
-// 		idx.i++;
-// 	}
-// 	(*prompt)->arg[count] = NULL;
-// 	(*prompt)->left = NULL;
-// 	(*prompt)->right = NULL;
-// 	return (FOUND);
-// }
-
+// arg[i].type == priority (>=0) but is not pipe nor redirection:
+// meaning it is a file name belonging to a redirection
 int	ast_hdl_sections(t_token *arg, t_sh_prompt *prompt, int i)
 {
-	prompt->type = (t_operator)arg[i].type;
-	if (prompt->type == PIPE)
+	if (arg[i].type == PIPE_TOKEN)
 		prompt->arg = NULL;
 	else if (is_rdrct(arg[i].type))
 		ast_hdl_rdrct(arg, &prompt, i);
 	else
 		return (0);
+	prompt->type = (t_operator)arg[i].type;
 	return (1);
 }
