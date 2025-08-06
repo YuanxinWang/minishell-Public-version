@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:10:22 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/05 16:49:40 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/06 17:36:22 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,18 @@
 */
 int	track_quote_status(int *quote_flag, char *quote_type, char c, int *j)
 {
+	(void)j;
 	if (c == '"' || c == 39)
 	{
 		if (!((*quote_flag) % 2))
 		{
 			*quote_type = c;
 			(*quote_flag)++;
-			(*j)++;
 			return (1);
 		}
 		else if (*quote_type == c)
 		{
 			(*quote_flag)++;
-			(*j)++;
 			return (1);
 		}
 	}
@@ -65,23 +64,17 @@ void	loop_to_break_points(char **line, t_idx *idx, t_quote *quote,
 
 	while ((*line)[(idx->j)])
 	{
-		if (track_quote_status(&(quote->flag), &(quote->type),
+		if (!track_quote_status(&(quote->flag), &(quote->type),
 				(*line)[idx->j], &(idx->j)))
 		{
-			if (!(*line)[idx->j])
-				break ;
-			if (quote->flag % 2)
-				continue ;
+			if (!(quote->flag % 2))
+			{
+				tmp = case_splits(line, &(idx->i), &(idx->j), head);
+				if (tmp == 1)
+					break ;
+			}
 		}
-		if (quote->flag % 2)
-		{
-			(idx->j)++;
-			continue ;
-		}
-		tmp = case_splits(line, &(idx->i), &(idx->j), head);
-		if (tmp == 1)
-			break ;
-		(idx->j)++;
+		idx->j++;
 	}
 }
 

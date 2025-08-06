@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:58:16 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/05 15:08:51 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/06 13:22:33 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,21 @@ int	ast_hdl_pipe_right(t_token *arg, t_sh_prompt **prompt, int prio, t_idx idx)
 	return (FOUND);
 }
 
-void	ast_hdl_rdrct(t_token *arg, t_sh_prompt **prompt, int i)
+int	ast_hdl_rdrct(t_token *arg, t_sh_prompt **prompt, int i)
 {
+	if (arg[i + 1].type != WORD)
+	{
+		syntax_error(arg[i + 1].content);
+		gc_free_context(TOKEN);
+		gc_free_context(AST);
+		return (0);
+	}
 	(*prompt)->type = (t_operator)arg[i].type;
 	(*prompt)->arg = gc_malloc(2 * sizeof(char *), AST);
 	(*prompt)->arg[0] = ft_strdup(arg[i + 1].content, AST);
 	(*prompt)->arg[1] = NULL;
 	(*prompt)->right = NULL;
+	return (1);
 }
 
 int	count_command_arg(t_token *arg, t_idx idx)
@@ -107,7 +115,10 @@ int	ast_hdl_sections(t_token *arg, t_sh_prompt *prompt, int i)
 	if (arg[i].type == PIPE_TOKEN)
 		prompt->arg = NULL;
 	else if (is_rdrct(arg[i].type))
-		ast_hdl_rdrct(arg, &prompt, i);
+	{
+		if (!ast_hdl_rdrct(arg, &prompt, i))
+			return (0);
+	}
 	else
 		return (0);
 	prompt->type = (t_operator)arg[i].type;
