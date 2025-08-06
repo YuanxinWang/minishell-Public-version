@@ -6,13 +6,13 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 09:27:31 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 14:01:58 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:02:27 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*extract_line_from_buffer(char	*buffer, char *line, ssize_t i, char c)
+char	*extract_line_from_buffer(char *buffer, char *line, ssize_t i, char c)
 {
 	char	*tmp;
 	ssize_t	str_len;
@@ -82,7 +82,6 @@ size_t	gnl_strlen(const char *s)
 	}
 	return (i);
 }
-
 
 void	*gnl_memcpy(void *dst, const void *src, size_t n)
 {

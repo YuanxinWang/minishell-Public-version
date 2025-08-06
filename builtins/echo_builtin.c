@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 11:01:03 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 16:10:26 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:03:27 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	echo_builtin(char **arg)
 		while (arg[i][j] == 'n')
 			j++;
 		if (arg[i][j] != '\0')
-			break;
+			break ;
 		i++;
 	}
 	print_arg(&arg[i]);

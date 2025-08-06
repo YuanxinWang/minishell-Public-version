@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:02:11 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 16:33:13 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:02:37 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	print_unset_error(char *arg)
 
 int	unset_builtin(char **arg)
 {
-	int exit_code;
+	int	exit_code;
 
 	exit_code = 0;
 	while (arg != NULL && *arg != NULL)
