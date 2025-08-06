@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 15:42:56 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:24:40 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,12 @@ static void	exec_command_in_child(t_sh_prompt *sh_promt)
 
 	cmd_path = sh_promt->arg[0];
 	signal_default();
+	if (cmd_path == NULL || cmd_path[0] == '\0')
+		error_exit(sh_promt->arg[0], "command not found", 127);
 	if (sh_promt->arg[0][0] != '/' &&
 		ft_strncmp(sh_promt->arg[0], "./", 2) != 0)
 		cmd_path = get_path(sh_promt->arg[0], EXEC_CMD);
-	if (cmd_path == NULL)
+	if (cmd_path == NULL || cmd_path[0] == '\0')
 		error_exit(sh_promt->arg[0], "command not found", 127);
 	if (stat(cmd_path, &path_stat) != 0)
 		error_exit(sh_promt->arg[0], strerror(errno), 127);

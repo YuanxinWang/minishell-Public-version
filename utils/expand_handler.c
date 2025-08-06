@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:25:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 15:13:35 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:58:24 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	extract_expandable_substr(char **output, char *input,
 	}
 	else if (is_env(input))
 	{
-		while (ft_isalnum(input[1 + strlen]))
+		while (ft_isalnum(input[1 + strlen]) || input[1 + strlen] == '_')
 			strlen++;
 		if (strlen == 0)
 			strlen = 1;
@@ -59,6 +59,7 @@ static char	**join_first_arg(char **arg, char **str, t_gc_context context)
 
 /*  Expand a single string into environment variable values
 	Exampel: "$?$USER#HalloTEST" -> 0mausperg#HalloTEST */
+// ToDo: evt remouve t_strjoin for the ~ operator
 char	*expand_env(char *str, t_gc_context context)
 {
 	int		i;
@@ -74,8 +75,11 @@ char	*expand_env(char *str, t_gc_context context)
 			return_value = "";
 		return_value = ft_strjoin(return_value, tmp, EXPAND_ENV);
 	}
-	if (str[0] == '~' && str[1] == '\0')
+	if (str[0] == '~' && (str[1] == '\0' || str[1] == '/'))
+	{
 		return_value = ft_getenv("HOME", EXPAND_ENV);
+		return_value = ft_strjoin(return_value, &str[1], EXPAND_ENV);
+	}
 	return_value = ft_strdup(return_value, context);
 	return (gc_free_context(EXPAND_ENV), return_value);
 }
@@ -107,9 +111,8 @@ static char	**expand_qoute(char **arg, char *split_qoute, bool add,
 }
 
 /*	Expand an argument array like in bash,
-	and save the resulting array at the given pointer address.
-	Set the boolean is_quoted to true if a quote was found. */
-void	expand_arg(char ***arg, bool *is_quoted, t_gc_context context)
+	and save the resulting array at the given pointer address. */
+void	expand_arg(char ***arg, t_gc_context context)
 {
 	char	**tmp;
 	char	**substr;
@@ -121,7 +124,7 @@ void	expand_arg(char ***arg, bool *is_quoted, t_gc_context context)
 	new_arg = NULL;
 	while ((*arg) != NULL && (*arg)[++idx.i] != NULL)
 	{
-		split_qoute = split_by_qoute((*arg)[idx.i], is_quoted, EXPAND_ARG);
+		split_qoute = split_by_qoute((*arg)[idx.i], EXPAND_ARG);
 		gc_free((*arg)[idx.i]);
 		idx.j = -1;
 		while (split_qoute[++idx.j] != NULL)

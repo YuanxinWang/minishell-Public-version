@@ -53,7 +53,7 @@ RESET	= \033[0m
 
 all: $(NAME)
 
-$(NAME): $(LIB) $(OBJ_DIR) $(OBJS)
+$(NAME): $(LIB) $(OBJ_DIR) $(OBJS) gnl
 		 @$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L. $(LIB) ./get_next_line/get_next_line.a -lreadline
 		 @echo "$(GREEN)✅ $(NAME) created!$(RESET)"
 
@@ -61,7 +61,6 @@ $(NAME): $(LIB) $(OBJ_DIR) $(OBJS)
 #get_next_line
 gnl:
 	make -C ./get_next_line
-
 
 # Lib
 $(LIB):

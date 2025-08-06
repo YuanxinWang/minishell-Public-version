@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 11:01:03 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/06 10:03:27 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 12:01:12 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,9 @@ static void	print_arg(char **arg)
 
 int	echo_builtin(char **arg)
 {
-	bool	n_flag;
 	int		i;
 	int		j;
 
-	n_flag = false;
 	if (arg == NULL)
 		return (EXIT_FAILURE);
 	i = 0;

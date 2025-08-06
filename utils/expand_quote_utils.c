@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 12:48:44 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 15:54:39 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:57:51 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static int	split_by_qoute_helper(char **output, char *input, int *split_count,
 	Quotes without content, like "", will be ignored.
 	If there are no "" in the input string, the function will simply return
 	the input string as a char**. */
-char	**split_by_qoute(char *input, bool *is_quoted, t_gc_context context)
+char	**split_by_qoute(char *input, t_gc_context context)
 {
 	int		i;
 	int		split_count;
@@ -67,8 +67,6 @@ char	**split_by_qoute(char *input, bool *is_quoted, t_gc_context context)
 	split_count = 0;
 	while (input[i] != '\0')
 	{
-		if (input[i] == '\'' || input[i] == '"')
-			*is_quoted = true;
 		i += split_by_qoute_helper(NULL, &input[i], &split_count, context);
 	}
 	output = gc_malloc(((split_count + 1) * sizeof(char *)), context);
