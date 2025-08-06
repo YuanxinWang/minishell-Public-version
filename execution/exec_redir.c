@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_redir.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 13:47:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 16:00:58 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 14:41:49 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ int	create_input_redir(t_sh_prompt *node)
 	{
 		return (print_error(node->arg[0], strerror(errno)), 1);
 	}
+	if (node->left->type == HERE_DOC)
+		return (traverse_ast(node->left));
 	return (create_redir(node, fd, STDIN_FILENO));
 }
 

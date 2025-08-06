@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 17:37:41 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/06 18:39:03 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -184,13 +184,14 @@ int			count_token(t_token *arg);
 
 ////////////////////////////////__execution__///////////////////////////////////
 void		execute(t_sh_prompt *sh_promt);
-int			exec_cmd(t_sh_prompt *sh_promt);
 int			traverse_ast(t_sh_prompt *node);
+void		traverse_ast_pre_process(t_sh_prompt *node);
+int			exec_cmd(t_sh_prompt *sh_promt);
 int			create_pipe(t_sh_prompt *node);
 int			create_input_redir(t_sh_prompt *node);
 int			create_output_redir(t_sh_prompt *node);
 int			create_append_redir(t_sh_prompt *node);
-int			create_heredoc(t_sh_prompt *node, bool expand);
+int			create_heredoc(t_sh_prompt *node, bool pre_process);
 int			create_redir(t_sh_prompt *node, int src_fd, int dst_fd);
 bool		is_builtin(t_sh_prompt *node);
 int			exec_builtin(t_sh_prompt *node);
@@ -235,9 +236,9 @@ void		signal_ignore(void);
 void		signal_default(void);
 
 // Expand Handler
-void		expand_arg(char ***arg, bool *is_quoted, t_gc_context context);
+void		expand_arg(char ***arg, t_gc_context context);
 char		*expand_env(char *str, t_gc_context context);
-char		**split_by_qoute(char *input, bool *expand, t_gc_context context);
+char		**split_by_qoute(char *input, t_gc_context context);
 bool		is_env(char *str);
 char 		*expand_env_to_value(char *split, t_gc_context context);
 
