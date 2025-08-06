@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/10 10:25:32 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 11:02:58 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 14:05:55 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ char	*ft_strdup(const char *src, t_gc_context context);
 char	*ft_substr(char const *s, unsigned int start, size_t len,
 			t_gc_context context);
 char	*ft_strjoin(char const *s1, char const *s2, t_gc_context context);
-char	*ft_strtrim(char const *s1, char const *set, t_gc_context context);
+char	*ft_strtrim(char const *s1, char const *set);
 char	**ft_split(char const *s, char c, t_gc_context context);
 char	*ft_itoa(int n, t_gc_context context);
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char),

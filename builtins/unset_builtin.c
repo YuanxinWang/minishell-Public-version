@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:02:11 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 16:00:39 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:02:37 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,19 @@ static void	print_unset_error(char *arg)
 
 int	unset_builtin(char **arg)
 {
+	int	exit_code;
+
+	exit_code = 0;
 	while (arg != NULL && *arg != NULL)
 	{
 		if (is_valid_name(*arg))
 			ft_unsetenv(*arg);
 		else
+		{
 			print_unset_error(*arg);
+			exit_code = 1;
+		}
 		arg++;
 	}
-	return (EXIT_SUCCESS);
+	return (exit_code);
 }
