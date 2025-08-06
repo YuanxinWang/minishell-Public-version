@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 12:55:52 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/05 17:37:58 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/06 13:26:46 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ int	build_right(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 	{
 		if (arg[i].prio == priority && is_rdrct(arg[i].type))
 		{
-			ast_hdl_rdrct(arg, &prompt, i);
+			if (!ast_hdl_rdrct(arg, &prompt, i))
+				return (ERROR_CASE);
 			idx.i = i + 2;
 			if (build_left(arg, prompt, priority, idx) == ERROR_CASE)
 				return (ERROR_CASE);
@@ -83,8 +84,13 @@ int	build_ast(t_token *arg, t_sh_prompt *prompt, int priority, t_idx idx)
 	idx.k = idx.i - 1;
 	while (++(idx.k) < idx.j)
 	{
-		if (arg[idx.k].prio == priority && ast_hdl_sections(arg, prompt, idx.k))
-			return (build_special_char(arg, prompt, priority, idx));
+		if (arg[idx.k].prio == priority)
+		{
+			if (ast_hdl_sections(arg, prompt, idx.k))
+				return (build_special_char(arg, prompt, priority, idx));
+			else
+				return (0);
+		}
 	}
 	return (ast_hdl_command(arg, &prompt, idx));
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 17:37:41 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/06 13:21:41 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,7 @@ int			order_the_tree(t_token *arg, int beg_idx, int end_idx, int count);
 // handle different ast types during the building process
 int			ast_hdl_pipe_right(t_token *arg, t_sh_prompt **prompt,
 				int prio, t_idx idx);
-void		ast_hdl_rdrct(t_token *arg, t_sh_prompt **prompt, int i);
+int			ast_hdl_rdrct(t_token *arg, t_sh_prompt **prompt, int i);
 int			count_command_arg(t_token *arg, t_idx idx);
 int			ast_hdl_command(t_token *arg, t_sh_prompt **prompt, t_idx idx);
 int			ast_hdl_sections(t_token *arg, t_sh_prompt *prompt, int i);
