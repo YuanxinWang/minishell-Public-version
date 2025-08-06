@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:25:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 15:09:52 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 15:13:35 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ static int	extract_expandable_substr(char **output, char *input,
 	char	*tmp;
 
 	strlen = 0;
+	*output = NULL;
 	if (!(is_env(input)))
 	{
 		while (!is_env(&input[strlen]) && input[strlen] != '\0')

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 10:23:33 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 15:57:56 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 16:40:17 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ typedef enum e_gc_context
 	UNSETENV,
 	UPDATE_PWD_ENV,
 	GET_PATH,
+	EXIT_BUILTIN,
 	CD_BUILTIN,
 	EXPORT_BUILTIN,
 	UNSET_BUILTIN,

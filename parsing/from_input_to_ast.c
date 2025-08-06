@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   from_input_to_ast.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 19:31:38 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/04 18:26:54 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/05 15:18:26 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ t_token	*from_input_to_token(char *prompt)
 	input = take_user_input(prompt);
 	if (!input)
 	{
-		ft_putstr_fd("exit\n", STDOUT_FILENO);
-		clean_exit(0);
+		//ft_putstr_fd("exit\n", STDOUT_FILENO);
+		clean_exit(global_holder()->exit_code);
 	}
 	list_arg = split_input(&input);
 	token_arg = token_argument(&list_arg);

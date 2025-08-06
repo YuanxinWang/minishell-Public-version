@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 12:48:44 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 11:58:42 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/05 15:54:39 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static int	loop_to_next_qoute(char *str, bool *is_split, char qoute)
 	}
 	else
 	{
+		++i;
 		while (str[i] != qoute)
 			i++;
 		*is_split = true;
