@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:25:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/06 10:58:24 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/07 14:20:09 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,12 +87,16 @@ char	*expand_env(char *str, t_gc_context context)
 /*	Depending on the quote status,
 	expand the value (or not) and (not) split it again by white spaces,
 	then convert it into the arg array. */
-static char	**expand_qoute(char **arg, char *split_qoute, bool add,
+static char	**expand_qoute(char **arg, char *split_qoute, bool is_first,
 		t_gc_context context)
 {
 	char	**substr;
 	char	*tmp;
+	static bool	is_add = false;
 
+	substr = NULL;
+	if (is_first)
+		is_add = false;
 	tmp = split_qoute;
 	if (split_qoute[0] != '\'')
 		tmp = expand_env(split_qoute, EXPAND_QUOTE);
@@ -104,39 +108,39 @@ static char	**expand_qoute(char **arg, char *split_qoute, bool add,
 		substr[0] = ft_substr(tmp, 1, (ft_strlen(tmp) - 2), context);
 		substr[1] = NULL;
 	}
-	if (add)
+	if (!is_first && is_add && !ft_isspace(tmp[0]))
 		substr = join_first_arg(arg, substr, context);
-	gc_free_context(EXPAND_QUOTE);
-	return (substr);
+	if (substr != NULL && substr[0] != NULL)
+		is_add = true;
+	if (ft_isspace(tmp[ft_strlen(tmp) - 1]))
+		is_add = false;
+	return (gc_free_context(EXPAND_QUOTE), ft_array_join(arg, substr, context));
 }
 
 /*	Expand an argument array like in bash,
 	and save the resulting array at the given pointer address. */
 void	expand_arg(char ***arg, t_gc_context context)
 {
-	char	**tmp;
-	char	**substr;
 	char	**split_qoute;
-	t_idx	idx;
+	bool	is_add;
+	int		i;
 	char	**new_arg;
 
-	idx.i = -1;
+	i = -1;
 	new_arg = NULL;
-	while ((*arg) != NULL && (*arg)[++idx.i] != NULL)
+	while ((*arg) != NULL && (*arg)[++i] != NULL)
 	{
-		split_qoute = split_by_qoute((*arg)[idx.i], EXPAND_ARG);
-		gc_free((*arg)[idx.i]);
-		idx.j = -1;
-		while (split_qoute[++idx.j] != NULL)
+		split_qoute = split_by_qoute((*arg)[i], EXPAND_ARG);
+		gc_free((*arg)[i]);
+		is_add = true;
+		while (split_qoute[0] != NULL)
 		{
-			substr = expand_qoute(new_arg, split_qoute[idx.j], (idx.j > 0),
-					EXPAND_ARG);
-			tmp = new_arg;
-			new_arg = ft_array_join(new_arg, substr, context);
-			gc_free(tmp);
+			new_arg = expand_qoute(new_arg, split_qoute[0], is_add, EXPAND_ARG);
+			is_add = false;
+			split_qoute++;
 		}
 	}
 	gc_free(*arg);
-	*arg = new_arg;
+	*arg = ft_array_join(new_arg, NULL, context);
 	gc_free_context(EXPAND_ARG);
 }

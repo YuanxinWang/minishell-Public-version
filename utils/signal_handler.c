@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:40:07 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/07 16:09:21 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,28 +23,6 @@ static void	sigint_handler(int signum)
 	rl_redisplay();
 }
 
-// ToDo: write commment + test if it behaves diferetn on linuxterminal control
-// static void	set_tc_echoctl(bool init, bool disabel_echoctl)
-// {
-// 	struct termios term;
-// 	static struct termios term_backup;
-
-// 	if (init)
-// 	{
-// 		tcgetattr(STDIN_FILENO, &term_backup);
-// 	}
-// 	if (disabel_echoctl == true)
-// 	{
-// 		tcgetattr(STDIN_FILENO, &term);
-// 		term.c_lflag &= ~ECHOCTL;
-// 		tcsetattr(STDIN_FILENO, TCSANOW, &term);
-// 	}
-// 	if (disabel_echoctl == false)
-// 	{
-// 		tcsetattr(STDIN_FILENO, TCSANOW, &term_backup);
-// 	}
-// }
-
 // ToDo: set correct error handeling,
 //	check if it is even needet to handel erros hir?
 // ToDo: maby it is better to yust use on signal hander for both signals.
@@ -56,6 +34,41 @@ void	init_signal(void)
 	ft_memset(&sa_sigint, 0, sizeof(sa_sigint));
 	ft_memset(&sa_sigquit, 0, sizeof(sa_sigquit));
 	sa_sigint.sa_handler = sigint_handler;
+	sigemptyset(&sa_sigint.sa_mask);
+	if (sigaction(SIGINT, &sa_sigint, NULL) == -1)
+	{
+		perror("sigaction");
+		exit(EXIT_FAILURE);
+	}
+	sa_sigquit.sa_handler = SIG_IGN;
+	sigemptyset(&sa_sigquit.sa_mask);
+	if (sigaction(SIGQUIT, &sa_sigquit, NULL) == -1)
+	{
+		perror("sigaction");
+		exit(EXIT_FAILURE);
+	}
+}
+
+// ToDo: readline lib remuve new line from history...
+// displays a new prompt on a new line
+static void	heredoc_sigint_handler(int signum)
+{
+	(void)signum;
+	write(STDOUT_FILENO, "\n", 2);
+	clean_exit(1);
+}
+
+// ToDo: set correct error handeling,
+//	check if it is even needet to handel erros hir?
+// ToDo: maby it is better to yust use on signal hander for both signals.
+void	heredoc_signal(void)
+{
+	struct sigaction	sa_sigint;
+	struct sigaction	sa_sigquit;
+
+	ft_memset(&sa_sigint, 0, sizeof(sa_sigint));
+	ft_memset(&sa_sigquit, 0, sizeof(sa_sigquit));
+	sa_sigint.sa_handler = heredoc_sigint_handler;
 	sigemptyset(&sa_sigint.sa_mask);
 	if (sigaction(SIGINT, &sa_sigint, NULL) == -1)
 	{

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:59:38 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/06 18:40:02 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/07 15:07:47 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,23 +35,33 @@ int	traverse_ast(t_sh_prompt *node)
 	return (0);
 }
 
-void	traverse_ast_pre_process(t_sh_prompt *node)
+int	traverse_ast_pre_process(t_sh_prompt *node)
 {
+	int exit_code;
+
+	exit_code = 0;
 	if (node == NULL)
-		return ;
+		return (EXIT_SUCCESS);
 	if (node->type != HERE_DOC)
-		traverse_ast_pre_process(node->left);
+		exit_code = traverse_ast_pre_process(node->left);
+	if (exit_code == EXIT_FAILURE)
+		return (EXIT_FAILURE);
 	if (node->type == HERE_DOC)
-	{
-		create_heredoc(node, true);
-		return ;
-	}
-	traverse_ast_pre_process(node->right);
+		exit_code = create_heredoc(node, true);
+	if (exit_code == EXIT_FAILURE)
+		return (EXIT_FAILURE);
+	exit_code = traverse_ast_pre_process(node->right);
+	return (exit_code);
 }
 
 void	execute(t_sh_prompt *sh_promt)
 {
 	global_holder()->is_child = false;
-	traverse_ast_pre_process(sh_promt);
+	if (traverse_ast_pre_process(sh_promt) != 0)
+	{
+		global_holder()->exit_code = EXIT_FAILURE;
+		g_is_heredoc_end = 0;
+		return ;
+	}
 	global_holder()->exit_code = traverse_ast(sh_promt);
 }

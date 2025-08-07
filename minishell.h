@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/06 18:39:03 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/07 16:06:26 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -185,7 +185,7 @@ int			count_token(t_token *arg);
 ////////////////////////////////__execution__///////////////////////////////////
 void		execute(t_sh_prompt *sh_promt);
 int			traverse_ast(t_sh_prompt *node);
-void		traverse_ast_pre_process(t_sh_prompt *node);
+int			traverse_ast_pre_process(t_sh_prompt *node);
 int			exec_cmd(t_sh_prompt *sh_promt);
 int			create_pipe(t_sh_prompt *node);
 int			create_input_redir(t_sh_prompt *node);
@@ -234,6 +234,7 @@ void		update_pwd_env(void);
 void		init_signal(void);
 void		signal_ignore(void);
 void		signal_default(void);
+void		heredoc_signal(void);
 
 // Expand Handler
 void		expand_arg(char ***arg, t_gc_context context);
