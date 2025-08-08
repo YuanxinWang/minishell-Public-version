@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:40:07 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 11:50:59 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,28 +22,6 @@ static void	sigint_handler(int signum)
 	write(STDOUT_FILENO, "\n", 1);
 	rl_redisplay();
 }
-
-// ToDo: write commment + test if it behaves diferetn on linuxterminal control
-// static void	set_tc_echoctl(bool init, bool disabel_echoctl)
-// {
-// 	struct termios term;
-// 	static struct termios term_backup;
-
-// 	if (init)
-// 	{
-// 		tcgetattr(STDIN_FILENO, &term_backup);
-// 	}
-// 	if (disabel_echoctl == true)
-// 	{
-// 		tcgetattr(STDIN_FILENO, &term);
-// 		term.c_lflag &= ~ECHOCTL;
-// 		tcsetattr(STDIN_FILENO, TCSANOW, &term);
-// 	}
-// 	if (disabel_echoctl == false)
-// 	{
-// 		tcsetattr(STDIN_FILENO, TCSANOW, &term_backup);
-// 	}
-// }
 
 // ToDo: set correct error handeling,
 //	check if it is even needet to handel erros hir?

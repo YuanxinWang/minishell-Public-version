@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/06 18:39:03 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 10:28:54 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@
 # ifndef SYNTAX_ERROR
 #  define SYNTAX_ERROR 2
 # endif
+
+volatile sig_atomic_t	g_is_heredoc_end;
 
 typedef enum e_token_type
 {
@@ -185,7 +187,7 @@ int			count_token(t_token *arg);
 ////////////////////////////////__execution__///////////////////////////////////
 void		execute(t_sh_prompt *sh_promt);
 int			traverse_ast(t_sh_prompt *node);
-void		traverse_ast_pre_process(t_sh_prompt *node);
+int			traverse_ast_pre_process(t_sh_prompt *node);
 int			exec_cmd(t_sh_prompt *sh_promt);
 int			create_pipe(t_sh_prompt *node);
 int			create_input_redir(t_sh_prompt *node);
@@ -234,6 +236,7 @@ void		update_pwd_env(void);
 void		init_signal(void);
 void		signal_ignore(void);
 void		signal_default(void);
+void		heredoc_signal(void);
 
 // Expand Handler
 void		expand_arg(char ***arg, t_gc_context context);
