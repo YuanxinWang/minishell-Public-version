@@ -6,13 +6,13 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 14:19:24 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:21:49 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-// displays a new prompt on a new line
+// displays a new prompt and a new line
 static void	sigint_handler(int signum)
 {
 	(void)signum;
