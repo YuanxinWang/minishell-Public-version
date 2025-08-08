@@ -1,5 +1,5 @@
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g
+CFLAGS		=	-Wall -Werror -Wextra
 #CFLAGS		+=  -g -fsanitize=thread 
 #CFLAGS		+=  -g -fsanitize=address
 
@@ -54,14 +54,9 @@ RESET	= \033[0m
 
 all: $(NAME)
 
-$(NAME): $(LIB) $(OBJ_DIR) $(OBJS) gnl
-		 @$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L. $(LIB) ./get_next_line/get_next_line.a -lreadline
+$(NAME): $(LIB) $(OBJ_DIR) $(OBJS)
+		 @$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L. $(LIB) -lreadline
 		 @echo "$(GREEN)✅ $(NAME) created!$(RESET)"
-
-
-#get_next_line
-gnl:
-	make -C ./get_next_line
 
 # Lib
 $(LIB):

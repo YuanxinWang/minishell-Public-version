@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 15:26:29 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 16:32:57 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define MINISHELL_H
 
 # include "./libft/libft.h"
-# include "./get_next_line/get_next_line.h"
 # include <stdio.h>
 // printf, perror
 # include <fcntl.h>
@@ -78,11 +77,11 @@ typedef enum e_token_type
 typedef enum e_operator
 {
 	COMMAND,
-	PIPE,			// |
-	INPUT_REDIR,	// <
-	OUTPUT_REDIR,	// >
-	APPEND_REDIR,	// >>
-	HERE_DOC		// <<
+	PIPE,
+	INPUT_REDIR,
+	OUTPUT_REDIR,
+	APPEND_REDIR,
+	HERE_DOC
 }	t_operator;
 
 typedef enum e_search_result
@@ -101,8 +100,8 @@ typedef struct s_token
 
 typedef struct s_quote
 {
-	char	type; // ' or "
-	int		flag; // even: closed, odd: open
+	char	type;
+	int		flag;
 }	t_quote;
 
 typedef struct s_shell_prompt
@@ -247,7 +246,7 @@ void		expand_arg(char ***arg, t_gc_context context);
 char		*expand_env(char *str, t_gc_context context);
 char		**split_by_qoute(char *input, t_gc_context context);
 bool		is_env(char *str);
-char 		*expand_env_to_value(char *split, t_gc_context context);
+char		*expand_env_to_value(char *split, t_gc_context context);
 
 // Utils
 void		ft_array_copy(char **dst, char **src, t_gc_context context);

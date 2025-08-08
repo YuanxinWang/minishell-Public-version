@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 14:17:36 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/08 16:30:03 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,14 +59,14 @@ int	exit_builtin(char **arg)
 {
 	if (arg == NULL || arg[0] == NULL)
 	{
-		// ft_putendl_fd("exit", STDOUT_FILENO);
+		ft_putendl_fd("exit", STDOUT_FILENO);
 		clean_exit(global_holder()->exit_code);
 	}
 	if (is_str_numeric(arg[0]) && !is_above_int_limit(arg[0]))
 	{
 		if (arg[1] != NULL)
 			return (print_error("exit", "too many arguments"), 1);
-		// ft_putendl_fd("exit", STDOUT_FILENO);
+		ft_putendl_fd("exit", STDOUT_FILENO);
 		clean_exit(ft_atoi(arg[0]));
 	}
 	print_error(ft_strjoin("exit: ", arg[0], EXEC),

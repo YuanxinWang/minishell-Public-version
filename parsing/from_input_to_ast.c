@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   from_input_to_ast.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 19:31:38 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/05 15:18:26 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 16:29:46 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ t_token	*from_input_to_token(char *prompt)
 	input = take_user_input(prompt);
 	if (!input)
 	{
-		//ft_putstr_fd("exit\n", STDOUT_FILENO);
+		ft_putstr_fd("exit\n", STDOUT_FILENO);
 		clean_exit(global_holder()->exit_code);
 	}
 	list_arg = split_input(&input);
@@ -69,6 +69,7 @@ int	count_token(t_token *arg)
 		count++;
 	return (count);
 }
+
 // // Helper function to print indentation
 // void	print_indent(int depth)
 // {

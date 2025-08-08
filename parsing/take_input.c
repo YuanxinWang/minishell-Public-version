@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   take_input.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 13:30:50 by yuawang           #+#    #+#             */
-/*   Updated: 2025/08/08 12:23:18 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 16:28:30 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,27 +29,9 @@ char	*take_user_input(char *promt)
 	{
 		if (input)
 			free(input);
-		if (isatty(fileno(stdin)))
-		{
-			input = readline(promt);
-			if (input == NULL)
-				return (NULL);
-		}
-		else
-		{
-			char *line;
-			line = get_next_line(fileno(stdin));
-			if (line == NULL)
-			{
-				return (NULL);
-			}
-			input = ft_strtrim(line, "\n");
-			if (input == NULL)
-			{
-				return (NULL);
-			}
-			free(line);
-		}
+		input = readline(promt);
+		if (input == NULL)
+			return (NULL);
 		if (input[0])
 		{
 			add_history(input);
