@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit_builtin.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 09:20:48 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 13:44:47 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:17:36 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,27 +29,27 @@ static bool	is_str_numeric(char *str)
 
 /// @brief Check if the numbers as string is above the integer range.
 /// @return True if the number is above the integer range, false otherwise.
-static bool	is_above_int_limit(char *int_str)
+static bool	is_above_int_limit(char *long_str)
 {
-	const char	*max_int = "2147483647";
-	const char	*min_int = "-2147483648";
+	const char	*max_long = "9223372036854775807";
+	const char	*min_long = "-9223372036854775808";
 	size_t		count;
 
 	count = 0;
-	if (*int_str == '+')
-		int_str++;
-	while (int_str[count] != '\0')
+	if (*long_str == '+')
+		long_str++;
+	while (long_str[count] != '\0')
 		count++;
-	if (count > 12)
+	if (count > 21)
 		return (true);
-	if (count == 10)
+	if (count == 19)
 	{
-		if (ft_strncmp(max_int, int_str, 11) < 0)
+		if (ft_strncmp(max_long, long_str, 20) < 0)
 			return (true);
 	}
-	if (count == 11)
+	if (count == 20)
 	{
-		if (ft_strncmp(min_int, int_str, 12) < 0)
+		if (ft_strncmp(min_long, long_str, 21) < 0)
 			return (true);
 	}
 	return (false);

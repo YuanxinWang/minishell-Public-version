@@ -6,7 +6,7 @@
 /*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 10:03:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 14:54:49 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/08 14:16:03 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	error_exit(char *command, char *error_massage, int error_code)
 }
 
 // free_all and exit
-void	clean_exit(int exit_code)
+void	clean_exit(long exit_code)
 {
 	gc_free_all();
 	rl_clear_history();
