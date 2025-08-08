@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 10:28:54 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:16:29 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@
 #  define SYNTAX_ERROR 2
 # endif
 
-volatile sig_atomic_t	g_is_heredoc_end;
+extern volatile sig_atomic_t	g_is_heredoc_end;
 
 typedef enum e_token_type
 {
@@ -217,7 +217,7 @@ void		gc_free_one(void *ptr, t_gc_context context);
 // Error Handler
 void		print_error(char *command, char *error_massage);
 void		error_exit(char *command, char *error_massage, int error_code);
-void		clean_exit(int exit_code);
+void		clean_exit(long exit_code);
 void		syntax_error(char *token);
 
 // ENV Handler

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 14:43:08 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/22 10:17:44 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:11:21 by yuawang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	ft_potenz(int count)
+static long	ft_potenz(int count)
 {
 	int	i;
 	int	potenz;
@@ -51,12 +51,12 @@ static int	ft_check_polarity(char **str)
 // check for polarity (+/-) + move the pointer
 // check where the number ends
 // convert the number
-int	ft_atoi(const char *str)
+long	ft_atoi(const char *str)
 {
 	int		i;
 	int		j;
 	int		polarity;
-	int		num;
+	long	num;
 
 	if (!str)
 		return (0);
