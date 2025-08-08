@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 14:21:49 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 15:15:40 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,14 @@ static void	sigint_handler(int signum)
 	rl_on_new_line();
 	write(STDOUT_FILENO, "\n", 1);
 	rl_redisplay();
-	global_holder()->exit_code = 130;
+	global_holder()->exit_code = EXIT_FAILURE;
+}
+
+static void	sigquit_handler(int signum)
+{
+	(void)signum;
+	g_is_signal_received = 1;
+	// global_holder()->exit_code = 128 + signum;
 }
 
 void	init_signal(void)
@@ -45,7 +52,7 @@ void	signal_ignore(void)
 	struct sigaction	sa;
 
 	ft_memset(&sa, 0, sizeof(sa));
-	sa.sa_handler = SIG_IGN;
+	sa.sa_handler = sigquit_handler;
 	sigemptyset(&sa.sa_mask);
 	if (sigaction(SIGINT, &sa, NULL) == -1)
 		error_exit("sigaction", strerror(errno), 2);

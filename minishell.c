@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 13:33:04 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/08 15:15:40 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-volatile sig_atomic_t	g_is_heredoc_end;
+volatile sig_atomic_t	g_is_signal_received;
 
 t_global	*global_holder(void)
 {

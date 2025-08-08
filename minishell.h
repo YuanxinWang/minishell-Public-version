@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 14:16:29 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/08 15:26:29 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,11 @@
 #  define SYNTAX_ERROR 2
 # endif
 
-extern volatile sig_atomic_t	g_is_heredoc_end;
+# ifndef SIGQUIT_EXIT_CODE
+#  define SIGQUIT_EXIT_CODE 131
+# endif
+
+extern volatile sig_atomic_t	g_is_signal_received;
 
 typedef enum e_token_type
 {

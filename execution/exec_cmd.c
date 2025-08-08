@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 13:48:57 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 15:26:31 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ int	exec_cmd(t_sh_prompt *sh_promt)
 	pid_t	pid;
 	int		status;
 
+	g_is_signal_received = 0;
 	signal_ignore();
 	pid = fork();
 	if (pid < 0)
@@ -81,5 +82,7 @@ int	exec_cmd(t_sh_prompt *sh_promt)
 	waitpid(pid, &status, 0);
 	if (global_holder()->is_child == false)
 		init_signal();
+	if (g_is_signal_received)
+		return (SIGQUIT_EXIT_CODE);
 	return (WEXITSTATUS(status));
 }

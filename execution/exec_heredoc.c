@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:08:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 13:42:25 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 15:15:40 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static void	take_input_in_child(t_sh_prompt *node)
 	bool	is_qouted;
 	char	*heredoc_input;
 
-	g_is_heredoc_end = 0;
+	g_is_signal_received = 0;
 	heredoc_signal();
 	is_qouted = remove_qouts(node->arg[0]);
 	heredoc_input = take_heredoc_input(node->arg[0]);
@@ -111,7 +111,7 @@ int	create_heredoc(t_sh_prompt *node, bool pre_process)
 		init_signal();
 		dup2(backup_fd, STDIN_FILENO);
 		close(backup_fd);
-		if (g_is_heredoc_end == 1)
+		if (g_is_signal_received == 1)
 			return (EXIT_FAILURE);
 		return (traverse_ast_pre_process(node->left));
 	}
