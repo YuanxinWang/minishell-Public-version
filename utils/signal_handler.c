@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/07 16:09:21 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 10:28:59 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,9 @@ void	init_signal(void)
 static void	heredoc_sigint_handler(int signum)
 {
 	(void)signum;
+	g_is_heredoc_end = 1;
 	write(STDOUT_FILENO, "\n", 2);
-	clean_exit(1);
+	close(STDIN_FILENO);
 }
 
 // ToDo: set correct error handeling,

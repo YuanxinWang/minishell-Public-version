@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:59:38 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/07 15:07:47 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 11:32:12 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ int	traverse_ast(t_sh_prompt *node)
 	if (node->type == PIPE)
 		return(create_pipe(node));
 	expand_arg(&(node->arg), AST);
+	if (node->arg[0] == NULL)
+		return (0);
 	if (node->type == INPUT_REDIR)
 		return(create_input_redir(node));
 	if (node->type == OUTPUT_REDIR)
@@ -60,7 +62,6 @@ void	execute(t_sh_prompt *sh_promt)
 	if (traverse_ast_pre_process(sh_promt) != 0)
 	{
 		global_holder()->exit_code = EXIT_FAILURE;
-		g_is_heredoc_end = 0;
 		return ;
 	}
 	global_holder()->exit_code = traverse_ast(sh_promt);

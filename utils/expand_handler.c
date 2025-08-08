@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:25:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/07 14:20:09 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 11:38:07 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ static char	**expand_qoute(char **arg, char *split_qoute, bool is_first,
 		substr = join_first_arg(arg, substr, context);
 	if (substr != NULL && substr[0] != NULL)
 		is_add = true;
-	if (ft_isspace(tmp[ft_strlen(tmp) - 1]))
+	if (ft_strlen(tmp) > 0 && ft_isspace(tmp[ft_strlen(tmp) - 1]))
 		is_add = false;
 	return (gc_free_context(EXPAND_QUOTE), ft_array_join(arg, substr, context));
 }
