@@ -69,7 +69,7 @@ int	exit_builtin(char **arg)
 		// ft_putendl_fd("exit", STDOUT_FILENO);
 		clean_exit(ft_atoi(arg[0]));
 	}
-	print_error(ft_strjoin("exit: ", arg[0], EXIT_BUILTIN),
+	print_error(ft_strjoin("exit: ", arg[0], EXEC),
 		"numeric argument required");
 	clean_exit(255);
 	return (255);

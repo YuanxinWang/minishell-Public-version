@@ -6,14 +6,12 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:30:17 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:20:37 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:02:00 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-// evt. strdup for full copy of the env
-// ToDo: evt. neu schreiben mit link list und ohen 2D array
 char	**ft_getenv_array(bool skip_emty_env, t_gc_context context)
 {
 	t_list	*lst;
@@ -76,9 +74,9 @@ void	ft_setenv(const char *name, const char *value, int overwrite)
 	char	*new_env;
 
 	if (value != NULL)
-		new_env = ft_strjoin(ft_strjoin(name, "=", SETENV), value, INIT_ENV);
+		new_env = ft_strjoin(ft_strjoin(name, "=", SETENV), value, ENV);
 	else
-		new_env = ft_strdup(name, INIT_ENV);
+		new_env = ft_strdup(name, ENV);
 	lst = find_env(name);
 	if (lst != NULL)
 	{
@@ -89,7 +87,7 @@ void	ft_setenv(const char *name, const char *value, int overwrite)
 		gc_free_context(SETENV);
 		return ;
 	}
-	ft_lstadd_back(env_holder(), ft_lstnew(new_env, INIT_ENV));
+	ft_lstadd_back(env_holder(), ft_lstnew(new_env, ENV));
 	gc_free_context(SETENV);
 }
 

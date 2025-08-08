@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:25:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:46:27 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 13:56:25 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	extract_expandable_substr(char **output, char *input,
 			strlen++;
 		if (strlen == 0)
 			strlen = 1;
-		tmp = ft_substr(input, 1, strlen, EXTRACT_EXPANDABLE_SUBSTR);
+		tmp = ft_substr(input, 1, strlen, EXPAND_ENV);
 		*output = expand_env_to_value(tmp, context);
 		gc_free(tmp);
 		strlen++;
@@ -59,7 +59,6 @@ static char	**join_first_arg(char **arg, char **str, t_gc_context context)
 
 /*  Expand a single string into environment variable values
 	Exampel: "$?$USER#HalloTEST" -> 0mausperg#HalloTEST */
-// ToDo: evt remouve t_strjoin for the ~ operator
 char	*expand_env(char *str, t_gc_context context)
 {
 	int		i;
@@ -99,7 +98,7 @@ static char	**expand_qoute(char **arg, char *split_qoute, bool is_first,
 		is_add = false;
 	tmp = split_qoute;
 	if (split_qoute[0] != '\'')
-		tmp = expand_env(split_qoute, EXPAND_QUOTE);
+		tmp = expand_env(split_qoute, EXPAND);
 	if (split_qoute[0] != '\'' && split_qoute[0] != '"')
 		substr = split_by_whitspaces(tmp, context);
 	else if (split_qoute[0] == '\'' || split_qoute[0] == '"')
@@ -114,7 +113,7 @@ static char	**expand_qoute(char **arg, char *split_qoute, bool is_first,
 		is_add = true;
 	if (ft_strlen(tmp) > 0 && ft_isspace(tmp[ft_strlen(tmp) - 1]))
 		is_add = false;
-	return (gc_free_context(EXPAND_QUOTE), ft_array_join(arg, substr, context));
+	return (ft_array_join(arg, substr, context));
 }
 
 /*	Expand an argument array like in bash,
@@ -130,17 +129,17 @@ void	expand_arg(char ***arg, t_gc_context context)
 	new_arg = NULL;
 	while ((*arg) != NULL && (*arg)[++i] != NULL)
 	{
-		split_qoute = split_by_qoute((*arg)[i], EXPAND_ARG);
+		split_qoute = split_by_qoute((*arg)[i], EXPAND);
 		gc_free((*arg)[i]);
 		is_add = true;
 		while (split_qoute[0] != NULL)
 		{
-			new_arg = expand_qoute(new_arg, split_qoute[0], is_add, EXPAND_ARG);
+			new_arg = expand_qoute(new_arg, split_qoute[0], is_add, EXPAND);
 			is_add = false;
 			split_qoute++;
 		}
 	}
 	gc_free(*arg);
 	*arg = ft_array_join(new_arg, NULL, context);
-	gc_free_context(EXPAND_ARG);
+	gc_free_context(EXPAND);
 }

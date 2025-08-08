@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:08:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:45:50 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 13:42:25 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,6 @@ static bool	remove_qouts(char *str)
 	return (is_qouted);
 }
 
-// ToDo: readline error handeling
-// ToDo: eigenes malloc context
 static char	*take_heredoc_input(char *delimiter)
 {
 	char	*line;
@@ -50,12 +48,12 @@ static char	*take_heredoc_input(char *delimiter)
 			return (heredoc_input);
 		if (ft_strncmp(delimiter, line, ft_strlen(delimiter) + 1) == 0)
 			return (free(line), heredoc_input);
-		tmp = ft_strjoin(line, "\n", CREATE_HEREDOC);
+		tmp = ft_strjoin(line, "\n", EXEC);
 		free(line);
 		tmp2 = heredoc_input;
 		if (heredoc_input == NULL)
 			heredoc_input = "";
-		heredoc_input = ft_strjoin(heredoc_input, tmp, CREATE_HEREDOC);
+		heredoc_input = ft_strjoin(heredoc_input, tmp, EXEC);
 		gc_free(tmp);
 		gc_free(tmp2);
 	}
@@ -76,7 +74,7 @@ static void	take_input_in_child(t_sh_prompt *node)
 		return ;
 	}
 	if (!is_qouted)
-		heredoc_input = expand_env(heredoc_input, CREATE_HEREDOC);
+		heredoc_input = expand_env(heredoc_input, EXEC);
 	node->arg[0] = heredoc_input;
 }
 
@@ -98,8 +96,6 @@ static pid_t	write_heredoc_input_to_pipe(char *user_input, int *p_fd)
 	return (pid);
 }
 
-// ToDo: fix memeory leaks
-// ToDo: check whot to do if a pipe fials (exit or return)?
 int	create_heredoc(t_sh_prompt *node, bool pre_process)
 {
 	int		return_code;
@@ -116,13 +112,12 @@ int	create_heredoc(t_sh_prompt *node, bool pre_process)
 		dup2(backup_fd, STDIN_FILENO);
 		close(backup_fd);
 		if (g_is_heredoc_end == 1)
-			return (gc_free_context(CREATE_HEREDOC), EXIT_FAILURE);
+			return (EXIT_FAILURE);
 		return (traverse_ast_pre_process(node->left));
 	}
 	if (pipe(p_fd) == -1)
-		print_error("pipe", strerror(errno));
+		error_exit("pipe", strerror(errno), 2);
 	pid = write_heredoc_input_to_pipe(node->arg[0], p_fd);
-	gc_free_context(CREATE_HEREDOC);
 	close(p_fd[1]);
 	return_code = create_redir(node, p_fd[0], STDIN_FILENO);
 	return (waitpid(pid, NULL, 0), return_code);

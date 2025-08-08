@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:59:38 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:46:00 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 13:50:13 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,5 @@ void	execute(t_sh_prompt *sh_promt)
 		return ;
 	}
 	global_holder()->exit_code = traverse_ast(sh_promt);
+	gc_free_context(EXEC);
 }

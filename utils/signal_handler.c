@@ -6,14 +6,13 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:55:35 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:50:59 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:21:49 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-// ToDo: readline lib remuve new line from history...
-// displays a new prompt on a new line
+// displays a new prompt and a new line
 static void	sigint_handler(int signum)
 {
 	(void)signum;
@@ -21,11 +20,9 @@ static void	sigint_handler(int signum)
 	rl_on_new_line();
 	write(STDOUT_FILENO, "\n", 1);
 	rl_redisplay();
+	global_holder()->exit_code = 130;
 }
 
-// ToDo: set correct error handeling,
-//	check if it is even needet to handel erros hir?
-// ToDo: maby it is better to yust use on signal hander for both signals.
 void	init_signal(void)
 {
 	struct sigaction	sa_sigint;
@@ -36,17 +33,11 @@ void	init_signal(void)
 	sa_sigint.sa_handler = sigint_handler;
 	sigemptyset(&sa_sigint.sa_mask);
 	if (sigaction(SIGINT, &sa_sigint, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 	sa_sigquit.sa_handler = SIG_IGN;
 	sigemptyset(&sa_sigquit.sa_mask);
 	if (sigaction(SIGQUIT, &sa_sigquit, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 }
 
 void	signal_ignore(void)
@@ -57,15 +48,9 @@ void	signal_ignore(void)
 	sa.sa_handler = SIG_IGN;
 	sigemptyset(&sa.sa_mask);
 	if (sigaction(SIGINT, &sa, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 	if (sigaction(SIGQUIT, &sa, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 }
 
 void	signal_default(void)
@@ -76,13 +61,7 @@ void	signal_default(void)
 	sa.sa_handler = SIG_DFL;
 	sigemptyset(&sa.sa_mask);
 	if (sigaction(SIGINT, &sa, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 	if (sigaction(SIGQUIT, &sa, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 }

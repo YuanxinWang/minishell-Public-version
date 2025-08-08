@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:51:00 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 11:07:21 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 12:28:18 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ static t_list	**gc_list(void)
 	return (ptr_list);
 }
 
-// ToDo: correct exit colde.
 void	*gc_malloc(size_t size, t_gc_context context)
 {
 	void	*ptr;
@@ -41,8 +40,6 @@ void	*gc_malloc(size_t size, t_gc_context context)
 	return (ptr);
 }
 
-// ToDo: dont loop thru all context if the ptr is alrady found
-// ToDo: fix 26 lines
 void	gc_free(void *ptr)
 {
 	t_list			*lst;

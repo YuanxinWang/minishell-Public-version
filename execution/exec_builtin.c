@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 10:23:10 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 10:42:37 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 12:02:11 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ bool	is_builtin(t_sh_prompt *node)
 	return (false);
 }
 
-// ToDo: Default return Value
 int	exec_builtin(t_sh_prompt *node)
 {
 	if (ft_strncmp(node->arg[0], "echo", 5) == 0)
@@ -48,5 +47,5 @@ int	exec_builtin(t_sh_prompt *node)
 		return (env_builtin());
 	if (ft_strncmp(node->arg[0], "exit", 5) == 0)
 		return (exit_builtin(&node->arg[1]));
-	return (0);
+	return (EXIT_SUCCESS);
 }
