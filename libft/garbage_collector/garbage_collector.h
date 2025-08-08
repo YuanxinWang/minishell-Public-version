@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 10:23:33 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/05 16:40:17 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:07:06 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,28 +44,16 @@ typedef enum e_gc_context
 	TOKEN,
 	AST,
 	EXEC,
-	EXEC_CMD,
-	CREATE_HEREDOC,
-	ERROR,
 	ENV,
-	INIT_ENV,
+	UNSETENV,
+	UPDATE_PWD_ENV,
+	UPDATE_ENV_SHLVL,
+	EXPAND,
+	EXPAND_ENV,
 	FIND_ENV,
 	GETENV_ARRAY,
 	GETENV,
 	SETENV,
-	UNSETENV,
-	UPDATE_PWD_ENV,
-	GET_PATH,
-	EXIT_BUILTIN,
-	CD_BUILTIN,
-	EXPORT_BUILTIN,
-	UNSET_BUILTIN,
-	ENV_BUILTIN,
-	UPDATE_ENV_SHLVL,
-	EXPAND_QUOTE,
-	EXPAND_ENV,
-	EXTRACT_EXPANDABLE_SUBSTR,
-	EXPAND_ARG,
 	GC_CONTEXT_COUNT
 }	t_gc_context;
 

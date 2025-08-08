@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 10:26:58 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/04 16:13:42 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 14:01:35 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	init_env(char **env)
 
 	while (*env != NULL)
 	{
-		new_list = ft_lstnew(ft_strdup(*env, INIT_ENV), INIT_ENV);
+		new_list = ft_lstnew(ft_strdup(*env, ENV), ENV);
 		ft_lstadd_back(env_holder(), new_list);
 		env++;
 	}

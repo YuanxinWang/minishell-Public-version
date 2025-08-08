@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 09:46:54 by mausperg          #+#    #+#             */
-/*   Updated: 2025/07/28 10:39:53 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 13:44:14 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	env_builtin(void)
 {
 	char	**env;
 
-	env = ft_getenv_array(true, ENV_BUILTIN);
+	env = ft_getenv_array(true, EXEC);
 	while (env != NULL && *env != NULL)
 	{
 		ft_putendl_fd(*env, STDOUT_FILENO);

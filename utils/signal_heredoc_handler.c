@@ -6,14 +6,12 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:50:47 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:51:13 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 12:34:54 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-// ToDo: readline lib remuve new line from history...
-// displays a new prompt on a new line
 static void	heredoc_sigint_handler(int signum)
 {
 	(void)signum;
@@ -22,9 +20,6 @@ static void	heredoc_sigint_handler(int signum)
 	close(STDIN_FILENO);
 }
 
-// ToDo: set correct error handeling,
-//	check if it is even needet to handel erros hir?
-// ToDo: maby it is better to yust use on signal hander for both signals.
 void	heredoc_signal(void)
 {
 	struct sigaction	sa_sigint;
@@ -35,15 +30,9 @@ void	heredoc_signal(void)
 	sa_sigint.sa_handler = heredoc_sigint_handler;
 	sigemptyset(&sa_sigint.sa_mask);
 	if (sigaction(SIGINT, &sa_sigint, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 	sa_sigquit.sa_handler = SIG_IGN;
 	sigemptyset(&sa_sigquit.sa_mask);
 	if (sigaction(SIGQUIT, &sa_sigquit, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+		error_exit("sigaction", strerror(errno), 2);
 }

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 11:02:11 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/06 10:02:37 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 13:46:45 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,9 @@ static void	print_unset_error(char *arg)
 {
 	char	*error_msg;
 
-	error_msg = ft_strjoin("`", arg, UNSET_BUILTIN);
-	error_msg = ft_strjoin(error_msg, "\': not a valid identifier",
-			UNSET_BUILTIN);
+	error_msg = ft_strjoin("`", arg, EXEC);
+	error_msg = ft_strjoin(error_msg, "\': not a valid identifier", EXEC);
 	print_error("unset", error_msg);
-	gc_free_context(UNSET_BUILTIN);
 }
 
 int	unset_builtin(char **arg)

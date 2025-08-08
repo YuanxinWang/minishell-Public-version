@@ -6,14 +6,14 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:45:39 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 13:48:57 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
 // get the path of the executable
-char	*get_path(char *cmd, t_gc_context context)
+char	*get_path(char *cmd)
 {
 	char	*path_env;
 	char	**path_spilt;
@@ -21,21 +21,21 @@ char	*get_path(char *cmd, t_gc_context context)
 	char	*path;
 	int		i;
 
-	path_env = ft_getenv("PATH", GET_PATH);
+	path_env = ft_getenv("PATH", EXEC);
 	if (path_env == NULL)
-		return (ft_strjoin("./", cmd, context));
-	path_spilt = ft_split(path_env, ':', GET_PATH);
+		return (ft_strjoin("./", cmd, EXEC));
+	path_spilt = ft_split(path_env, ':', EXEC);
 	i = -1;
 	while (path_spilt != NULL && path_spilt[++i] != NULL)
 	{
-		path_tmp = ft_strjoin(path_spilt[i], "/", GET_PATH);
-		path = ft_strjoin(path_tmp, cmd, context);
+		path_tmp = ft_strjoin(path_spilt[i], "/", EXEC);
+		path = ft_strjoin(path_tmp, cmd, EXEC);
 		gc_free(path_tmp);
 		if (access(path, F_OK) == 0)
-			return (gc_free_context(GET_PATH), path);
+			return (path);
 		gc_free(path);
 	}
-	return (gc_free_context(GET_PATH), NULL);
+	return (NULL);
 }
 
 static void	exec_command_in_child(t_sh_prompt *sh_promt)
@@ -49,14 +49,14 @@ static void	exec_command_in_child(t_sh_prompt *sh_promt)
 		error_exit(sh_promt->arg[0], "command not found", 127);
 	if (cmd_path[0] != '/' && ft_strncmp(cmd_path, "./", 2) != 0
 		&& ft_strncmp(cmd_path, "..", 2) != 0)
-		cmd_path = get_path(cmd_path, EXEC_CMD);
+		cmd_path = get_path(cmd_path);
 	if (cmd_path == NULL || cmd_path[0] == '\0')
 		error_exit(sh_promt->arg[0], "command not found", 127);
 	if (stat(cmd_path, &path_stat) != 0)
 		error_exit(sh_promt->arg[0], strerror(errno), 127);
 	if (S_ISDIR(path_stat.st_mode))
 		error_exit(sh_promt->arg[0], "is a directory", 126);
-	if (execve(cmd_path, sh_promt->arg, ft_getenv_array(true, EXEC_CMD)) == -1)
+	if (execve(cmd_path, sh_promt->arg, ft_getenv_array(true, EXEC)) == -1)
 	{
 		if (errno == EACCES)
 			error_exit(sh_promt->arg[0], strerror(errno), 126);
