@@ -6,17 +6,17 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:08:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 10:47:13 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 11:45:50 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static bool remove_qouts(char *str)
+static bool	remove_qouts(char *str)
 {
-	int i;
-	int j;
-	bool is_qouted;
+	int		i;
+	int		j;
+	bool	is_qouted;
 
 	is_qouted = false;
 	i = 0;
@@ -61,7 +61,7 @@ static char	*take_heredoc_input(char *delimiter)
 	}
 }
 
-static void take_input_in_child(t_sh_prompt *node)
+static void	take_input_in_child(t_sh_prompt *node)
 {
 	bool	is_qouted;
 	char	*heredoc_input;

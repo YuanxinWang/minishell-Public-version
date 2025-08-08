@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:25:30 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:38:07 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 11:46:27 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,8 +90,8 @@ char	*expand_env(char *str, t_gc_context context)
 static char	**expand_qoute(char **arg, char *split_qoute, bool is_first,
 		t_gc_context context)
 {
-	char	**substr;
-	char	*tmp;
+	char		**substr;
+	char		*tmp;
 	static bool	is_add = false;
 
 	substr = NULL;

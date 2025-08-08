@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:20:41 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/07 11:22:42 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 11:45:39 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*get_path(char *cmd, t_gc_context context)
 
 	path_env = ft_getenv("PATH", GET_PATH);
 	if (path_env == NULL)
-		return(ft_strjoin("./", cmd, context));
+		return (ft_strjoin("./", cmd, context));
 	path_spilt = ft_split(path_env, ':', GET_PATH);
 	i = -1;
 	while (path_spilt != NULL && path_spilt[++i] != NULL)
@@ -47,9 +47,8 @@ static void	exec_command_in_child(t_sh_prompt *sh_promt)
 	signal_default();
 	if (cmd_path == NULL || cmd_path[0] == '\0')
 		error_exit(sh_promt->arg[0], "command not found", 127);
-	if (cmd_path[0] != '/' &&
-		ft_strncmp(cmd_path, "./", 2) != 0 &&
-		ft_strncmp(cmd_path, "..", 2) != 0)
+	if (cmd_path[0] != '/' && ft_strncmp(cmd_path, "./", 2) != 0
+		&& ft_strncmp(cmd_path, "..", 2) != 0)
 		cmd_path = get_path(cmd_path, EXEC_CMD);
 	if (cmd_path == NULL || cmd_path[0] == '\0')
 		error_exit(sh_promt->arg[0], "command not found", 127);

@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:59:38 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 11:32:12 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/08 11:46:00 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,28 +18,28 @@ int	traverse_ast(t_sh_prompt *node)
 	if (node == NULL)
 		return (0);
 	if (node->type == HERE_DOC)
-		return(create_heredoc(node, false));
+		return (create_heredoc(node, false));
 	if (node->type == PIPE)
-		return(create_pipe(node));
+		return (create_pipe(node));
 	expand_arg(&(node->arg), AST);
 	if (node->arg[0] == NULL)
 		return (0);
 	if (node->type == INPUT_REDIR)
-		return(create_input_redir(node));
+		return (create_input_redir(node));
 	if (node->type == OUTPUT_REDIR)
-		return(create_output_redir(node));
+		return (create_output_redir(node));
 	if (node->type == APPEND_REDIR)
-		return(create_append_redir(node));
+		return (create_append_redir(node));
 	if (node->type == COMMAND && is_builtin(node))
-		return(exec_builtin(node));
+		return (exec_builtin(node));
 	if (node->type == COMMAND)
-		return(exec_cmd(node));
+		return (exec_cmd(node));
 	return (0);
 }
 
 int	traverse_ast_pre_process(t_sh_prompt *node)
 {
-	int exit_code;
+	int	exit_code;
 
 	exit_code = 0;
 	if (node == NULL)
