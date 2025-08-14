@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 16:08:01 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 15:15:40 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/14 10:17:15 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,6 @@ static pid_t	write_heredoc_input_to_pipe(char *user_input, int *p_fd)
 		error_exit("fork", strerror(errno), 1);
 	if (pid == 0)
 	{
-		heredoc_signal();
 		close(p_fd[0]);
 		ft_putstr_fd(user_input, p_fd[1]);
 		close(p_fd[1]);
@@ -106,8 +105,8 @@ int	create_heredoc(t_sh_prompt *node, bool pre_process)
 	if (pre_process)
 	{
 		backup_fd = dup(STDIN_FILENO);
-		dup2(backup_fd, STDIN_FILENO);
 		take_input_in_child(node);
+		close(STDIN_FILENO);
 		init_signal();
 		dup2(backup_fd, STDIN_FILENO);
 		close(backup_fd);
@@ -115,6 +114,8 @@ int	create_heredoc(t_sh_prompt *node, bool pre_process)
 			return (EXIT_FAILURE);
 		return (traverse_ast_pre_process(node->left));
 	}
+	if (node->left == NULL)
+		return (EXIT_SUCCESS);
 	if (pipe(p_fd) == -1)
 		error_exit("pipe", strerror(errno), 2);
 	pid = write_heredoc_input_to_pipe(node->arg[0], p_fd);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yuawang <yuawang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 18:05:22 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 16:32:57 by yuawang          ###   ########.fr       */
+/*   Updated: 2025/08/14 10:16:03 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -211,12 +211,6 @@ int			export_builtin(char **arg);
 int			unset_builtin(char **arg);
 
 //////////////////////////////////__utils__/////////////////////////////////////
-// Garbage Colector
-void		*gc_malloc(size_t size, t_gc_context context);
-void		gc_free_all(void);
-void		gc_free_context(t_gc_context context);
-void		gc_free_one(void *ptr, t_gc_context context);
-
 // Error Handler
 void		print_error(char *command, char *error_massage);
 void		error_exit(char *command, char *error_massage, int error_code);

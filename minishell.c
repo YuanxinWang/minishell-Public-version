@@ -6,7 +6,7 @@
 /*   By: mausperg <mausperg@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 14:23:13 by mausperg          #+#    #+#             */
-/*   Updated: 2025/08/08 15:15:40 by mausperg         ###   ########.fr       */
+/*   Updated: 2025/08/11 17:36:21 by mausperg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int	main(int argc, char **argv, char **env)
 	init_global();
 	init_signal();
 	init_env(env);
+	rl_catch_signals = 0;
 	update_env_shell_level();
 	if (env == NULL || env[0] == NULL)
 		update_pwd_env();
